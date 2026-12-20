@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none" role="img" aria-labelledby="rufoof-pattern-title rufoof-pattern-desc">
+  <title id="rufoof-pattern-title">Rufoof Seamless Brand Pattern Motif</title>
+  <desc id="rufoof-pattern-desc">240x240 seamlessly repeating geometric-calligraphic tile inspired by the Flowing Raa curves and diamond nuqta in low-opacity Emerald (#163A32) and Antique Gold (#B89352).</desc>
+
+  <!-- Subtle architectural diamond lattice (seamless edge-to-edge) -->
+  <g stroke="#B89352" stroke-opacity="0.13" stroke-width="0.8">
+    <path d="M120 0 L240 120 L120 240 L0 120 Z"/>
+    <path d="M0 0 L240 240 M240 0 L0 240" stroke="#163A32" stroke-opacity="0.055" stroke-dasharray="3 5"/>
+  </g>
+
+  <!-- Secondary faint inner diamond frame -->
+  <rect x="88" y="88" width="64" height="64" transform="rotate(45 120 120)"
+        stroke="#B89352" stroke-opacity="0.10" stroke-width="0.75"/>
+
+  <!-- Quadrant 1 (60, 60) — Upright Flowing Raa echo -->
+  <g transform="translate(28.64 28.42) scale(0.56)">
+    <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+          stroke="#163A32" stroke-opacity="0.075" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+          stroke="#B89352" stroke-opacity="0.13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+          stroke="#163A32" stroke-opacity="0.06" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="34" y1="101" x2="88" y2="101"
+          stroke="#B89352" stroke-opacity="0.11" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="81" y="12" width="10" height="10" rx="1.5"
+          transform="rotate(45 86 17)" fill="#B89352" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Quadrant 2 (180, 60) — Rotated 180° Flowing Raa echo for balanced wave rhythm -->
+  <g transform="rotate(180 180 60) translate(148.64 28.42) scale(0.56)">
+    <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+          stroke="#B89352" stroke-opacity="0.11" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+          stroke="#163A32" stroke-opacity="0.065" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+          stroke="#B89352" stroke-opacity="0.09" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="34" y1="101" x2="88" y2="101"
+          stroke="#163A32" stroke-opacity="0.06" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="81" y="12" width="10" height="10" rx="1.5"
+          transform="rotate(45 86 17)" fill="#163A32" fill-opacity="0.09"/>
+  </g>
+
+  <!-- Quadrant 3 (60, 180) — Rotated 180° Flowing Raa echo -->
+  <g transform="rotate(180 60 180) translate(28.64 148.42) scale(0.56)">
+    <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+          stroke="#B89352" stroke-opacity="0.11" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+          stroke="#163A32" stroke-opacity="0.065" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+          stroke="#B89352" stroke-opacity="0.09" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="34" y1="101" x2="88" y2="101"
+          stroke="#163A32" stroke-opacity="0.06" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="81" y="12" width="10" height="10" rx="1.5"
+          transform="rotate(45 86 17)" fill="#163A32" fill-opacity="0.09"/>
+  </g>
+
+  <!-- Quadrant 4 (180, 180) — Upright Flowing Raa echo -->
+  <g transform="translate(148.64 148.42) scale(0.56)">
+    <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+          stroke="#163A32" stroke-opacity="0.075" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+          stroke="#B89352" stroke-opacity="0.13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+          stroke="#163A32" stroke-opacity="0.06" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="34" y1="101" x2="88" y2="101"
+          stroke="#B89352" stroke-opacity="0.11" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="81" y="12" width="10" height="10" rx="1.5"
+          transform="rotate(45 86 17)" fill="#B89352" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Central Diamond Nuqta Rosette (120, 120) -->
+  <g>
+    <rect x="112" y="112" width="16" height="16" rx="2" transform="rotate(45 120 120)"
+          stroke="#B89352" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="116" y="116" width="8" height="8" rx="1.2" transform="rotate(45 120 120)"
+          fill="#B89352" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Edge-midpoint Nuqta Diamonds (paired across opposite edges for seamlessness) -->
+  <g fill="#B89352" fill-opacity="0.20">
+    <rect x="116" y="-4" width="8" height="8" rx="1.2" transform="rotate(45 120 0)"/>
+    <rect x="116" y="236" width="8" height="8" rx="1.2" transform="rotate(45 120 240)"/>
+    <rect x="-4" y="116" width="8" height="8" rx="1.2" transform="rotate(45 0 120)"/>
+    <rect x="236" y="116" width="8" height="8" rx="1.2" transform="rotate(45 240 120)"/>
+  </g>
+
+  <!-- Corner Nuqta Rosettes (four quarters form one full diamond on tile repeat) -->
+  <g fill="#163A32" fill-opacity="0.12">
+    <rect x="-5" y="-5" width="10" height="10" rx="1.5" transform="rotate(45 0 0)"/>
+    <rect x="235" y="-5" width="10" height="10" rx="1.5" transform="rotate(45 240 0)"/>
+    <rect x="-5" y="235" width="10" height="10" rx="1.5" transform="rotate(45 0 240)"/>
+    <rect x="235" y="235" width="10" height="10" rx="1.5" transform="rotate(45 240 240)"/>
+  </g>
+</svg>

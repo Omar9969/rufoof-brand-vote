@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-labelledby="rufoof-mark-dark-title rufoof-mark-dark-desc">
+  <title id="rufoof-mark-dark-title">Rufoof Dark Mode Mark — Linen &amp; Soft Gold</title>
+  <desc id="rufoof-mark-dark-desc">Approved Flowing Raa and Pages emblem for dark backgrounds in Warm Linen (#F3EFE6) and Soft Gold (#C9A769).</desc>
+  <!-- Outer graceful calligraphic Raa curve sweeping into lower shelf/page -->
+  <path class="rf-stroke-primary"
+        d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+        stroke="#F3EFE6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle layered page / shelf ribbon echoing the Raa sweep -->
+  <path class="rf-stroke-accent"
+        d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+        stroke="#C9A769" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner delicate page arc -->
+  <path class="rf-stroke-primary"
+        d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+        stroke="#F3EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle architectural base shelf grounding the emblem -->
+  <line class="rf-stroke-accent"
+        x1="34" y1="101" x2="88" y2="101"
+        stroke="#C9A769" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Calligraphic diamond nuqta accent representing knowledge & balance -->
+  <rect class="rf-fill-accent"
+        x="81" y="12" width="10" height="10" rx="1.5"
+        transform="rotate(45 86 17)" fill="#C9A769"/>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" width="280" height="260" fill="none" role="img" aria-labelledby="rufoof-lockup-s-dark-title rufoof-lockup-s-dark-desc">
+  <title id="rufoof-lockup-s-dark-title">Rufoof Stacked Bilingual Lockup — Dark Mode</title>
+  <desc id="rufoof-lockup-s-dark-desc">Centered stacked lockup featuring the Flowing Raa emblem above رفوف (Amiri) and RUFOOF (Cormorant Garamond) for dark surfaces.</desc>
+
+  <!-- Flowing Raa & Pages emblem (visual center 56,56.4 -> 140,84 at scale 1.24) -->
+  <g transform="translate(70.56 14.06) scale(1.24)">
+    <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+          stroke="#F3EFE6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+          stroke="#C9A769" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+          stroke="#F3EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="34" y1="101" x2="88" y2="101"
+          stroke="#C9A769" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="81" y="12" width="10" height="10" rx="1.5"
+          transform="rotate(45 86 17)" fill="#C9A769"/>
+  </g>
+
+  <!-- Centered Bilingual Wordmark -->
+  <g text-anchor="middle">
+    <text x="140" y="198"
+          font-family="'Amiri', 'Traditional Arabic', Georgia, serif"
+          font-size="48"
+          font-weight="700"
+          fill="#F3EFE6"
+          direction="rtl"
+          unicode-bidi="plaintext">رفوف</text>
+    <text x="143" y="229"
+          font-family="'Cormorant Garamond', Georgia, serif"
+          font-size="16"
+          font-weight="600"
+          letter-spacing="6"
+          fill="#C9A769">RUFOOF</text>
+  </g>
+</svg>

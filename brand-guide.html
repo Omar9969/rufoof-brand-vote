@@ -1,0 +1,3264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفوف | RUFOOF — دليل الهوية البصرية الرسمي (الإصدار 1.0)</title>
+  <meta name="description" content="الدليل الرسمي للهوية البصرية لمنصة رفوف لتبادل وإعارة الكتب — نظام الزمرد والورق، خط أميري و IBM Plex، وشعار الراء والصفحات." />
+  <link rel="icon" type="image/svg+xml" href="assets/brand-kit/logos/rufoof-app-icon-emerald.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       RUFOOF BRAND GUIDE v1.0 — OFFICIAL TOKENS (Emerald & Parchment)
+       ===================================================================== */
+    :root {
+      --rf-emerald-950: #0D251F;
+      --rf-emerald-900: #0F1A17;
+      --rf-emerald-850: #172722;
+      --rf-emerald-800: #163A32;
+      --rf-emerald-700: #1F4E43;
+      --rf-emerald-600: #296356;
+      --rf-emerald-100: #E2ECE8;
+      --rf-emerald-050: #F0F5F3;
+
+      --rf-paper-000: #FFFDF9;
+      --rf-paper-100: #F7F3EB;
+      --rf-paper-200: #EFE9DD;
+      --rf-paper-300: #E3DBCC;
+
+      --rf-gold-600: #9C7A3D;
+      --rf-gold-500: #B89352;
+      --rf-gold-400: #C9A769;
+      --rf-gold-200: #EADBBF;
+      --rf-gold-050: #F8F2E4;
+
+      --rf-walnut-700: #4A3227;
+      --rf-walnut-600: #5C4033;
+      --rf-walnut-500: #7D5D4B;
+      --rf-walnut-100: #EFE6E1;
+
+      --rf-ink-900: #1C1917;
+      --rf-ink-600: #6B655E;
+      --rf-linen-100: #F3EFE6;
+      --rf-sage-muted: #A7B0AA;
+
+      --rf-bg-canvas: #F7F3EB;
+      --rf-bg-card: #FFFDF9;
+      --rf-bg-surface-alt: #EFE9DD;
+      --rf-color-primary: #163A32;
+      --rf-color-secondary: #5C4033;
+      --rf-color-accent: #B89352;
+      --rf-text-primary: #1C1917;
+      --rf-text-secondary: #6B655E;
+      --rf-text-accent: #8E6E35;
+      --rf-border-subtle: rgba(28, 25, 23, 0.08);
+      --rf-border-default: rgba(28, 25, 23, 0.12);
+      --rf-border-accent: rgba(184, 147, 82, 0.42);
+
+      --rf-status-available: #1F6B52;
+      --rf-status-available-bg: rgba(31, 107, 82, 0.10);
+      --rf-status-due-soon: #B57A25;
+      --rf-status-due-soon-bg: rgba(181, 122, 37, 0.12);
+      --rf-status-overdue: #A63D32;
+      --rf-status-overdue-bg: rgba(166, 61, 50, 0.10);
+      --rf-status-info: #2B5B6C;
+      --rf-status-info-bg: rgba(43, 91, 108, 0.10);
+
+      --rf-font-display-ar: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      --rf-font-body-ar: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+      --rf-font-display-en: 'Cormorant Garamond', Georgia, serif;
+      --rf-font-body-en: 'IBM Plex Sans', system-ui, sans-serif;
+      --rf-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --rf-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --rf-shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.06);
+      --rf-shadow-md: 0 10px 28px rgba(22, 58, 50, 0.08);
+      --rf-shadow-lg: 0 20px 50px rgba(22, 58, 50, 0.13);
+      --rf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --rf-max: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--rf-bg-canvas);
+      color: var(--rf-text-primary);
+      font-family: var(--rf-font-body-ar);
+      font-size: 15.5px;
+      line-height: 1.75;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--rf-font-display-ar);
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.32;
+      color: var(--rf-color-primary);
+    }
+    p { margin: 0 0 1rem; }
+    a { color: var(--rf-color-primary); text-decoration: none; }
+    img, svg { max-width: 100%; display: block; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--rf-font-body-en); }
+    .en-serif { direction: ltr; unicode-bidi: isolate; font-family: var(--rf-font-display-en); letter-spacing: 0.28em; text-transform: uppercase; }
+    .mono { direction: ltr; unicode-bidi: isolate; font-family: var(--rf-font-mono); font-size: 0.85em; }
+
+    .container {
+      width: min(100% - 40px, var(--rf-max));
+      margin-inline: auto;
+    }
+
+    /* ==================== COVER PAGE ==================== */
+    .cover {
+      position: relative;
+      min-height: 96vh;
+      background:
+        radial-gradient(ellipse 75% 65% at 50% 42%, rgba(41, 99, 86, 0.55) 0%, rgba(22, 58, 50, 0.96) 58%, #0D251F 100%),
+        var(--rf-emerald-800);
+      color: var(--rf-linen-100);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 28px 44px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/brand-kit/logos/rufoof-pattern-motif.svg');
+      background-size: 220px 220px;
+      opacity: 0.085;
+      filter: brightness(1.75) sepia(0.35);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cover-frame {
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(184, 147, 82, 0.42);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(184, 147, 82, 0.16);
+      border-radius: 3px;
+    }
+    .cover-top, .cover-center, .cover-bottom {
+      position: relative;
+      z-index: 2;
+      width: min(100% - 40px, var(--rf-max));
+      margin-inline: auto;
+    }
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: rgba(243, 239, 230, 0.8);
+    }
+    .cover-edition {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border: 1px solid rgba(201, 167, 105, 0.45);
+      border-radius: 999px;
+      color: var(--rf-gold-400);
+      background: rgba(15, 26, 23, 0.35);
+      font-weight: 500;
+      font-size: 12.5px;
+    }
+    .cover-edition .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--rf-gold-400);
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+    .cover-center {
+      text-align: center;
+      padding: 40px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cover-emblem {
+      width: 118px;
+      height: 118px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.25));
+    }
+    .cover-kicker {
+      color: var(--rf-gold-400);
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cover-kicker::before, .cover-kicker::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: rgba(201, 167, 105, 0.55);
+    }
+    .cover-title-ar {
+      font-family: var(--rf-font-display-ar);
+      font-size: clamp(64px, 9.5vw, 108px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--rf-paper-000);
+      margin-bottom: 6px;
+    }
+    .cover-title-en {
+      font-family: var(--rf-font-display-en);
+      font-size: clamp(19px, 2.5vw, 27px);
+      font-weight: 600;
+      letter-spacing: 0.36em;
+      color: var(--rf-gold-400);
+      direction: ltr;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-left: 0.36em;
+    }
+    .cover-rule {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rf-gold-400), transparent);
+      margin-bottom: 22px;
+    }
+    .cover-tagline {
+      font-family: var(--rf-font-display-ar);
+      font-size: clamp(22px, 3vw, 31px);
+      font-weight: 400;
+      color: var(--rf-linen-100);
+      max-width: 680px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .cover-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(201, 167, 105, 0.24);
+      font-size: 13px;
+      color: rgba(243, 239, 230, 0.78);
+    }
+    .cover-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .cover-meta-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--rf-gold-400);
+      margin-bottom: 2px;
+    }
+    .cover-meta-item span {
+      color: var(--rf-paper-000);
+      font-weight: 500;
+    }
+
+    /* ==================== STICKY TOP NAV ==================== */
+    .brand-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 243, 235, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rf-border-default);
+    }
+    .brand-nav-inner {
+      width: min(100% - 32px, var(--rf-max));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 64px;
+    }
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo img { width: 30px; height: 30px; }
+    .nav-logo strong {
+      font-family: var(--rf-font-display-ar);
+      font-size: 20px;
+      color: var(--rf-color-primary);
+      line-height: 1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--rf-text-secondary);
+      white-space: nowrap;
+      transition: all 180ms var(--rf-ease);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(22, 58, 50, 0.08);
+      color: var(--rf-color-primary);
+    }
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--rf-color-primary);
+      background: var(--rf-color-primary);
+      color: var(--rf-paper-000);
+      font-family: var(--rf-font-body-ar);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 180ms var(--rf-ease);
+      flex-shrink: 0;
+    }
+    .btn-print:hover { background: var(--rf-emerald-700); border-color: var(--rf-emerald-700); }
+
+    /* ==================== CHAPTER LAYOUT ==================== */
+    .chapter {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--rf-border-default);
+      position: relative;
+    }
+    .chapter.alt {
+      background: var(--rf-paper-200);
+    }
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--rf-border-accent);
+    }
+    .chapter-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--rf-text-accent);
+      font-family: var(--rf-font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+    .chapter-num::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--rf-color-accent);
+    }
+    .chapter-title {
+      font-size: clamp(30px, 3.8vw, 42px);
+      color: var(--rf-color-primary);
+      margin-bottom: 6px;
+    }
+    .chapter-en {
+      font-family: var(--rf-font-display-en);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rf-text-secondary);
+      direction: ltr;
+      display: inline-block;
+    }
+    .chapter-lead {
+      max-width: 520px;
+      font-size: 15px;
+      color: var(--rf-text-secondary);
+      margin: 0;
+    }
+
+    /* Editorial cards */
+    .card {
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--rf-shadow-xs);
+    }
+    .card-emerald {
+      background: var(--rf-color-primary);
+      color: var(--rf-linen-100);
+      border: 1px solid rgba(201, 167, 105, 0.25);
+    }
+    .card-emerald h3, .card-emerald h4 { color: var(--rf-paper-000); }
+    .sub-heading {
+      font-size: 23px;
+      margin: 44px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--rf-color-primary);
+    }
+    .sub-heading::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--rf-color-accent);
+      transform: rotate(45deg);
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    /* Pill / badge */
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(184, 147, 82, 0.14);
+      color: var(--rf-text-accent);
+      border: 1px solid rgba(184, 147, 82, 0.35);
+      margin-bottom: 10px;
+    }
+    .eyebrow-pill.dark {
+      background: rgba(201, 167, 105, 0.14);
+      color: var(--rf-gold-400);
+      border-color: rgba(201, 167, 105, 0.35);
+    }
+
+    /* TOC strip */
+    .toc-section {
+      padding: 54px 0;
+      background: var(--rf-paper-000);
+      border-bottom: 1px solid var(--rf-border-default);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .toc-item {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--rf-border-default);
+      background: var(--rf-bg-canvas);
+      transition: all 200ms var(--rf-ease);
+    }
+    .toc-item:hover {
+      border-color: var(--rf-color-accent);
+      transform: translateY(-2px);
+      box-shadow: var(--rf-shadow-sm);
+    }
+    .toc-item .num {
+      font-family: var(--rf-font-mono);
+      font-size: 11.5px;
+      color: var(--rf-text-accent);
+      margin-bottom: 4px;
+      direction: ltr;
+      text-align: right;
+    }
+    .toc-item strong {
+      font-size: 14.5px;
+      color: var(--rf-color-primary);
+      margin-bottom: 2px;
+    }
+    .toc-item span {
+      font-size: 12px;
+      color: var(--rf-text-secondary);
+    }
+
+    /* ==================== CH 01: STRATEGY ==================== */
+    .tagline-banner {
+      background: linear-gradient(135deg, #163A32 0%, #0D251F 100%);
+      color: var(--rf-paper-000);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+      border: 1px solid rgba(184, 147, 82, 0.32);
+    }
+    .tagline-banner::before {
+      content: "«";
+      position: absolute;
+      top: -12px;
+      right: 26px;
+      font-family: var(--rf-font-display-ar);
+      font-size: 120px;
+      color: rgba(201, 167, 105, 0.14);
+      line-height: 1;
+    }
+    .tagline-banner blockquote {
+      margin: 0;
+      font-family: var(--rf-font-display-ar);
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.5;
+      color: var(--rf-paper-000);
+      position: relative;
+    }
+    .tagline-banner cite {
+      display: block;
+      margin-top: 12px;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--rf-gold-400);
+    }
+    .value-card {
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-top: 3px solid var(--rf-color-accent);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .value-card .v-num {
+      font-family: var(--rf-font-mono);
+      font-size: 11px;
+      color: var(--rf-text-accent);
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+    .value-card h4 { font-size: 23px; margin-bottom: 8px; }
+    .value-card p { font-size: 13.5px; color: var(--rf-text-secondary); margin: 0; }
+
+    .voice-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .voice-table th {
+      background: var(--rf-color-primary);
+      color: var(--rf-paper-000);
+      font-weight: 600;
+      padding: 13px 16px;
+      text-align: right;
+      font-size: 13px;
+    }
+    .voice-table td {
+      padding: 14px 16px;
+      border-top: 1px solid var(--rf-border-subtle);
+      vertical-align: top;
+    }
+    .voice-do { color: var(--rf-status-available); font-weight: 500; }
+    .voice-dont { color: var(--rf-status-overdue); text-decoration: line-through; text-decoration-color: rgba(166, 61, 50, 0.45); }
+
+    /* ==================== CH 02: LOGO SYSTEM ==================== */
+    .logo-stage {
+      border-radius: 16px;
+      border: 1px solid var(--rf-border-default);
+      padding: 36px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      position: relative;
+      gap: 14px;
+    }
+    .logo-stage.light { background: var(--rf-paper-000); color: var(--rf-text-primary); }
+    .logo-stage.paper { background: var(--rf-paper-100); }
+    .logo-stage.dark { background: var(--rf-emerald-900); border-color: rgba(201, 167, 105, 0.22); color: var(--rf-linen-100); }
+    .logo-stage.emerald { background: var(--rf-emerald-800); border-color: rgba(201, 167, 105, 0.28); color: var(--rf-linen-100); }
+    .logo-stage img.lockup-h { width: min(100%, 340px); height: auto; }
+    .logo-stage img.lockup-s { width: 190px; height: auto; }
+    .logo-stage img.mark-sm { width: 88px; height: 88px; }
+    .logo-stage img.app-icon { width: 120px; height: 120px; filter: drop-shadow(0 12px 24px rgba(15, 26, 23, 0.22)); }
+    .logo-caption {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--rf-text-secondary);
+      padding-top: 10px;
+      border-top: 1px dashed var(--rf-border-default);
+      margin-top: auto;
+    }
+    .logo-stage.dark .logo-caption, .logo-stage.emerald .logo-caption {
+      color: var(--rf-sage-muted);
+      border-top-color: rgba(243, 239, 230, 0.14);
+    }
+    .dl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 58, 50, 0.2);
+      color: var(--rf-color-primary);
+      background: rgba(22, 58, 50, 0.04);
+      transition: all 160ms var(--rf-ease);
+    }
+    .dl-link:hover { background: var(--rf-color-primary); color: var(--rf-paper-000); }
+    .logo-stage.dark .dl-link, .logo-stage.emerald .dl-link {
+      border-color: rgba(201, 167, 105, 0.35);
+      color: var(--rf-gold-400);
+      background: rgba(201, 167, 105, 0.08);
+    }
+    .logo-stage.dark .dl-link:hover, .logo-stage.emerald .dl-link:hover {
+      background: var(--rf-gold-400);
+      color: var(--rf-emerald-900);
+    }
+
+    .grid-blueprint-wrap {
+      background: var(--rf-paper-000);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .grid-blueprint-wrap img { width: 100%; border-radius: 10px; }
+
+    .min-size-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 24px;
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .size-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .size-sample span {
+      font-size: 12px;
+      color: var(--rf-text-secondary);
+      font-family: var(--rf-font-mono);
+      direction: ltr;
+    }
+    .size-sample strong { font-size: 12.5px; color: var(--rf-color-primary); display: block; }
+
+    .dont-card {
+      background: var(--rf-bg-card);
+      border: 1px solid rgba(166, 61, 50, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .dont-visual {
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rf-paper-100);
+      position: relative;
+      padding: 16px;
+    }
+    .dont-visual .x-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--rf-status-overdue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(166, 61, 50, 0.25);
+    }
+    .dont-body {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(166, 61, 50, 0.14);
+      font-size: 12.5px;
+    }
+    .dont-body strong { display: block; color: var(--rf-status-overdue); margin-bottom: 2px; font-size: 13px; }
+    .dont-body span { color: var(--rf-text-secondary); }
+
+    /* ==================== CH 03: COLOR SYSTEM ==================== */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .swatch-card {
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 180ms var(--rf-ease), box-shadow 180ms var(--rf-ease), border-color 180ms var(--rf-ease);
+      text-align: right;
+      position: relative;
+    }
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--rf-shadow-md);
+      border-color: var(--rf-color-accent);
+    }
+    .swatch-color {
+      height: 108px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.06);
+    }
+    .swatch-role {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.86);
+      color: var(--rf-ink-900);
+    }
+    .swatch-info { padding: 12px 14px; }
+    .swatch-name { font-weight: 600; font-size: 14px; color: var(--rf-text-primary); margin-bottom: 4px; }
+    .swatch-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: var(--rf-font-mono);
+      font-size: 11.5px;
+      color: var(--rf-text-secondary);
+      direction: ltr;
+      text-align: left;
+    }
+    .copy-chip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      border-radius: 6px;
+      background: rgba(22, 58, 50, 0.07);
+      color: var(--rf-color-primary);
+      font-family: var(--rf-font-mono);
+      direction: ltr;
+    }
+    .copy-chip:hover { background: var(--rf-color-primary); color: var(--rf-paper-000); }
+
+    .ratio-bar {
+      display: flex;
+      height: 76px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--rf-border-default);
+      box-shadow: var(--rf-shadow-sm);
+      margin: 18px 0 14px;
+    }
+    .ratio-seg {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ratio-seg small { font-weight: 400; opacity: 0.85; font-size: 11px; }
+
+    .wcag-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--rf-border-default);
+      background: var(--rf-bg-card);
+    }
+    .wcag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+    .wcag-table th {
+      background: var(--rf-emerald-800);
+      color: var(--rf-paper-000);
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .wcag-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--rf-border-subtle);
+      vertical-align: middle;
+    }
+    .sample-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 100px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+    }
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--rf-font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      direction: ltr;
+    }
+    .grade-aaa { background: rgba(31, 107, 82, 0.12); color: #16523E; }
+    .grade-aa { background: rgba(43, 91, 108, 0.12); color: #1F4756; }
+    .grade-large { background: rgba(181, 122, 37, 0.14); color: #855613; }
+    .grade-fail { background: rgba(166, 61, 50, 0.12); color: #8B2F26; }
+
+    /* ==================== CH 04: TYPOGRAPHY ==================== */
+    .font-card {
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .font-aa {
+      font-size: 62px;
+      line-height: 1.1;
+      color: var(--rf-color-primary);
+      margin-bottom: 10px;
+    }
+    .type-scale-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 24px;
+      border-top: 1px solid var(--rf-border-subtle);
+    }
+    .type-row:first-child { border-top: 0; }
+    .type-meta {
+      font-size: 12px;
+      color: var(--rf-text-secondary);
+      border-left: 1px solid var(--rf-border-subtle);
+      padding-left: 16px;
+    }
+    .type-meta strong { display: block; color: var(--rf-color-primary); font-size: 13.5px; margin-bottom: 2px; }
+    .type-meta code { font-family: var(--rf-font-mono); font-size: 11px; direction: ltr; display: block; color: var(--rf-text-accent); }
+
+    /* ==================== CH 05: MOODBOARD & PATTERN ==================== */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .mood-card {
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--rf-shadow-xs);
+    }
+    .mood-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .mood-card figcaption {
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .mood-card figcaption strong { display: block; color: var(--rf-color-primary); font-size: 14.5px; margin-bottom: 2px; }
+    .mood-card figcaption span { color: var(--rf-text-secondary); }
+
+    .pattern-showcase {
+      border-radius: 18px;
+      border: 1px solid var(--rf-border-default);
+      overflow: hidden;
+      background: var(--rf-bg-card);
+      margin-top: 20px;
+    }
+    .pattern-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rf-border-subtle);
+    }
+    .pattern-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rf-border-default);
+      background: transparent;
+      color: var(--rf-text-secondary);
+      font-family: var(--rf-font-body-ar);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pattern-btn.active {
+      background: var(--rf-color-primary);
+      color: var(--rf-paper-000);
+      border-color: var(--rf-color-primary);
+    }
+    .pattern-grid-demo {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 220px;
+    }
+    .pattern-single {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: var(--rf-paper-100);
+      border-left: 1px solid var(--rf-border-subtle);
+      gap: 8px;
+    }
+    .pattern-single img { width: 150px; height: 150px; border: 1px dashed rgba(184, 147, 82, 0.5); border-radius: 8px; background: #fff; }
+    .pattern-tiled {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F7F3EB;
+      background-image: url('assets/brand-kit/logos/rufoof-pattern-motif.svg');
+      background-size: 160px 160px;
+      background-repeat: repeat;
+      padding: 28px;
+      transition: background-color 260ms var(--rf-ease);
+    }
+    .pattern-tiled.mode-dark { background-color: #0F1A17; }
+    .pattern-tiled.mode-emerald { background-color: #163A32; }
+    .pattern-tiled.mode-dark .pattern-overlay-chip,
+    .pattern-tiled.mode-emerald .pattern-overlay-chip {
+      background: rgba(15, 26, 23, 0.86);
+      color: var(--rf-linen-100);
+      border-color: rgba(201, 167, 105, 0.4);
+    }
+    .pattern-overlay-chip {
+      background: rgba(255, 253, 249, 0.90);
+      color: var(--rf-color-primary);
+      border: 1px solid var(--rf-border-accent);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13.5px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ==================== CH 06: APP UI KIT (LIVE LIGHT/DARK) ==================== */
+    .ui-showcase-wrap {
+      --ui-bg: #F7F3EB;
+      --ui-card: #FFFDF9;
+      --ui-alt: #EFE9DD;
+      --ui-primary: #163A32;
+      --ui-on-primary: #FFFDF9;
+      --ui-secondary: #5C4033;
+      --ui-accent: #B89352;
+      --ui-ink: #1C1917;
+      --ui-muted: #6B655E;
+      --ui-border: rgba(28, 25, 23, 0.10);
+      --ui-avail: #1F6B52;
+      --ui-avail-bg: rgba(31, 107, 82, 0.11);
+      --ui-due: #9A6418;
+      --ui-due-bg: rgba(181, 122, 37, 0.14);
+      --ui-over: #A63D32;
+      --ui-over-bg: rgba(166, 61, 50, 0.11);
+      --ui-info: #2B5B6C;
+      --ui-info-bg: rgba(43, 91, 108, 0.11);
+      --ui-panel-bg: #EFE9DD;
+      --ui-phone-bezel: #182320;
+      background: var(--ui-panel-bg);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 24px;
+      padding: 28px;
+      transition: background 280ms var(--rf-ease), border-color 280ms var(--rf-ease);
+    }
+    .ui-showcase-wrap[data-ui-theme="dark"] {
+      --ui-bg: #0F1A17;
+      --ui-card: #172722;
+      --ui-alt: #1D302A;
+      --ui-primary: #C9A769;
+      --ui-on-primary: #0F1A17;
+      --ui-secondary: #7D5D4B;
+      --ui-accent: #C9A769;
+      --ui-ink: #F3EFE6;
+      --ui-muted: #A7B0AA;
+      --ui-border: rgba(243, 239, 230, 0.12);
+      --ui-avail: #4FB38B;
+      --ui-avail-bg: rgba(79, 179, 139, 0.16);
+      --ui-due: #E0A94F;
+      --ui-due-bg: rgba(224, 169, 79, 0.16);
+      --ui-over: #E07367;
+      --ui-over-bg: rgba(224, 115, 103, 0.16);
+      --ui-info: #69A3B8;
+      --ui-info-bg: rgba(105, 163, 184, 0.16);
+      --ui-panel-bg: #0B1411;
+      --ui-phone-bezel: #273832;
+      border-color: rgba(201, 167, 105, 0.25);
+    }
+    .ui-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .ui-toolbar h3 { color: var(--ui-ink); font-size: 22px; }
+    .ui-toolbar p { color: var(--ui-muted); margin: 0; font-size: 13px; }
+    .theme-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      gap: 4px;
+    }
+    .theme-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--ui-muted);
+      font-family: var(--rf-font-body-ar);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 180ms var(--rf-ease);
+    }
+    .theme-toggle button.active {
+      background: var(--ui-primary);
+      color: var(--ui-on-primary);
+    }
+
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+    .phone-frame {
+      background: var(--ui-phone-bezel);
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.22);
+      max-width: 340px;
+      margin-inline: auto;
+      width: 100%;
+    }
+    .phone-screen {
+      background: var(--ui-bg);
+      color: var(--ui-ink);
+      border-radius: 27px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 590px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      transition: background 260ms var(--rf-ease), color 260ms var(--rf-ease);
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px 4px;
+      font-family: var(--rf-font-mono);
+      font-size: 10.5px;
+      color: var(--ui-ink);
+      direction: ltr;
+    }
+    .phone-notch {
+      width: 68px;
+      height: 14px;
+      background: var(--ui-phone-bezel);
+      border-radius: 999px;
+    }
+    .phone-body {
+      padding: 10px 14px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ph-greet { display: flex; justify-content: space-between; align-items: center; }
+    .ph-greet h5 { margin: 0; font-family: var(--rf-font-display-ar); font-size: 18px; color: var(--ui-ink); }
+    .ph-greet small { color: var(--ui-muted); font-size: 11px; }
+    .ph-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ui-primary);
+      color: var(--ui-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .ph-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      color: var(--ui-muted);
+      font-size: 11.5px;
+    }
+    .ph-chips { display: flex; gap: 6px; overflow: hidden; }
+    .ph-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      color: var(--ui-muted);
+      font-size: 10.5px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .ph-chip.active {
+      background: var(--ui-primary);
+      color: var(--ui-on-primary);
+      border-color: var(--ui-primary);
+    }
+    .ph-hero-shelf {
+      background: #163A32;
+      color: #F3EFE6;
+      border-radius: 14px;
+      padding: 13px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201, 167, 105, 0.3);
+    }
+    .ui-showcase-wrap[data-ui-theme="dark"] .ph-hero-shelf {
+      background: linear-gradient(135deg, #1F3C33 0%, #142721 100%);
+    }
+    .ph-hero-shelf h6 { margin: 0 0 3px; font-family: var(--rf-font-display-ar); font-size: 16px; color: #FFFDF9; }
+    .ph-hero-shelf p { margin: 0 0 8px; font-size: 10.5px; color: #E2ECE8; opacity: 0.9; }
+    .ph-hero-cta {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #C9A769;
+      color: #0F1A17;
+    }
+    .ph-section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ui-ink);
+    }
+    .ph-section-title span { font-size: 10.5px; color: var(--ui-accent); font-weight: 500; }
+    .ph-book-card {
+      display: flex;
+      gap: 10px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      padding: 9px;
+      align-items: center;
+    }
+    .ph-cover {
+      width: 44px;
+      height: 62px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--rf-font-display-ar);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px;
+      line-height: 1.2;
+      color: #F7F3EB;
+    }
+    .ph-book-meta { flex: 1; min-width: 0; }
+    .ph-book-meta strong { display: block; font-size: 12px; color: var(--ui-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ph-book-meta small { display: block; font-size: 10.5px; color: var(--ui-muted); margin-bottom: 4px; }
+    .ph-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .ph-status.avail { background: var(--ui-avail-bg); color: var(--ui-avail); }
+    .ph-status.due { background: var(--ui-due-bg); color: var(--ui-due); }
+    .ph-status.over { background: var(--ui-over-bg); color: var(--ui-over); }
+    .ph-status.info { background: var(--ui-info-bg); color: var(--ui-info); }
+    .ph-tabbar {
+      display: flex;
+      justify-content: space-around;
+      background: var(--ui-card);
+      border-top: 1px solid var(--ui-border);
+      padding: 8px 6px 10px;
+      font-size: 10px;
+      color: var(--ui-muted);
+    }
+    .ph-tabbar .t-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .ph-tabbar .t-item.active { color: var(--ui-primary); font-weight: 700; }
+
+    /* Screen 2 detail cover */
+    .ph-detail-cover {
+      height: 158px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #163A32 0%, #0D251F 100%);
+      border: 1px solid rgba(201, 167, 105, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #F7F3EB;
+      padding: 14px;
+      text-align: center;
+      position: relative;
+    }
+    .ph-detail-cover .book-orn {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+    .ph-detail-cover h6 { margin: 0; font-family: var(--rf-font-display-ar); font-size: 19px; color: #FFFDF9; }
+    .ph-detail-cover small { color: #C9A769; font-size: 11px; }
+    .ph-host-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .ph-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ui-avail-bg);
+      color: var(--ui-avail);
+    }
+    .ph-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .ph-info-box {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .ph-info-box small { display: block; font-size: 9.5px; color: var(--ui-muted); }
+    .ph-info-box strong { font-size: 11.5px; color: var(--ui-ink); }
+    .ph-btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ui-primary);
+      color: var(--ui-on-primary);
+      font-family: var(--rf-font-body-ar);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 10px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    /* Screen 3 progress */
+    .ph-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      text-align: center;
+      font-size: 10.5px;
+    }
+    .ph-seg span { padding: 5px 4px; border-radius: 7px; color: var(--ui-muted); font-weight: 500; }
+    .ph-seg span.active { background: var(--ui-primary); color: var(--ui-on-primary); font-weight: 600; }
+    .ph-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--ui-border);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .ph-progress > i { display: block; height: 100%; border-radius: 999px; }
+
+    .phone-label {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ui-muted);
+    }
+    .phone-label strong { color: var(--ui-ink); display: block; font-size: 13.5px; }
+
+    /* Component Strip */
+    .component-strip {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ui-border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .comp-box {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--ui-ink);
+    }
+    .comp-box h4 {
+      font-family: var(--rf-font-body-ar);
+      font-size: 13px;
+      color: var(--ui-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .comp-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .ui-btn {
+      font-family: var(--rf-font-body-ar);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .ui-btn.pri { background: var(--ui-primary); color: var(--ui-on-primary); }
+    .ui-btn.sec { background: var(--ui-secondary); color: #F7F3EB; }
+    .ui-btn.ghost { background: transparent; border-color: var(--ui-border); color: var(--ui-ink); }
+    .ui-btn.dis { background: var(--ui-alt); color: var(--ui-muted); opacity: 0.65; cursor: not-allowed; }
+    .ui-input {
+      flex: 1;
+      min-width: 180px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--rf-font-body-ar);
+      font-size: 12.5px;
+      color: var(--ui-ink);
+    }
+    .ui-input:focus { outline: none; border-color: var(--ui-accent); box-shadow: 0 0 0 3px rgba(184, 147, 82, 0.28); }
+
+    /* ==================== CH 07: APPLICATIONS ==================== */
+    .app-card {
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--rf-shadow-sm);
+    }
+    .app-card img.mockup-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .app-card-body {
+      padding: 22px 26px;
+    }
+    .app-card-body h3 { font-size: 24px; margin-bottom: 6px; }
+    .app-card-body p { font-size: 14px; color: var(--rf-text-secondary); margin: 0; }
+
+    /* Realistic CSS/SVG Editorial Flat-Lay Card: Bookmark & Ex-Libris */
+    .flatlay-scene {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      background:
+        linear-gradient(108deg, #EFE9DF 0%, #E7DFD2 46%, #5C4033 46.2%, #473025 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 4.5vw, 56px);
+      padding: 28px 36px;
+    }
+    .flatlay-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(92deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 18px),
+        radial-gradient(ellipse 65% 80% at 22% 18%, rgba(255, 253, 249, 0.55) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .bookmark-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: rotate(-4deg);
+      filter: drop-shadow(0 18px 28px rgba(28, 25, 23, 0.24));
+    }
+    .tassel-cord {
+      width: 3px;
+      height: 22px;
+      background: #163A32;
+      margin-bottom: -4px;
+      border-radius: 2px;
+    }
+    .tassel-knot {
+      width: 11px;
+      height: 9px;
+      border-radius: 4px;
+      background: #B89352;
+      margin-bottom: -2px;
+    }
+    .tassel-skirt {
+      width: 18px;
+      height: 30px;
+      background: repeating-linear-gradient(90deg, #163A32 0px, #163A32 2px, #215246 2px, #215246 4px);
+      border-radius: 2px 2px 5px 5px;
+      margin-bottom: -14px;
+      z-index: 0;
+    }
+    .bookmark-card {
+      position: relative;
+      width: 118px;
+      height: 280px;
+      background: linear-gradient(160deg, #FFFDF9 0%, #F4EFE4 100%);
+      border-radius: 6px;
+      border: 1px solid rgba(184, 147, 82, 0.45);
+      padding: 12px 10px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      z-index: 1;
+    }
+    .bookmark-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(184, 147, 82, 0.35);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .eyelet {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #EFE9DD;
+      border: 3px solid #B89352;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.22);
+    }
+    .bookmark-card img { width: 54px; height: 54px; }
+    .bookmark-card .bm-word {
+      font-family: var(--rf-font-display-ar);
+      font-size: 20px;
+      color: #163A32;
+      line-height: 1;
+    }
+    .bookmark-card .bm-en {
+      font-family: var(--rf-font-display-en);
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      color: #8E6E35;
+      text-transform: uppercase;
+      direction: ltr;
+    }
+    .bookmark-card .bm-line {
+      font-size: 9px;
+      color: #6B655E;
+      line-height: 1.45;
+      padding: 0 4px;
+    }
+
+    .exlibris-card {
+      position: relative;
+      z-index: 2;
+      width: 248px;
+      min-height: 292px;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 20%, #1E4C42 0%, #163A32 62%, #0F2923 100%);
+      border-radius: 10px;
+      padding: 18px 20px;
+      border: 1px solid rgba(201, 167, 105, 0.55);
+      box-shadow: 0 22px 38px rgba(15, 26, 23, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #F3EFE6;
+      transform: rotate(2deg);
+    }
+    .exlibris-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 167, 105, 0.38);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .exlibris-card img { width: 112px; height: auto; margin-top: 4px; }
+    .ex-title {
+      font-size: 10px;
+      color: #C9A769;
+      margin: 6px 0 12px;
+      letter-spacing: 0;
+    }
+    .ex-fields {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-bottom: 6px;
+      font-size: 10.5px;
+      color: rgba(243, 239, 230, 0.86);
+    }
+    .ex-line {
+      border-bottom: 1px dashed rgba(201, 167, 105, 0.52);
+      padding-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ex-line em { font-style: normal; color: #C9A769; font-family: var(--rf-font-display-ar); font-size: 11.5px; }
+
+    .brass-pen {
+      position: relative;
+      z-index: 2;
+      width: 14px;
+      height: 256px;
+      border-radius: 999px 999px 4px 4px;
+      background: linear-gradient(90deg, #8B6A2E 0%, #DFC285 38%, #B89352 68%, #6D5223 100%);
+      box-shadow: 10px 14px 20px rgba(0, 0, 0, 0.35);
+      transform: rotate(9deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .brass-pen::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      right: -3px;
+      width: 3px;
+      height: 62px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #EAD196, #9C7A3D);
+    }
+    .brass-pen::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 22px solid #2A2521;
+      margin-bottom: -20px;
+    }
+    .ex-mini-seal {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      background: rgba(255, 253, 249, 0.92);
+      color: #163A32;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 147, 82, 0.45);
+      z-index: 3;
+    }
+
+    /* ==================== CH 08: DEVELOPER HANDOFF ==================== */
+    .code-panel {
+      background: #0F1A17;
+      color: #F3EFE6;
+      border-radius: 18px;
+      border: 1px solid rgba(201, 167, 105, 0.3);
+      overflow: hidden;
+      box-shadow: var(--rf-shadow-md);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #172722;
+      border-bottom: 1px solid rgba(243, 239, 230, 0.1);
+      font-family: var(--rf-font-mono);
+      font-size: 12px;
+      color: var(--rf-gold-400);
+      direction: ltr;
+    }
+    .copy-code-btn {
+      background: rgba(201, 167, 105, 0.15);
+      color: var(--rf-gold-400);
+      border: 1px solid rgba(201, 167, 105, 0.45);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: var(--rf-font-body-ar);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { background: var(--rf-gold-400); color: #0F1A17; }
+    .code-panel pre {
+      margin: 0;
+      padding: 20px;
+      max-height: 360px;
+      overflow: auto;
+      font-family: var(--rf-font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      direction: ltr;
+      text-align: left;
+      color: #E2ECE8;
+    }
+
+    .asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--rf-bg-card);
+      border: 1px solid var(--rf-border-default);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .asset-table th {
+      background: var(--rf-emerald-800);
+      color: var(--rf-paper-000);
+      padding: 11px 14px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .asset-table td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--rf-border-subtle);
+      vertical-align: middle;
+    }
+
+    /* Footer */
+    .brand-footer {
+      background: var(--rf-emerald-900);
+      color: rgba(243, 239, 230, 0.8);
+      padding: 54px 0 42px;
+      border-top: 2px solid var(--rf-gold-500);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-brand img { width: 48px; height: 48px; }
+    .footer-brand strong {
+      display: block;
+      font-family: var(--rf-font-display-ar);
+      font-size: 26px;
+      color: var(--rf-paper-000);
+      line-height: 1.1;
+    }
+    .footer-brand span { color: var(--rf-gold-400); font-size: 12.5px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F1A17;
+      color: #F3EFE6;
+      border: 1px solid rgba(201, 167, 105, 0.55);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 240ms var(--rf-ease);
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .phones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4, .swatch-grid, .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-blueprint-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .mood-grid, .phones-grid, .component-strip, .pattern-grid-demo { grid-template-columns: 1fr; }
+      .type-row { grid-template-columns: 1fr; gap: 8px; }
+      .type-meta { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--rf-border-subtle); padding-bottom: 8px; }
+      .pattern-single { border-left: 0; border-bottom: 1px solid var(--rf-border-subtle); }
+      .flatlay-scene { padding: 24px 16px; gap: 18px; min-height: 310px; }
+      .brass-pen { display: none; }
+      .exlibris-card { width: 205px; min-height: 256px; }
+    }
+
+    /* ==================== PRINT / PDF READY ==================== */
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #F7F3EB !important; font-size: 11pt; }
+      .brand-nav, .btn-print, .theme-toggle, .copy-code-btn, .pattern-bar .pattern-btns, .toast { display: none !important; }
+      .cover { min-height: 250mm; page-break-after: always; break-after: page; }
+      .chapter { padding: 28px 0; page-break-before: always; break-before: page; border-bottom: none; }
+      .toc-section { page-break-after: always; break-after: page; }
+      .card, .swatch-card, .app-card, .phone-frame, .mood-card, .dont-card, .code-panel {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .code-panel pre { max-height: none; overflow: visible; font-size: 8.5pt; }
+      .phones-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px; }
+      .phone-frame { padding: 5px; border-radius: 18px; }
+      .phone-screen { min-height: auto; border-radius: 14px; font-size: 8.5pt; }
+      .brand-footer { page-break-before: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================== COVER ========================== -->
+  <header class="cover" id="cover">
+    <div class="cover-frame" aria-hidden="true"></div>
+    <div class="cover-top">
+      <div>منصة رفوف لتبادل وإعارة الكتب</div>
+      <div class="cover-edition"><span class="dot"></span> الإصدار 1.0 · معتمد</div>
+    </div>
+
+    <div class="cover-center">
+      <img class="cover-emblem" src="assets/brand-kit/logos/rufoof-mark-dark.svg" alt="شعار رفوف — الراء والصفحات" />
+      <div class="cover-kicker">دليل الهوية البصرية الرسمي</div>
+      <h1 class="cover-title-ar">رفوف</h1>
+      <div class="cover-title-en">RUFOOF</div>
+      <div class="cover-rule"></div>
+      <p class="cover-tagline">«لكل كتاب قارئ جديد، ولكل مكتبة باب مفتوح.»</p>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-meta-grid">
+        <div class="cover-meta-item">
+          <small>نظام الألوان</small>
+          <span>مكتبة الزمرد والورق</span>
+        </div>
+        <div class="cover-meta-item">
+          <small>نظام الخطوط</small>
+          <span class="ltr">Amiri + IBM Plex</span>
+        </div>
+        <div class="cover-meta-item">
+          <small>الرمز المعتمد</small>
+          <span>الراء والصفحات</span>
+        </div>
+      </div>
+      <div>دليل مرجعي للتصميم والتطوير والطباعة · 2026</div>
+    </div>
+  </header>
+
+  <!-- ========================== STICKY NAV ========================== -->
+  <nav class="brand-nav" aria-label="التنقل بين فصول الدليل">
+    <div class="brand-nav-inner">
+      <a class="nav-logo" href="#cover">
+        <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" alt="رفوف" />
+        <strong>رفوف</strong>
+      </a>
+      <div class="nav-links">
+        <a href="#ch-01">01 الاستراتيجية</a>
+        <a href="#ch-02">02 الشعار</a>
+        <a href="#ch-03">03 الألوان</a>
+        <a href="#ch-04">04 الخطوط</a>
+        <a href="#ch-05">05 الإلهام</a>
+        <a href="#ch-06">06 واجهة التطبيق</a>
+        <a href="#ch-07">07 التطبيقات</a>
+        <a href="#ch-08">08 حزمة المطورين</a>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+  </nav>
+
+  <!-- ========================== TABLE OF CONTENTS ========================== -->
+  <section class="toc-section" aria-label="فهرس الدليل">
+    <div class="container">
+      <div class="eyebrow-pill">فهرس الدليل الرسمي</div>
+      <h2 style="font-size: 28px;">بنية الهوية البصرية لمنصة رفوف</h2>
+      <div class="toc-grid">
+        <a class="toc-item" href="#ch-01"><span class="num">CH 01</span><strong>قصة الهوية والاستراتيجية</strong><span>الرسالة، القيم، نبرة الصوت والنصوص</span></a>
+        <a class="toc-item" href="#ch-02"><span class="num">CH 02</span><strong>نظام الشعار</strong><span>الراء والصفحات، الشبكة، قواعد الاستخدام</span></a>
+        <a class="toc-item" href="#ch-03"><span class="num">CH 03</span><strong>نظام الألوان</strong><span>الزمرد والورق، WCAG، الليلي والنهاري</span></a>
+        <a class="toc-item" href="#ch-04"><span class="num">CH 04</span><strong>نظام الخطوط</strong><span>Amiri و IBM Plex ومقياس الطباعة</span></a>
+        <a class="toc-item" href="#ch-05"><span class="num">CH 05</span><strong>لوحة الإلهام والزخرفة</strong><span>التصوير الفوتوغرافي والنمط الهندسي</span></a>
+        <a class="toc-item" href="#ch-06"><span class="num">CH 06</span><strong>نظام واجهة التطبيق</strong><span>3 شاشات حيّة بالوضعين الفاتح والداكن</span></a>
+        <a class="toc-item" href="#ch-07"><span class="num">CH 07</span><strong>التطبيقات الواقعية</strong><span>الكتاب والأيقونة، الحقيبة، فاصل القراءة</span></a>
+        <a class="toc-item" href="#ch-08"><span class="num">CH 08</span><strong>حزمة المطورين</strong><span>CSS و JSON Tokens وملفات SVG الـ 12</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 01: BRAND STRATEGY ========================== -->
+  <section class="chapter" id="ch-01">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 01</div>
+          <h2 class="chapter-title">قصة الهوية والاستراتيجية</h2>
+          <span class="chapter-en">Brand Strategy &amp; Voice</span>
+        </div>
+        <p class="chapter-lead">
+          «رفوف» جسر ثقافي دافئ يحيي الكتب الساكنة على الرفوف، ويفتح أبواب المكتبات الشخصية والعامة والتجارية أمام قرّاء جدد في بيئة هادئة وموثوقة.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow-pill">الرسالة والرؤية</div>
+          <h3 style="font-size: 24px; margin-bottom: 10px;">نحول القراءة الفردية إلى عادة مجتمعية راقية</h3>
+          <p style="font-size: 14.5px; color: var(--rf-text-secondary); margin-bottom: 12px;">
+            تهدف منصة <strong>رفوف</strong> إلى تسهيل اكتشاف الكتب وإعارتها وتبادلها بين الأفراد والمكتبات المحلية بسلاسة رقمية تحترم هيبة الكتاب الورقي وخصوصية صاحبه.
+          </p>
+          <p style="font-size: 14.5px; color: var(--rf-text-secondary); margin: 0;">
+            كل تفصيل بصري في هذه الهوية — من لون الزمرد العميق والورق الكريمي، إلى انسيابية حرف الراء — مصمم ليمنح المستخدم شعور دخول مكتبة عربية عريقة ومنظمة ومرحّبة.
+          </p>
+        </div>
+
+        <div class="card card-emerald">
+          <div class="eyebrow-pill dark">الجمهور المستهدف</div>
+          <h3 style="font-size: 24px; margin-bottom: 14px;">أربع ركائز في مجتمع رفوف</h3>
+          <ul style="margin: 0; padding-right: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: rgba(243,239,230,0.92);">
+            <li><strong>القرّاء المستقلون:</strong> يبحثون عن كتب قيّمة قريبة منهم وتجربة استعارة واضحة بلا تعقيد.</li>
+            <li><strong>المكتبات الشخصية والمنزلية:</strong> يرغبون في مشاركة مقتنياتهم بأمان مع توثيق دقيق لحالة كل كتاب وموعد عودته.</li>
+            <li><strong>المكتبات التجارية والمستقلة:</strong> يوسعون حضورهم الثقافي ويتحولون إلى نقاط إعارة واستلام موثوقة في أحيائهم.</li>
+            <li><strong>المكتبات العامة والثقافية:</strong> يحتاجون واجهة رقمية وقورة ترفع نسبة الإعارة والتفاعل مع المجتمع المحلي.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tagline-banner">
+        <blockquote>«لكل كتاب قارئ جديد، ولكل مكتبة باب مفتوح.»</blockquote>
+        <cite>الشعار اللفظي الرسمي المعتمد — Official Brand Tagline</cite>
+      </div>
+
+      <h3 class="sub-heading">القيم الجوهرية الأربع</h3>
+      <div class="grid-4">
+        <div class="value-card">
+          <div class="v-num">01 / LUXURIOUS</div>
+          <h4>فخم</h4>
+          <p>رقيّ هادئ يستلهم جمال التجليد الفاخر والذهب العتيق دون صخب أو مبالغة استعراضية.</p>
+        </div>
+        <div class="value-card">
+          <div class="v-num">02 / CALM</div>
+          <h4>هادئ</h4>
+          <p>مساحات بيضاء مريحة، وتباين متزن يليق بطقوس القراءة والتصفح العميق بعيداً عن الضجيج.</p>
+        </div>
+        <div class="value-card">
+          <div class="v-num">03 / WARM</div>
+          <h4>دافئ</h4>
+          <p>ألوان ورق القطن وخشب الجوز ولغة مخاطبة إنسانية ودودة تحتفي بالثقة بين القارئ وصاحب المكتبة.</p>
+        </div>
+        <div class="value-card">
+          <div class="v-num">04 / CULTURAL</div>
+          <h4>ثقافي</h4>
+          <p>أصالة عربية معاصرة تستحضر خط النسخ الأدبي والزخرفة المتزنة وتخاطب الذائقة المعرفية.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">نبرة الصوت وأمثلة نصوص التطبيق (Microcopy)</h3>
+      <p style="font-size: 14px; color: var(--rf-text-secondary); margin-bottom: 16px;">
+        تتحدث «رفوف» بلغة عربية فصيحة سلسة، قريبة من القلب، ومختصرة. نبتعد عن الأسلوب الإداري الجاف أو التنبيهات الحادة، ونستخدم دفء أمين المكتبة اللبق.
+      </p>
+      <table class="voice-table">
+        <thead>
+          <tr>
+            <th style="width: 19%;">الموقف في التطبيق</th>
+            <th style="width: 44%;">افعل — نبرة رفوف المعتمدة ✓</th>
+            <th style="width: 37%;">تجنّب — نبرة غير ملائمة ✕</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>رسالة الترحيب</strong></td>
+            <td class="voice-do">«أهلاً بك في رفوف. كل كتاب هنا ينتظر قارئه الجديد — اكتشف ما يقرأه جيرانك اليوم.»</td>
+            <td class="voice-dont">«مرحباً! سجّل الآن واستمتع بأفضل تطبيق لاستعارة الكتب مجاناً!»</td>
+          </tr>
+          <tr>
+            <td><strong>قبول طلب استعارة</strong></td>
+            <td class="voice-do">«خبرٌ سارّ! وافقت مكتبة السيدة مريم على إعارتك كتاب «ثلاثية غرناطة». يمكنك التنسيق للاستلام خلال يومين.»</td>
+            <td class="voice-dont">«تمت الموافقة على الطلب رقم #4821 بنجاح.»</td>
+          </tr>
+          <tr>
+            <td><strong>تذكير لطيف بالإرجاع</strong></td>
+            <td class="voice-do">«نتمنى أنك استمتعت بقراءة الكتاب. بقي يومان على موعد عودته لرفّ مكتبته لتعمّ الفائدة على قارئ آخر.»</td>
+            <td class="voice-dont">«تنبيه: تأخر موعد إرجاع الكتاب قريب! يرجى التسليم فوراً.»</td>
+          </tr>
+          <tr>
+            <td><strong>رفّ فارغ (مكتبتي)</strong></td>
+            <td class="voice-do">«رفّك لا يزال هادئاً. أضف أول كتاب من مكتبتك أو تصفح الرفوف القريبة لبدء رحلتك.»</td>
+            <td class="voice-dont">«لا توجد بيانات لعرضها حالياً (0 عناصر).»</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========================== CH 02: LOGO SYSTEM ========================== -->
+  <section class="chapter alt" id="ch-02">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 02</div>
+          <h2 class="chapter-title">نظام الشعار — الراء والصفحات</h2>
+          <span class="chapter-en">Logo System · The Flowing Raa &amp; Pages</span>
+        </div>
+        <p class="chapter-lead">
+          انسيابية حرف الراء العربي تتداخل مع قوسين متدرجين يمثلان الصفحات المفتوحة وطبقات الرفوف، تتوّجها نقطة ماسية تراثية وتستقر على خط أساس معماري رصين.
+        </p>
+      </div>
+
+      <h3 class="sub-heading" style="margin-top: 0;">القفل الثنائي الأفقي والرأسي (Bilingual Lockups)</h3>
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="logo-stage light">
+          <img class="lockup-h" src="assets/brand-kit/logos/rufoof-lockup-horizontal-light.svg" alt="القفل الأفقي — فاتح" />
+          <div class="logo-caption">
+            <span>القفل الأفقي · الوضع الفاتح <span class="mono">(440×120)</span></span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-horizontal-light.svg" download>تحميل SVG ↓</a>
+          </div>
+        </div>
+        <div class="logo-stage dark">
+          <img class="lockup-h" src="assets/brand-kit/logos/rufoof-lockup-horizontal-dark.svg" alt="القفل الأفقي — داكن" />
+          <div class="logo-caption">
+            <span>القفل الأفقي · الوضع الداكن <span class="mono">(440×120)</span></span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-horizontal-dark.svg" download>تحميل SVG ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="logo-stage light">
+          <img class="lockup-s" src="assets/brand-kit/logos/rufoof-lockup-stacked-light.svg" alt="القفل الرأسي — فاتح" />
+          <div class="logo-caption">
+            <span>القفل الرأسي · الوضع الفاتح <span class="mono">(280×260)</span></span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-stacked-light.svg" download>تحميل SVG ↓</a>
+          </div>
+        </div>
+        <div class="logo-stage dark">
+          <img class="lockup-s" src="assets/brand-kit/logos/rufoof-lockup-stacked-dark.svg" alt="القفل الرأسي — داكن" />
+          <div class="logo-caption">
+            <span>القفل الرأسي · الوضع الداكن <span class="mono">(280×260)</span></span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-stacked-dark.svg" download>تحميل SVG ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">الرموز المفردة والأحادية (Marks &amp; Monochrome)</h3>
+      <div class="grid-4">
+        <div class="logo-stage paper">
+          <img class="mark-sm" src="assets/brand-kit/logos/rufoof-mark-emerald.svg" alt="الرمز الأساسي زمردي" />
+          <div class="logo-caption">
+            <span>الأساسي (زمرد + ذهب)</span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-emerald.svg" download>SVG ↓</a>
+          </div>
+        </div>
+        <div class="logo-stage dark">
+          <img class="mark-sm" src="assets/brand-kit/logos/rufoof-mark-dark.svg" alt="الرمز الليلي" />
+          <div class="logo-caption">
+            <span>الليلي (كتان + ذهب)</span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-dark.svg" download>SVG ↓</a>
+          </div>
+        </div>
+        <div class="logo-stage light">
+          <img class="mark-sm" src="assets/brand-kit/logos/rufoof-mark-mono-dark.svg" alt="الرمز الأحادي الداكن" />
+          <div class="logo-caption">
+            <span>أحادي داكن <span class="mono" dir="ltr">#163A32</span></span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-mono-dark.svg" download>SVG ↓</a>
+          </div>
+        </div>
+        <div class="logo-stage emerald">
+          <img class="mark-sm" src="assets/brand-kit/logos/rufoof-mark-mono-light.svg" alt="الرمز الأحادي الفاتح" />
+          <div class="logo-caption">
+            <span>أحادي فاتح <span class="mono" dir="ltr">#F7F3EB</span></span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-mono-light.svg" download>SVG ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">أيقونات التطبيق المعتمدة (App Icons · 512×512)</h3>
+      <div class="grid-2">
+        <div class="logo-stage paper" style="min-height: 210px;">
+          <img class="app-icon" src="assets/brand-kit/logos/rufoof-app-icon-emerald.svg" alt="أيقونة التطبيق الزمردية" />
+          <div class="logo-caption">
+            <span>الأيقونة الرئيسية (زمرد عميق + ذهب ناعم) — iOS / Android</span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-app-icon-emerald.svg" download>تحميل SVG ↓</a>
+          </div>
+        </div>
+        <div class="logo-stage dark" style="min-height: 210px;">
+          <img class="app-icon" src="assets/brand-kit/logos/rufoof-app-icon-paper.svg" alt="أيقونة التطبيق الورقية" />
+          <div class="logo-caption">
+            <span>الأيقونة البديلة (ورق طبيعي + زمرد) — الودجات والويب</span>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-app-icon-paper.svg" download>تحميل SVG ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">الشبكة الهندسية والمساحة الآمنة (Construction Grid &amp; Clear Space)</h3>
+      <div class="grid-blueprint-wrap">
+        <img src="assets/brand-kit/logos/rufoof-construction-grid.svg" alt="الشبكة الهندسية لبناء شعار رفوف والمساحة الآمنة" />
+        <div>
+          <div class="eyebrow-pill">وحدة القياس الأساسية: 1x</div>
+          <h4 style="font-size: 22px; margin-bottom: 10px;">رمزية وتناسق الأجزاء</h4>
+          <ul style="margin: 0 0 14px; padding-right: 18px; font-size: 13.5px; color: var(--rf-text-secondary); display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>وحدة المساحة الآمنة (1x):</strong> تُقاس بقطر النقطة الماسية العلوية (nuqta diagonal) من جميع الجهات الأربع دون أي عناصر أو نصوص داخلها.</li>
+            <li><strong>تدرّج سماكة الخطوط:</strong> قوس الراء الخارجي <span class="mono">9u</span>، الصفحة الوسطى <span class="mono">5.5u</span>، الصفحة الداخلية <span class="mono">3.5u</span>، وخط الرف الأساسي <span class="mono">2.5u</span>.</li>
+            <li><strong>النقطة الماسية:</strong> مائلة بزاوية <span class="mono">45°</span> لتعكس إيقاع الخط العربي والتوازن المعرفي.</li>
+          </ul>
+          <a class="dl-link" href="assets/brand-kit/logos/rufoof-construction-grid.svg" download>تحميل مخطط الشبكة الهندسية SVG ↓</a>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">الحد الأدنى للمقاس (Minimum Sizes)</h3>
+      <div class="min-size-strip">
+        <div class="size-sample">
+          <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" width="24" height="24" alt="24px icon" />
+          <strong>الحد الأدنى للأيقونة</strong>
+          <span>24px × 24px (Digital)</span>
+        </div>
+        <div class="size-sample">
+          <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" width="40" height="40" alt="40px icon" />
+          <strong>أيقونة شريط التنقل</strong>
+          <span>40px × 40px</span>
+        </div>
+        <div class="size-sample">
+          <img src="assets/brand-kit/logos/rufoof-lockup-horizontal-light.svg" width="120" height="33" alt="120px lockup" />
+          <strong>الحد الأدنى للقفل الأفقي</strong>
+          <span>120px width (min)</span>
+        </div>
+        <div class="size-sample">
+          <img src="assets/brand-kit/logos/rufoof-lockup-horizontal-light.svg" width="210" height="57" alt="210px lockup" />
+          <strong>المقاس المثالي للويب</strong>
+          <span>210px width (optimal)</span>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">قواعد الاستخدام — الممنوعات الستة (Logo Misuse Do's &amp; Don'ts)</h3>
+      <div class="grid-3">
+        <div class="dont-card">
+          <div class="dont-visual">
+            <span class="x-badge">✕</span>
+            <img src="assets/brand-kit/logos/rufoof-lockup-horizontal-light.svg" style="width: 210px; transform: scaleX(1.22) scaleY(0.72);" alt="تشويه النسب" />
+          </div>
+          <div class="dont-body"><strong>لا تُشوّه النسب</strong><span>يُمنع مطّ الشعار أفقياً أو عمودياً خارج نسبة أبعاده الأصلية.</span></div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-visual">
+            <span class="x-badge">✕</span>
+            <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" style="width: 72px; transform: rotate(22deg);" alt="تدوير الشعار" />
+          </div>
+          <div class="dont-body"><strong>لا تُدِر الشعار</strong><span>يجب أن يبقى خط الرف الأساسي أفقياً تماماً بزاوية 0°.</span></div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-visual" style="background: #EFE9DD;">
+            <span class="x-badge">✕</span>
+            <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" style="width: 72px; filter: hue-rotate(155deg) saturate(3.2) brightness(1.08);" alt="ألوان غير معتمدة" />
+          </div>
+          <div class="dont-body"><strong>لا تغيّر الألوان</strong><span>يُمنع استخدام ألوان فاقعة أو خارج نظام الزمرد والورق المعتمد.</span></div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-visual" style="background: #F4EFE6;">
+            <span class="x-badge">✕</span>
+            <img src="assets/brand-kit/logos/rufoof-mark-mono-light.svg" style="width: 72px;" alt="تباين منخفض" />
+          </div>
+          <div class="dont-body"><strong>تجنّب التباين الضعيف</strong><span>لا تضع النسخة الفاتحة على خلفية ورقية فاتحة أو منخفضة التباين.</span></div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-visual">
+            <span class="x-badge">✕</span>
+            <div style="border: 1px solid #A63D32; padding: 3px; display: inline-flex; align-items: center; gap: 4px; background: #fff;">
+              <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" style="width: 58px;" alt="مساحة مزدحمة" />
+              <span style="font-size: 11px; color: #163A32; font-weight: 700;">مهرجان القراءة</span>
+            </div>
+          </div>
+          <div class="dont-body"><strong>لا تنتهك المساحة الآمنة</strong><span>يُمنع إلصاق النصوص أو الإطارات بحدود الشعار داخل نطاق 1x.</span></div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-visual">
+            <span class="x-badge">✕</span>
+            <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" style="width: 72px; filter: drop-shadow(0 0 8px rgba(184, 147, 82, 0.95)) drop-shadow(6px 6px 2px rgba(0, 0, 0, 0.45));" alt="ظلال وتوهج" />
+          </div>
+          <div class="dont-body"><strong>لا تُضف ظلالاً أو توهجاً</strong><span>يحافظ الشعار على نقائه المسطّح دون مؤثرات ثلاثية أو حدود مزدوجة.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 03: COLOR SYSTEM ========================== -->
+  <section class="chapter" id="ch-03">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 03</div>
+          <h2 class="chapter-title">نظام الألوان — مكتبة الزمرد والورق</h2>
+          <span class="chapter-en">Color System · Emerald &amp; Parchment</span>
+        </div>
+        <p class="chapter-lead">
+          انقر على أي بطاقة لون لنسخ رمز <span class="mono">HEX</span> أو متغير <span class="mono">CSS</span> مباشرة. صُممت النسب اللونية لتمنح العين راحة القراءة على ورق طبيعي مع وقار الزمرد والذهب العتيق.
+        </p>
+      </div>
+
+      <h3 class="sub-heading" style="margin-top: 0;">قاعدة التوزيع اللوني <span class="mono">(60 / 30 / 10)</span></h3>
+      <div class="ratio-bar" role="img" aria-label="نسبة توزيع الألوان 60% ورق طبيعي، 30% زمرد وبطاقات، 10% ذهب وجوز">
+        <div class="ratio-seg" style="width: 60%; background: #F7F3EB; color: #1C1917; border-left: 1px solid rgba(28,25,23,0.1);">
+          <span>60% خلفية الورق الطبيعي</span><small class="mono">#F7F3EB · #0F1A17 (Dark)</small>
+        </div>
+        <div class="ratio-seg" style="width: 30%; background: #163A32; color: #F3EFE6;">
+          <span>30% الزمرد والبطاقات</span><small class="mono">#163A32 · #FFFDF9</small>
+        </div>
+        <div class="ratio-seg" style="width: 10%; background: #B89352; color: #1C1917; min-width: 100px; padding-inline: 10px;">
+          <span>10% ذهب</span><small class="mono">#B89352</small>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">لوحة الوضع النهاري (Light Mode — Default)</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card" data-copy="#F7F3EB" onclick="copyText('#F7F3EB', 'HEX')">
+          <div class="swatch-color" style="background: #F7F3EB;"><span class="swatch-role">خلفية</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">ورق طبيعي (Parchment)</div>
+            <div class="swatch-meta"><span>#F7F3EB</span><span>rgb(247, 243, 235)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-bg-canvas', 'CSS var')">--rf-bg-canvas</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#FFFDF9" onclick="copyText('#FFFDF9', 'HEX')">
+          <div class="swatch-color" style="background: #FFFDF9;"><span class="swatch-role">بطاقة</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">بطاقة كريمية (Ivory Card)</div>
+            <div class="swatch-meta"><span>#FFFDF9</span><span>rgb(255, 253, 249)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-bg-card', 'CSS var')">--rf-bg-card</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#EFE9DD" onclick="copyText('#EFE9DD', 'HEX')">
+          <div class="swatch-color" style="background: #EFE9DD;"><span class="swatch-role">سطح بديل</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">ورق دافئ (Surface Alt)</div>
+            <div class="swatch-meta"><span>#EFE9DD</span><span>rgb(239, 233, 221)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-bg-surface-alt', 'CSS var')">--rf-bg-surface-alt</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#163A32" onclick="copyText('#163A32', 'HEX')">
+          <div class="swatch-color" style="background: #163A32;"><span class="swatch-role">أساسي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">أخضر زمردي (Emerald)</div>
+            <div class="swatch-meta"><span>#163A32</span><span>rgb(22, 58, 50)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-color-primary', 'CSS var')">--rf-color-primary</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#5C4033" onclick="copyText('#5C4033', 'HEX')">
+          <div class="swatch-color" style="background: #5C4033;"><span class="swatch-role">ثانوي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">خشب الجوز (Walnut)</div>
+            <div class="swatch-meta"><span>#5C4033</span><span>rgb(92, 64, 51)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-color-secondary', 'CSS var')">--rf-color-secondary</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#B89352" onclick="copyText('#B89352', 'HEX')">
+          <div class="swatch-color" style="background: #B89352;"><span class="swatch-role">لمسة ذهبية</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">نحاس عتيق (Antique Gold)</div>
+            <div class="swatch-meta"><span>#B89352</span><span>rgb(184, 147, 82)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-color-accent', 'CSS var')">--rf-color-accent</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#1C1917" onclick="copyText('#1C1917', 'HEX')">
+          <div class="swatch-color" style="background: #1C1917;"><span class="swatch-role">نص رئيسي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">حبر النص (Ink)</div>
+            <div class="swatch-meta"><span>#1C1917</span><span>rgb(28, 25, 23)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-text-primary', 'CSS var')">--rf-text-primary</span>
+          </div>
+        </div>
+        <div class="swatch-card" data-copy="#6B655E" onclick="copyText('#6B655E', 'HEX')">
+          <div class="swatch-color" style="background: #6B655E;"><span class="swatch-role">نص ثانوي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">رمادي دافئ (Muted)</div>
+            <div class="swatch-meta"><span>#6B655E</span><span>rgb(107, 101, 94)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-text-secondary', 'CSS var')">--rf-text-secondary</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">لوحة الوضع الليلي (Dark Mode — Night Library)</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card" onclick="copyText('#0F1A17', 'HEX')">
+          <div class="swatch-color" style="background: #0F1A17;"><span class="swatch-role">خلفية ليلية</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">ليل الزمرد (Canvas Dark)</div>
+            <div class="swatch-meta"><span>#0F1A17</span><span>rgb(15, 26, 23)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-emerald-900', 'CSS var')">--rf-emerald-900</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#172722', 'HEX')">
+          <div class="swatch-color" style="background: #172722;"><span class="swatch-role">بطاقة داكنة</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">بطاقة ليلية (Card Dark)</div>
+            <div class="swatch-meta"><span>#172722</span><span>rgb(23, 39, 34)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-emerald-850', 'CSS var')">--rf-emerald-850</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#C9A769', 'HEX')">
+          <div class="swatch-color" style="background: #C9A769;"><span class="swatch-role">أساسي / ذهبي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">ذهبي ناعم (Soft Gold)</div>
+            <div class="swatch-meta"><span>#C9A769</span><span>rgb(201, 167, 105)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-gold-400', 'CSS var')">--rf-gold-400</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#7D5D4B', 'HEX')">
+          <div class="swatch-color" style="background: #7D5D4B;"><span class="swatch-role">ثانوي ليلي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">جوز دافئ (Walnut Dark)</div>
+            <div class="swatch-meta"><span>#7D5D4B</span><span>rgb(125, 93, 75)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-walnut-500', 'CSS var')">--rf-walnut-500</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#F3EFE6', 'HEX')">
+          <div class="swatch-color" style="background: #F3EFE6;"><span class="swatch-role">نص رئيسي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">كتان دافئ (Linen Text)</div>
+            <div class="swatch-meta"><span>#F3EFE6</span><span>rgb(243, 239, 230)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-linen-100', 'CSS var')">--rf-linen-100</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#A7B0AA', 'HEX')">
+          <div class="swatch-color" style="background: #A7B0AA;"><span class="swatch-role">نص ثانوي</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">مريمي هادئ (Sage Muted)</div>
+            <div class="swatch-meta"><span>#A7B0AA</span><span>rgb(167, 176, 170)</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-sage-muted', 'CSS var')">--rf-sage-muted</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">ألوان الحالات الوظيفية (Semantic UI Status Colors)</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card" onclick="copyText('#1F6B52', 'HEX')">
+          <div class="swatch-color" style="background: linear-gradient(120deg, #1F6B52 50%, #4FB38B 50%);"><span class="swatch-role">متاح للإعارة</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Available / متاح</div>
+            <div class="swatch-meta"><span>Light: #1F6B52</span><span>Dark: #4FB38B</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-status-available', 'CSS var')">--rf-status-available</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#B57A25', 'HEX')">
+          <div class="swatch-color" style="background: linear-gradient(120deg, #B57A25 50%, #E0A94F 50%);"><span class="swatch-role">قريب الإرجاع</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Due Soon / قريباً</div>
+            <div class="swatch-meta"><span>Light: #B57A25</span><span>Dark: #E0A94F</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-status-due-soon', 'CSS var')">--rf-status-due-soon</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#A63D32', 'HEX')">
+          <div class="swatch-color" style="background: linear-gradient(120deg, #A63D32 50%, #E07367 50%);"><span class="swatch-role">متأخر</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Overdue / متأخر</div>
+            <div class="swatch-meta"><span>Light: #A63D32</span><span>Dark: #E07367</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-status-overdue', 'CSS var')">--rf-status-overdue</span>
+          </div>
+        </div>
+        <div class="swatch-card" onclick="copyText('#2B5B6C', 'HEX')">
+          <div class="swatch-color" style="background: linear-gradient(120deg, #2B5B6C 50%, #69A3B8 50%);"><span class="swatch-role">معلومات</span></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Info / إشعار هادئ</div>
+            <div class="swatch-meta"><span>Light: #2B5B6C</span><span>Dark: #69A3B8</span></div>
+            <span class="copy-chip" onclick="event.stopPropagation(); copyText('--rf-status-info', 'CSS var')">--rf-status-info</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">مصفوفة تباين الوصول القياسي (WCAG 2.1 Contrast Matrix)</h3>
+      <p style="font-size: 13.5px; color: var(--rf-text-secondary); margin-bottom: 14px;">
+        نسب التباين التالية محسوبة رياضياً بدقة وفق معادلة السطوع النسبي <span class="mono">WCAG 2.1 (L1 + 0.05) / (L2 + 0.05)</span>:
+      </p>
+      <div class="wcag-table-wrap">
+        <table class="wcag-table">
+          <thead>
+            <tr>
+              <th>معاينة حية</th>
+              <th>لون النص (Foreground)</th>
+              <th>الخلفية (Background)</th>
+              <th>النسبة الدقيقة</th>
+              <th>المعيار</th>
+              <th>الاستخدام الموصى به</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sample-pill" style="color: #1C1917; background: #FFFDF9;">أبجد رفوف</span></td>
+              <td class="mono">#1C1917</td><td class="mono">#FFFDF9</td><td class="mono"><strong>17.21:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>نصوص القراءة الأساسية داخل البطاقات</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #1C1917; background: #F7F3EB;">أبجد رفوف</span></td>
+              <td class="mono">#1C1917</td><td class="mono">#F7F3EB</td><td class="mono"><strong>15.80:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>النصوص الرئيسية على خلفية الصفحة</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #F3EFE6; background: #0F1A17;">أبجد رفوف</span></td>
+              <td class="mono">#F3EFE6</td><td class="mono">#0F1A17</td><td class="mono"><strong>15.50:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>النص الرئيسي في الوضع الليلي</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #F3EFE6; background: #172722;">أبجد رفوف</span></td>
+              <td class="mono">#F3EFE6</td><td class="mono">#172722</td><td class="mono"><strong>13.56:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>النص داخل البطاقات في الوضع الليلي</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #FFFDF9; background: #163A32;">أبجد رفوف</span></td>
+              <td class="mono">#FFFDF9</td><td class="mono">#163A32</td><td class="mono"><strong>12.26:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>الأزرار الأساسية وعناوين الأغلفة</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #163A32; background: #F7F3EB;">أبجد رفوف</span></td>
+              <td class="mono">#163A32</td><td class="mono">#F7F3EB</td><td class="mono"><strong>11.26:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>العناوين الرئيسية والشعار الفاتح</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #5C4033; background: #F7F3EB;">أبجد رفوف</span></td>
+              <td class="mono">#5C4033</td><td class="mono">#F7F3EB</td><td class="mono"><strong>8.49:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>نصوص ثانوية دافئة ومقتبسات</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #A7B0AA; background: #0F1A17;">أبجد رفوف</span></td>
+              <td class="mono">#A7B0AA</td><td class="mono">#0F1A17</td><td class="mono"><strong>7.99:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>التسميات الثانوية في الوضع الليلي</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #C9A769; background: #0F1A17;">أبجد رفوف</span></td>
+              <td class="mono">#C9A769</td><td class="mono">#0F1A17</td><td class="mono"><strong>7.81:1</strong></td>
+              <td><span class="grade-badge grade-aaa">AAA</span></td><td>التمييز الذهبي والأزرار في الوضع الليلي</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #C9A769; background: #172722;">أبجد رفوف</span></td>
+              <td class="mono">#C9A769</td><td class="mono">#172722</td><td class="mono"><strong>6.83:1</strong></td>
+              <td><span class="grade-badge grade-aa">AA</span></td><td>الروابط والعناصر المميزة على بطاقات الليل</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #6B655E; background: #FFFDF9;">أبجد رفوف</span></td>
+              <td class="mono">#6B655E</td><td class="mono">#FFFDF9</td><td class="mono"><strong>5.67:1</strong></td>
+              <td><span class="grade-badge grade-aa">AA</span></td><td>النص الثانوي والوصف داخل البطاقات</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #6B655E; background: #F7F3EB;">أبجد رفوف</span></td>
+              <td class="mono">#6B655E</td><td class="mono">#F7F3EB</td><td class="mono"><strong>5.20:1</strong></td>
+              <td><span class="grade-badge grade-aa">AA</span></td><td>التواريخ والحواشي على الورق الطبيعي</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #1F6B52; background: #FFFDF9;">متاح الآن</span></td>
+              <td class="mono">#1F6B52</td><td class="mono">#FFFDF9</td><td class="mono"><strong>6.30:1</strong></td>
+              <td><span class="grade-badge grade-aa">AA</span></td><td>شارة «متاح للإعارة» في الوضع النهاري</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #B89352; background: #163A32;">عنوان كبير</span></td>
+              <td class="mono">#B89352</td><td class="mono">#163A32</td><td class="mono"><strong>4.35:1</strong></td>
+              <td><span class="grade-badge grade-large">AA Large</span></td><td>العناوين الكبيرة والأيقونات الزخرفية فقط</td>
+            </tr>
+            <tr>
+              <td><span class="sample-pill" style="color: #B89352; background: #F7F3EB;">زخرفة فقط</span></td>
+              <td class="mono">#B89352</td><td class="mono">#F7F3EB</td><td class="mono"><strong>2.59:1</strong></td>
+              <td><span class="grade-badge grade-fail">Decor Only</span></td><td>للفواصل والحدود والأيقونات — لا يُستخدم للنصوص (استخدم <span class="mono">#8E6E35</span> بديلاً بنسبة <span class="mono">4.66:1</span> على الأبيض)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 04: TYPOGRAPHY ========================== -->
+  <section class="chapter alt" id="ch-04">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 04</div>
+          <h2 class="chapter-title">نظام الخطوط — أميري و IBM Plex</h2>
+          <span class="chapter-en">Typography · Literary Meets Digital</span>
+        </div>
+        <p class="chapter-lead">
+          تجمع المنصة بين شاعرية خط النسخ الأدبي (<strong>Amiri</strong> و <strong>Cormorant Garamond</strong>) للعناوين، ودقة الخط الرقمي الحديث (<strong>IBM Plex Sans Arabic</strong> و <strong>IBM Plex Sans</strong>) لواجهة التطبيق.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="font-card">
+          <div class="eyebrow-pill">عناوين أدبية · Display Serif</div>
+          <div class="font-aa" style="font-family: var(--rf-font-display-ar);">أبجد هوز · رفوف</div>
+          <p style="font-family: var(--rf-font-display-en); font-size: 26px; color: var(--rf-text-accent); letter-spacing: 0.14em; direction: ltr; text-align: right; margin-bottom: 10px;">Cormorant Garamond</p>
+          <p style="font-size: 13.5px; color: var(--rf-text-secondary); margin: 0;">
+            خط <strong>Amiri</strong> (الأوزان 400، 700) لعناوين الكتب والأغلفة والمقتبسات الأدبية. يقابله بالإنجليزية <strong>Cormorant Garamond</strong> بأحرف كبيرة متباعدة (<span class="mono">tracking: 0.28em</span>).
+          </p>
+        </div>
+        <div class="font-card">
+          <div class="eyebrow-pill">واجهة ونصوص · UI Sans-Serif</div>
+          <div class="font-aa" style="font-family: var(--rf-font-body-ar); font-size: 50px; padding-top: 8px;">وضوح رقمي راقٍ</div>
+          <p style="font-family: var(--rf-font-body-en); font-size: 22px; color: var(--rf-text-accent); direction: ltr; text-align: right; margin-bottom: 10px;">IBM Plex Sans Arabic · IBM Plex Sans</p>
+          <p style="font-size: 13.5px; color: var(--rf-text-secondary); margin: 0;">
+            خط <strong>IBM Plex Sans Arabic</strong> (الأوزان 300، 400، 500، 600، 700) للنصوص القرائية، القوائم، الأزرار، وحقول الإدخال مع أرقام واضحة وتباين مريح على الجوال.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">مقياس الطباعة الكامل (Type Scale)</h3>
+      <div class="type-scale-list">
+        <div class="type-row">
+          <div class="type-meta"><strong>Display</strong><code>40px / 2.5rem · 700</code><code>lh: 1.28 · --rf-text-display</code></div>
+          <div style="font-family: var(--rf-font-display-ar); font-size: 40px; font-weight: 700; line-height: 1.28; color: var(--rf-color-primary);">مكتبةُ الحيّ المفتوحة</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Heading 1</strong><code>32px / 2rem · 700</code><code>lh: 1.38 · --rf-text-h1</code></div>
+          <div style="font-family: var(--rf-font-display-ar); font-size: 32px; font-weight: 700; line-height: 1.38; color: var(--rf-color-primary);">لكل كتاب قارئ جديد</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Heading 2</strong><code>24px / 1.5rem · 700</code><code>lh: 1.38 · --rf-text-h2</code></div>
+          <div style="font-family: var(--rf-font-display-ar); font-size: 24px; font-weight: 700; line-height: 1.38; color: var(--rf-color-primary);">مختارات الرفوف القريبة منك</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Heading 3</strong><code>20px / 1.25rem · 600</code><code>lh: 1.5 · --rf-text-h3</code></div>
+          <div style="font-family: var(--rf-font-body-ar); font-size: 20px; font-weight: 600; line-height: 1.5;">تفاصيل الإعارة وموعد التسليم</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Body Large</strong><code>17px / 1.0625rem · 400</code><code>lh: 1.75 · --rf-text-body-lg</code></div>
+          <div style="font-size: 17px; line-height: 1.75;">تسمح منصة رفوف باستعارة الكتب الورقية بسهولة وشفافية بين القراء والمكتبات المستقلة.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Body Regular</strong><code>16px / 1rem · 400</code><code>lh: 1.75 · --rf-text-body</code></div>
+          <div style="font-size: 16px; line-height: 1.75;">كل كتاب يُعار في رفوف يعود محمّلاً بقصة جديدة، ورأي قارئ آخر يُثري تجربة المكتبة.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Body Small / UI</strong><code>14px / 0.875rem · 500</code><code>lh: 1.5 · --rf-text-body-sm</code></div>
+          <div style="font-size: 14px; font-weight: 500; line-height: 1.5;">مكتبة موثّقة · تبعد عنك 1.2 كم · متاح للإعارة لمدة 14 يوماً</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><strong>Caption / Meta</strong><code>12px / 0.75rem · 500</code><code>lh: 1.5 · --rf-text-caption</code></div>
+          <div style="font-size: 12px; color: var(--rf-text-secondary); display: flex; justify-content: space-between; align-items: center;">
+            <span>أُضيف إلى الرف منذ 3 أيام · رقم التصنيف الأدبي: 813</span>
+            <span class="en-serif" style="font-size: 11px; color: var(--rf-text-accent);">RUFOOF · EDITION 1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">قواعد الطباعة العربية الصحيحة (RTL Typographic Rules)</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h4 style="font-size: 20px; margin-bottom: 6px;">صفر تباعد للحروف العربية</h4>
+          <p style="font-size: 13.5px; color: var(--rf-text-secondary); margin: 0;">لا تُطبّق خاصية <span class="mono">letter-spacing</span> على أي نص عربي مطلقاً لأنها تقطع وصل الحروف وتفسد جمال الخط.</p>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 20px; margin-bottom: 6px;">ارتفاع سطر سخيّ للقراءة</h4>
+          <p style="font-size: 13.5px; color: var(--rf-text-secondary); margin: 0;">استخدم <span class="mono">line-height: 1.75</span> في الفقرات و<span class="mono">1.35+</span> في عناوين <strong>Amiri</strong> لاستيعاب الحركات والنقاط دون تداخل.</p>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 20px; margin-bottom: 6px;">تباعد الكلمة اللاتينية فقط</h4>
+          <p style="font-size: 13.5px; color: var(--rf-text-secondary); margin: 0;">يقتصر التباعد العريض (<span class="mono">0.28em</span>) على كلمة <span class="en-serif" style="font-size: 12px;">RUFOOF</span> والعناوين الإنجليزية الكبيرة بأحرف Uppercase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 05: MOODBOARD & PATTERN ========================== -->
+  <section class="chapter" id="ch-05">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 05</div>
+          <h2 class="chapter-title">لوحة الإلهام والتصوير والزخرفة</h2>
+          <span class="chapter-en">Moodboard, Art Direction &amp; Pattern</span>
+        </div>
+        <p class="chapter-lead">
+          التوجيه الفني يجمع بين دفء الضوء الطبيعي، ملمس الورق والكتان وخشب الجوز، والهندسة العربية الهادئة في صور صادقة تخلو من التصنّع أو الفلاتر الحادة.
+        </p>
+      </div>
+
+      <div class="mood-grid">
+        <figure class="mood-card" style="margin: 0;">
+          <img src="assets/moodboard/moodboard-1-library-atmosphere.png" alt="أجواء المكتبة الدافئة" />
+          <figcaption><strong>01 · أجواء المكتبة</strong><span>رفوف خشبية متناسقة، ضوء نهاري هادئ عبر النوافذ، وعمق بصري دافئ.</span></figcaption>
+        </figure>
+        <figure class="mood-card" style="margin: 0;">
+          <img src="assets/moodboard/moodboard-2-editorial-tactile.png" alt="الخامات والملمس التحريري" />
+          <figcaption><strong>02 · الملمس التحريري</strong><span>ورق القطن الطبيعي، أغلفة الكتان، النحاس العتيق، وتفاصيل التجليد المطبوعة.</span></figcaption>
+        </figure>
+        <figure class="mood-card" style="margin: 0;">
+          <img src="assets/moodboard/moodboard-3-arabic-geometry-modern.png" alt="الهندسة العربية المعاصرة" />
+          <figcaption><strong>03 · الهندسة العربية المعاصرة</strong><span>استلهام الأقواس والإيقاع المعماري والنقطة الماسية بروح معاصرة غير مثقلة.</span></figcaption>
+        </figure>
+        <figure class="mood-card" style="margin: 0;">
+          <img src="assets/moodboard/moodboard-4-reading-community.png" alt="مجتمع القراءة والمشاركة" />
+          <figcaption><strong>04 · مجتمع القراءة</strong><span>لحظات إنسانية دافئة لتبادل الكتب واللقاء في المقاهي والمكتبات المحلية.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="grid-3" style="margin-top: 20px;">
+        <div class="card">
+          <h4 style="font-size: 19px; margin-bottom: 6px;">الإضاءة الطبيعية</h4>
+          <p style="font-size: 13px; color: var(--rf-text-secondary); margin: 0;">ضوء نافذة جانبي دافئ وظلال ناعمة. تجنّب الفلاش المباشر أو الإضاءة الباردة الزرقاء.</p>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 19px; margin-bottom: 6px;">الانسجام اللوني</h4>
+          <p style="font-size: 13px; color: var(--rf-text-secondary); margin: 0;">خامات طبيعية من عائلة الزمرد والكريمي والجوز والكتان مع لمسة نحاسية دقيقة.</p>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 19px; margin-bottom: 6px;">الهدوء البصري</h4>
+          <p style="font-size: 13px; color: var(--rf-text-secondary); margin: 0;">تكوين متوازن يحترم الكتاب بطلاً للمشهد مع مساحة تنفس واسعة حول العناصر.</p>
+        </div>
+      </div>
+
+      <div class="pattern-showcase">
+        <div class="pattern-bar">
+          <div>
+            <strong style="color: var(--rf-color-primary); font-size: 14.5px;">وحدة الزخرفة المتكررة — Pattern Motif</strong>
+            <span class="mono" style="margin-right: 10px; font-size: 11.5px; color: var(--rf-text-secondary);">rufoof-pattern-motif.svg · 240×240 seamless</span>
+          </div>
+          <div class="pattern-btns" style="display: flex; gap: 6px; align-items: center;">
+            <button type="button" class="pattern-btn active" onclick="setPatternMode('light', this)">ورق فاتح</button>
+            <button type="button" class="pattern-btn" onclick="setPatternMode('emerald', this)">زمرد عميق</button>
+            <button type="button" class="pattern-btn" onclick="setPatternMode('dark', this)">ليل داكن</button>
+            <a class="dl-link" href="assets/brand-kit/logos/rufoof-pattern-motif.svg" download>SVG ↓</a>
+          </div>
+        </div>
+        <div class="pattern-grid-demo">
+          <div class="pattern-single">
+            <img src="assets/brand-kit/logos/rufoof-pattern-motif.svg" alt="وحدة الزخرفة المفردة" />
+            <span class="mono" style="font-size: 11px; color: var(--rf-text-secondary);">Single Tile (240×240)</span>
+          </div>
+          <div class="pattern-tiled" id="patternTiled">
+            <div class="pattern-overlay-chip">نمط متكرر بلا فواصل — مثالي للأغلفة وبطاقات الترحيب</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 06: APP UI KIT ========================== -->
+  <section class="chapter alt" id="ch-06">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 06</div>
+          <h2 class="chapter-title">نظام واجهة التطبيق — حيّ وتفاعلي</h2>
+          <span class="chapter-en">App UI Kit · Light &amp; Dark Mode</span>
+        </div>
+        <p class="chapter-lead">
+          بدّل بين الوضع النهاري والليلي لمعاينة الشاشات الثلاث الأساسية ومكوّنات الواجهة بالألوان والمتغيرات المعتمدة مباشرة.
+        </p>
+      </div>
+
+      <div class="ui-showcase-wrap" id="uiShowcase" data-ui-theme="light">
+        <div class="ui-toolbar">
+          <div>
+            <h3>معاينة التطبيق (ثلاث شاشات متكاملة)</h3>
+            <p>مكتبة الزمرد والورق · RTL عربي · خط Amiri للعناوين و IBM Plex Sans Arabic للواجهة</p>
+          </div>
+          <div class="theme-toggle" role="tablist" aria-label="تبديل وضع واجهة التطبيق">
+            <button type="button" class="active" data-set-ui="light" onclick="setUiTheme('light')">☀ الوضع النهاري</button>
+            <button type="button" data-set-ui="dark" onclick="setUiTheme('dark')">☾ الوضع الليلي</button>
+          </div>
+        </div>
+
+        <div class="phones-grid">
+          <!-- Screen 1: Home & Discovery -->
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><div class="phone-notch"></div><span>5G · 92%</span></div>
+                <div class="phone-body">
+                  <div class="ph-greet">
+                    <div>
+                      <small>مساء القراءة، عمر</small>
+                      <h5>اكتشف كتابك التالي</h5>
+                    </div>
+                    <div class="ph-avatar">ع</div>
+                  </div>
+                  <div class="ph-search">⌕ ابحث عن كتاب، مؤلف، أو مكتبة قريبة...</div>
+                  <div class="ph-chips">
+                    <span class="ph-chip active">الكل</span>
+                    <span class="ph-chip">روايات</span>
+                    <span class="ph-chip">تاريخ</span>
+                    <span class="ph-chip">أدب عربي</span>
+                  </div>
+                  <div class="ph-hero-shelf">
+                    <h6>رفّ الأسبوع المميّز</h6>
+                    <p>18 عملاً كلاسيكياً متاحاً للإعارة في مكتبات حيّك.</p>
+                    <span class="ph-hero-cta">استكشف الرف ←</span>
+                  </div>
+                  <div class="ph-section-title">متاح بالقرب منك <span>عرض الكل</span></div>
+                  <div class="ph-book-card">
+                    <div class="ph-cover" style="background: #163A32;">ثلاثية غرناطة</div>
+                    <div class="ph-book-meta">
+                      <strong>ثلاثية غرناطة</strong>
+                      <small>رضوى عاشور · 0.8 كم</small>
+                      <span class="ph-status avail">● متاح للإعارة</span>
+                    </div>
+                  </div>
+                  <div class="ph-book-card">
+                    <div class="ph-cover" style="background: #5C4033;">مقدمة ابن خلدون</div>
+                    <div class="ph-book-meta">
+                      <strong>مقدمة ابن خلدون</strong>
+                      <small>مكتبة المعرفة · 1.4 كم</small>
+                      <span class="ph-status avail">● متاح للإعارة</span>
+                    </div>
+                  </div>
+                  <div class="ph-book-card">
+                    <div class="ph-cover" style="background: #2B5B6C;">مدن الملح</div>
+                    <div class="ph-book-meta">
+                      <strong>مدن الملح — التيه</strong>
+                      <small>عبد الرحمن منيف · 2.1 كم</small>
+                      <span class="ph-status info">● محجوز حتى الخميس</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ph-tabbar">
+                  <div class="t-item active"><span>⌂</span><span>الرئيسية</span></div>
+                  <div class="t-item"><span>⌕</span><span>استكشاف</span></div>
+                  <div class="t-item"><span>◫</span><span>مكتبتي</span></div>
+                  <div class="t-item"><span>◉</span><span>حسابي</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-label"><strong>1. الرئيسية واكتشاف الكتب</strong>Home &amp; Discovery</div>
+          </div>
+
+          <!-- Screen 2: Book Details & Borrow Request -->
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><div class="phone-notch"></div><span>5G · 92%</span></div>
+                <div class="phone-body">
+                  <div style="display: flex; justify-content: space-between; align-items: center; color: var(--ui-muted); font-size: 11.5px;">
+                    <span>→ رجوع</span>
+                    <strong style="color: var(--ui-ink);">تفاصيل الكتاب</strong>
+                    <span>♡</span>
+                  </div>
+                  <div class="ph-detail-cover">
+                    <img class="book-orn" src="assets/brand-kit/logos/rufoof-mark-dark.svg" alt="" />
+                    <h6>ثلاثية غرناطة</h6>
+                    <small>رضوى عاشور · دار الشروق</small>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="ph-status avail">● متاح للاستعارة الفورية</span>
+                    <span style="font-size: 11px; color: var(--ui-muted);">★ 4.9 (128 قارئاً)</span>
+                  </div>
+                  <div class="ph-host-card">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <div class="ph-avatar" style="width: 30px; height: 30px; background: #5C4033; color: #F7F3EB;">م</div>
+                      <div>
+                        <strong style="display: block; font-size: 11.5px; color: var(--ui-ink);">مكتبة مريم المنزلية</strong>
+                        <small style="color: var(--ui-muted); font-size: 10px;">0.8 كم · رد خلال ساعة</small>
+                      </div>
+                    </div>
+                    <span class="ph-verified">✓ موثّقة</span>
+                  </div>
+                  <div class="ph-info-grid">
+                    <div class="ph-info-box"><small>مدة الإعارة</small><strong>14 يوماً</strong></div>
+                    <div class="ph-info-box"><small>حالة النسخة</small><strong>ممتازة</strong></div>
+                    <div class="ph-info-box"><small>التسليم</small><strong>شخصي</strong></div>
+                  </div>
+                  <p style="font-size: 11px; color: var(--ui-muted); margin: 0; line-height: 1.6;">
+                    رواية تاريخية ساحرة ترصد حياة عائلة غرناطية على مدى أجيال بعد سقوط الأندلس، بنسخة ورقية بغلاف كتان نظيف.
+                  </p>
+                  <button type="button" class="ph-btn-primary">اطلب الاستعارة الآن</button>
+                </div>
+                <div class="ph-tabbar">
+                  <div class="t-item"><span>⌂</span><span>الرئيسية</span></div>
+                  <div class="t-item active"><span>⌕</span><span>استكشاف</span></div>
+                  <div class="t-item"><span>◫</span><span>مكتبتي</span></div>
+                  <div class="t-item"><span>◉</span><span>حسابي</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-label"><strong>2. تفاصيل الكتاب وطلب الاستعارة</strong>Book Details &amp; Request</div>
+          </div>
+
+          <!-- Screen 3: My Library & Borrows -->
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><div class="phone-notch"></div><span>5G · 92%</span></div>
+                <div class="phone-body">
+                  <div class="ph-greet">
+                    <div>
+                      <small>4 كتب مسجّلة · 2 مستعارة</small>
+                      <h5>مكتبتي واستعاراتي</h5>
+                    </div>
+                    <span style="padding: 4px 10px; border-radius: 999px; background: var(--ui-primary); color: var(--ui-on-primary); font-size: 10.5px; font-weight: 600;">+ إضافة كتاب</span>
+                  </div>
+                  <div class="ph-seg">
+                    <span class="active">مستعار حالياً</span>
+                    <span>رفّي (4)</span>
+                    <span>المحفوظات</span>
+                  </div>
+                  <div class="ph-book-card" style="flex-direction: column; align-items: stretch; gap: 7px;">
+                    <div style="display: flex; gap: 9px; align-items: center;">
+                      <div class="ph-cover" style="background: #163A32; width: 38px; height: 52px;">الأيام</div>
+                      <div class="ph-book-meta">
+                        <strong>الأيام — طه حسين</strong>
+                        <small>من مكتبة دار الحكمة</small>
+                        <span class="ph-status due">◷ بقي يومان للإرجاع</span>
+                      </div>
+                    </div>
+                    <div class="ph-progress"><i style="width: 82%; background: #B57A25;"></i></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--ui-muted);">
+                      <span>تمت قراءة 12 يوماً</span><span>موعد العودة: الخميس</span>
+                    </div>
+                  </div>
+                  <div class="ph-book-card" style="flex-direction: column; align-items: stretch; gap: 7px;">
+                    <div style="display: flex; gap: 9px; align-items: center;">
+                      <div class="ph-cover" style="background: #5C4033; width: 38px; height: 52px;">رحلة</div>
+                      <div class="ph-book-meta">
+                        <strong>رحلة ابن بطوطة</strong>
+                        <small>من مكتبة طارق الشخصية</small>
+                        <span class="ph-status avail">● بقي 10 أيام</span>
+                      </div>
+                    </div>
+                    <div class="ph-progress"><i style="width: 30%; background: #1F6B52;"></i></div>
+                  </div>
+                  <div style="background: var(--ui-due-bg); border: 1px solid rgba(181, 122, 37, 0.35); border-radius: 12px; padding: 9px 11px; font-size: 10.5px; color: var(--ui-ink);">
+                    <strong style="color: var(--ui-due); display: block; margin-bottom: 2px;">تذكير لطيف</strong>
+                    هل ترغب في تمديد إعارة «الأيام» لـ 7 أيام إضافية بموافقة المكتبة؟
+                  </div>
+                  <div class="ph-book-card" style="opacity: 0.92;">
+                    <div class="ph-cover" style="background: #A63D32; width: 38px; height: 50px;">ذاكرة</div>
+                    <div class="ph-book-meta">
+                      <strong>ذاكرة الجسد</strong>
+                      <small>متأخر منذ يوم واحد</small>
+                      <span class="ph-status over">! يرجى تنسيق الإرجاع</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ph-tabbar">
+                  <div class="t-item"><span>⌂</span><span>الرئيسية</span></div>
+                  <div class="t-item"><span>⌕</span><span>استكشاف</span></div>
+                  <div class="t-item active"><span>◫</span><span>مكتبتي</span></div>
+                  <div class="t-item"><span>◉</span><span>حسابي</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-label"><strong>3. مكتبتي واستعاراتي</strong>My Library &amp; Active Borrows</div>
+          </div>
+        </div>
+
+        <!-- Component Strip -->
+        <div class="component-strip">
+          <div class="comp-box">
+            <h4>الأزرار القياسية (Buttons)</h4>
+            <div class="comp-row">
+              <button type="button" class="ui-btn pri">اطلب الاستعارة</button>
+              <button type="button" class="ui-btn sec">تواصل مع المكتبة</button>
+              <button type="button" class="ui-btn ghost">إضافة للرف</button>
+              <button type="button" class="ui-btn dis" disabled>غير متاح</button>
+            </div>
+          </div>
+          <div class="comp-box">
+            <h4>حقل البحث والإدخال (Input &amp; Search)</h4>
+            <div class="comp-row">
+              <input class="ui-input" type="text" value="" placeholder="ابحث عن كتاب أو مكتبة موثّقة..." aria-label="نموذج حقل بحث" />
+              <span class="ph-verified" style="padding: 6px 12px; font-size: 11.5px;">✓ مكتبة موثّقة</span>
+            </div>
+          </div>
+          <div class="comp-box">
+            <h4>شارات الحالة الوظيفية (Status Chips)</h4>
+            <div class="comp-row">
+              <span class="ph-status avail" style="font-size: 11.5px; padding: 4px 10px;">● متاح للإعارة</span>
+              <span class="ph-status due" style="font-size: 11.5px; padding: 4px 10px;">◷ قريب الإرجاع</span>
+              <span class="ph-status over" style="font-size: 11.5px; padding: 4px 10px;">! متأخر</span>
+              <span class="ph-status info" style="font-size: 11.5px; padding: 4px 10px;">● قيد المراجعة</span>
+            </div>
+          </div>
+          <div class="comp-box">
+            <h4>شريط التنقل السفلي (Bottom Tab Bar)</h4>
+            <div class="ph-tabbar" style="border: 1px solid var(--ui-border); border-radius: 12px;">
+              <div class="t-item active"><span>⌂</span><span>الرئيسية</span></div>
+              <div class="t-item"><span>⌕</span><span>استكشاف</span></div>
+              <div class="t-item"><span>＋</span><span>أضف كتاباً</span></div>
+              <div class="t-item"><span>◫</span><span>مكتبتي</span></div>
+              <div class="t-item"><span>◉</span><span>حسابي</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 07: BRAND APPLICATIONS ========================== -->
+  <section class="chapter" id="ch-07">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 07</div>
+          <h2 class="chapter-title">التطبيقات الواقعية للهوية</h2>
+          <span class="chapter-en">Brand Applications · Emerald &amp; Gold</span>
+        </div>
+        <p class="chapter-lead">
+          حضور شعار الراء والصفحات عبر المطبوعات الفاخرة، الأيقونة الرقمية، مقتنيات القراءة، ومستلزمات الإعارة في العالم الواقعي.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 26px;">
+        <!-- Application 1: Photo Mockup -->
+        <article class="app-card">
+          <img class="mockup-photo" src="assets/brand-kit/mockups/brand-app-book-icon.png" alt="الكتاب المجلّد بالكتان الزمردي وأيقونة التطبيق السيراميكية" />
+          <div class="app-card-body">
+            <div class="eyebrow-pill">01 · الهوية الرقمية والمطبوعة</div>
+            <h3>الكتاب المجلّد وأيقونة التطبيق</h3>
+            <p>تصوير تحريري على ورق قطن دافئ (<span class="mono">#F7F3EB</span>) يبرز التناغم بين مجلّد كتان باللون الأخضر الزمردي (<span class="mono">#163A32</span>) وأيقونة التطبيق السيراميكية، يتوسطهما رمز الراء والصفحات بختم الذهب العتيق (<span class="mono">#B89352</span>).</p>
+          </div>
+        </article>
+
+        <!-- Application 2: Photo Mockup -->
+        <article class="app-card">
+          <img class="mockup-photo" src="assets/brand-kit/mockups/brand-tote-lifestyle.png" alt="حقيبة القراءة القماشية بشعار رفوف" />
+          <div class="app-card-body">
+            <div class="eyebrow-pill">02 · أسلوب الحياة والمجتمع</div>
+            <h3>حقيبة القراءة القماشية (Canvas Reading Tote)</h3>
+            <p>حقيبة قماشية طبيعية من الكتان الثقيل مطبوع عليها الشعار بالزمردي والذهب الهادئ فوق طاولة قراءة من خشب الجوز، صُممت لرحلات القارئ اليومية بين المكتبة والمنزل والمقهى.</p>
+          </div>
+        </article>
+
+        <!-- Application 3: Photo Mockup (Stationery & Bookmark) -->
+        <article class="app-card">
+          <img class="mockup-photo" src="assets/brand-kit/mockups/brand-bookmark-stationery.png" alt="فاصل القراءة القطني وبطاقة الإعارة بشعار الراء والصفحات" />
+          <div class="app-card-body">
+            <div class="eyebrow-pill">03 · قرطاسية الإعارة الفاخرة</div>
+            <h3>فاصل القراءة وبطاقة الإعارة (تصوير واقعي)</h3>
+            <p>فاصل من ورق القطن الطبيعي بشرابة حرير زمردية مع بطاقة كتان زمردية مختومة بالذهب العتيق وقلم نحاسي مطفي فوق الحجر الترافرتين وخشب الجوز الدافئ.</p>
+          </div>
+        </article>
+
+        <!-- Application 4: Exact CSS/SVG Editorial Flat-Lay Card -->
+        <article class="app-card">
+          <div class="flatlay-scene" role="img" aria-label="عرض تحريري لفاصل القراءة وبطاقة الإعارة Ex-Libris باستخدام ملفات SVG الرسمية">
+            <!-- Cream cotton bookmark with emerald silk tassel -->
+            <div class="bookmark-wrap">
+              <div class="tassel-cord"></div>
+              <div class="tassel-knot"></div>
+              <div class="tassel-skirt"></div>
+              <div class="bookmark-card">
+                <div class="eyelet"></div>
+                <img src="assets/brand-kit/logos/rufoof-mark-emerald.svg" alt="رمز رفوف الزمردي" />
+                <div>
+                  <div class="bm-word">رفوف</div>
+                  <div class="bm-en">RUFOOF</div>
+                </div>
+                <div class="bm-line">لكل كتاب قارئ جديد<br />ولكل مكتبة باب مفتوح</div>
+              </div>
+            </div>
+
+            <!-- Emerald linen Ex-Libris lending card using approved stacked dark lockup SVG -->
+            <div class="exlibris-card">
+              <img src="assets/brand-kit/logos/rufoof-lockup-stacked-dark.svg" alt="القفل الرأسي الرسمي على خلفية زمردية" />
+              <div class="ex-title">بطاقة إعارة · <span class="ltr" style="font-family: var(--rf-font-display-en); letter-spacing: 0.14em;">EX LIBRIS</span></div>
+              <div class="ex-fields">
+                <div class="ex-line"><em>من مكتبة:</em><span>........................</span></div>
+                <div class="ex-line"><em>أُعير إلى:</em><span>........................</span></div>
+                <div class="ex-line"><em>تاريخ العودة:</em><span>...... / ...... / 2026</span></div>
+              </div>
+            </div>
+
+            <!-- Brushed brass pen accent -->
+            <div class="brass-pen" aria-hidden="true"></div>
+            <div class="ex-mini-seal">تمثيل vector دقيق بملفات SVG المعتمدة</div>
+          </div>
+          <div class="app-card-body">
+            <div class="eyebrow-pill">03 · قرطاسية الإعارة (Ex-Libris Stationery)</div>
+            <h3>فاصل القراءة وبطاقة الإعارة الرسمية</h3>
+            <p>مجموعة قرطاسية الإعارة مركّبة رقمياً بدقة هندسية كاملة من ملفات SVG الرسمية (<span class="mono">rufoof-mark-emerald.svg</span> و <span class="mono">rufoof-lockup-stacked-dark.svg</span>): فاصل من ورق القطن الكريمي بشرابة حرير زمردية، وبطاقة «من مكتبة» Ex-Libris من الكتان الأخضر بحدود ذهبية دقيقة.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CH 08: DEVELOPER HANDOFF ========================== -->
+  <section class="chapter alt" id="ch-08">
+    <div class="container">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-num">CHAPTER 08</div>
+          <h2 class="chapter-title">حزمة المطورين</h2>
+          <span class="chapter-en">Developer Handoff &amp; Design Tokens</span>
+        </div>
+        <p class="chapter-lead">
+          جميع المتغيرات اللونية والطباعية وملفات الشعار الـ 12 جاهزة للنسخ والاستيراد المباشر في الويب و Flutter و React Native و Figma.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div>
+            <strong style="display: block; color: var(--rf-color-primary); font-size: 16px;">ملف متغيرات CSS</strong>
+            <span class="mono" style="color: var(--rf-text-secondary); font-size: 12px;">assets/brand-kit/tokens/rufoof-tokens.css · 9.3 KB</span>
+          </div>
+          <a class="btn-print" href="assets/brand-kit/tokens/rufoof-tokens.css" download>تحميل CSS ↓</a>
+        </div>
+        <div class="card" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div>
+            <strong style="display: block; color: var(--rf-color-primary); font-size: 16px;">ملف Tokens بتنسيق W3C JSON</strong>
+            <span class="mono" style="color: var(--rf-text-secondary); font-size: 12px;">assets/brand-kit/tokens/rufoof-tokens.json · 12.0 KB</span>
+          </div>
+          <a class="btn-print" href="assets/brand-kit/tokens/rufoof-tokens.json" download>تحميل JSON ↓</a>
+        </div>
+      </div>
+
+      <div class="code-panel" style="margin-bottom: 34px;">
+        <div class="code-header">
+          <span>assets/brand-kit/tokens/rufoof-tokens.css (Core Tokens v1.0)</span>
+          <button type="button" class="copy-code-btn" onclick="copyTokensBlock()">نسخ كل المتغيرات</button>
+        </div>
+        <pre id="tokensCode">/**
+ * Rufoof (رفوف) — Official Design Tokens v1.0
+ * Palette: Emerald &amp; Parchment (مكتبة الزمرد والورق)
+ * Typography: Amiri + IBM Plex Sans Arabic · Cormorant Garamond + IBM Plex Sans
+ * Emblem: Flowing Raa &amp; Pages (الراء والصفحات)
+ */
+
+:root {
+  /* 1. Brand Primitives */
+  --rf-emerald-950: #0D251F;
+  --rf-emerald-900: #0F1A17;
+  --rf-emerald-850: #172722;
+  --rf-emerald-800: #163A32;
+  --rf-emerald-700: #1F4E43;
+  --rf-emerald-600: #296356;
+  --rf-emerald-100: #E2ECE8;
+  --rf-emerald-050: #F0F5F3;
+
+  --rf-paper-000: #FFFDF9;
+  --rf-paper-100: #F7F3EB;
+  --rf-paper-200: #EFE9DD;
+  --rf-paper-300: #E3DBCC;
+
+  --rf-gold-600: #9C7A3D;
+  --rf-gold-500: #B89352;
+  --rf-gold-400: #C9A769;
+  --rf-gold-200: #EADBBF;
+  --rf-gold-050: #F8F2E4;
+
+  --rf-walnut-700: #4A3227;
+  --rf-walnut-600: #5C4033;
+  --rf-walnut-500: #7D5D4B;
+  --rf-walnut-100: #EFE6E1;
+
+  --rf-ink-900: #1C1917;
+  --rf-ink-600: #6B655E;
+  --rf-linen-100: #F3EFE6;
+  --rf-sage-muted: #A7B0AA;
+
+  /* 2. Semantic Theme Tokens — Light Mode (Default) */
+  --rf-bg-canvas: #F7F3EB;
+  --rf-bg-card: #FFFDF9;
+  --rf-bg-surface-alt: #EFE9DD;
+  --rf-bg-elevated: #FFFDF9;
+  --rf-bg-inverse: #163A32;
+
+  --rf-color-primary: #163A32;
+  --rf-color-primary-hover: #1F4E43;
+  --rf-color-primary-active: #0D251F;
+  --rf-color-primary-soft: rgba(22, 58, 50, 0.08);
+  --rf-color-on-primary: #FFFDF9;
+
+  --rf-color-secondary: #5C4033;
+  --rf-color-secondary-hover: #4A3227;
+  --rf-color-secondary-soft: rgba(92, 64, 51, 0.10);
+  --rf-color-on-secondary: #FFFDF9;
+
+  --rf-color-accent: #B89352;
+  --rf-color-accent-hover: #9C7A3D;
+  --rf-color-accent-soft: rgba(184, 147, 82, 0.14);
+  --rf-color-on-accent: #1C1917;
+
+  --rf-text-primary: #1C1917;
+  --rf-text-secondary: #6B655E;
+  --rf-text-tertiary: #877F76;
+  --rf-text-brand: #163A32;
+  --rf-text-accent: #8E6E35;
+  --rf-text-inverse: #F3EFE6;
+
+  /* 3. Semantic Status Colors — Light Mode */
+  --rf-status-available: #1F6B52;
+  --rf-status-due-soon: #B57A25;
+  --rf-status-overdue: #A63D32;
+  --rf-status-info: #2B5B6C;
+
+  /* 4. Typography */
+  --rf-font-display-ar: 'Amiri', 'Traditional Arabic', Georgia, serif;
+  --rf-font-body-ar: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --rf-font-display-en: 'Cormorant Garamond', Georgia, serif;
+  --rf-font-body-en: 'IBM Plex Sans', system-ui, sans-serif;
+  --rf-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --rf-text-display: 2.5rem;    /* 40px */
+  --rf-text-h1: 2rem;           /* 32px */
+  --rf-text-h2: 1.5rem;         /* 24px */
+  --rf-text-h3: 1.25rem;        /* 20px */
+  --rf-text-body-lg: 1.0625rem; /* 17px */
+  --rf-text-body: 1rem;         /* 16px */
+  --rf-text-body-sm: 0.875rem;  /* 14px */
+  --rf-text-caption: 0.75rem;   /* 12px */
+
+  --rf-leading-display: 1.28;
+  --rf-leading-tight: 1.38;
+  --rf-leading-snug: 1.5;
+  --rf-leading-body: 1.75;
+  --rf-tracking-ar: 0;
+  --rf-tracking-en-wordmark: 0.28em;
+
+  /* 5. Logo Constraints */
+  --rf-logo-min-icon: 24px;
+  --rf-logo-min-lockup: 120px;
+}
+
+[data-theme="dark"] {
+  --rf-bg-canvas: #0F1A17;
+  --rf-bg-card: #172722;
+  --rf-bg-surface-alt: #1D302A;
+  --rf-bg-elevated: #1E322C;
+  --rf-bg-inverse: #F3EFE6;
+
+  --rf-color-primary: #C9A769;
+  --rf-color-on-primary: #0F1A17;
+  --rf-color-secondary: #7D5D4B;
+  --rf-color-accent: #C9A769;
+  --rf-text-primary: #F3EFE6;
+  --rf-text-secondary: #A7B0AA;
+  --rf-text-brand: #C9A769;
+
+  --rf-status-available: #4FB38B;
+  --rf-status-due-soon: #E0A94F;
+  --rf-status-overdue: #E07367;
+  --rf-status-info: #69A3B8;
+}</pre>
+      </div>
+
+      <h3 class="sub-heading">فهرس ملفات SVG الـ 12 الرسمية</h3>
+      <div class="wcag-table-wrap">
+        <table class="asset-table">
+          <thead>
+            <tr>
+              <th>اسم الملف</th>
+              <th>الوصف والغرض</th>
+              <th>الأبعاد</th>
+              <th>الحجم</th>
+              <th>تحميل</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">rufoof-mark-emerald.svg</td><td>الرمز الأساسي (زمرد + ذهب عتيق)</td><td class="mono">120×120</td><td class="mono">1,612 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-emerald.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-mark-dark.svg</td><td>الرمز للخلفيات الداكنة (كتان + ذهب ناعم)</td><td class="mono">120×120</td><td class="mono">1,614 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-dark.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-mark-mono-dark.svg</td><td>الرمز الأحادي الداكن (<span class="mono" dir="ltr">#163A32</span>)</td><td class="mono">120×120</td><td class="mono">1,431 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-mono-dark.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-mark-mono-light.svg</td><td>الرمز الأحادي الفاتح (<span class="mono" dir="ltr">#F7F3EB</span>)</td><td class="mono">120×120</td><td class="mono">1,433 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-mark-mono-light.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-app-icon-emerald.svg</td><td>أيقونة التطبيق الرئيسية (Squircle زمردية)</td><td class="mono">512×512</td><td class="mono">2,944 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-app-icon-emerald.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-app-icon-paper.svg</td><td>أيقونة التطبيق البديلة (Squircle ورقية)</td><td class="mono">512×512</td><td class="mono">2,319 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-app-icon-paper.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-lockup-horizontal-light.svg</td><td>القفل الأفقي الثنائي — الوضع الفاتح</td><td class="mono">440×120</td><td class="mono">2,105 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-horizontal-light.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-lockup-horizontal-dark.svg</td><td>القفل الأفقي الثنائي — الوضع الداكن</td><td class="mono">440×120</td><td class="mono">2,125 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-horizontal-dark.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-lockup-stacked-light.svg</td><td>القفل الرأسي الثنائي — الوضع الفاتح</td><td class="mono">280×260</td><td class="mono">1,867 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-stacked-light.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-lockup-stacked-dark.svg</td><td>القفل الرأسي الثنائي — الوضع الداكن</td><td class="mono">280×260</td><td class="mono">1,861 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-lockup-stacked-dark.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-construction-grid.svg</td><td>الشبكة الهندسية والمساحة الآمنة (1x)</td><td class="mono">520×320</td><td class="mono">11,363 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-construction-grid.svg" download>SVG ↓</a></td></tr>
+            <tr><td class="mono">rufoof-pattern-motif.svg</td><td>وحدة الزخرفة المتكررة بلا فواصل</td><td class="mono">240×240</td><td class="mono">6,056 B</td><td><a class="dl-link" href="assets/brand-kit/logos/rufoof-pattern-motif.svg" download>SVG ↓</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== FOOTER ========================== -->
+  <footer class="brand-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand-kit/logos/rufoof-mark-dark.svg" alt="رفوف" />
+        <div>
+          <strong>رفوف | <span class="en-serif" style="font-size: 16px; color: var(--rf-gold-400);">RUFOOF</span></strong>
+          <span>«لكل كتاب قارئ جديد، ولكل مكتبة باب مفتوح.»</span>
+        </div>
+      </div>
+      <div style="font-size: 12.5px; color: rgba(243,239,230,0.7); text-align: left;">
+        <div>الإصدار 1.0 · معتمد رسمياً</div>
+        <div class="mono" style="color: var(--rf-gold-400);">Emerald &amp; Parchment · Amiri + IBM Plex</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">تم النسخ</div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      window.showToast = function (msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      };
+
+      window.copyText = function (text, label) {
+        const done = () => window.showToast(`تم نسخ ${label || "القيمة"}: ${text}`);
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      };
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      window.copyTokensBlock = function () {
+        const el = document.getElementById("tokensCode");
+        if (!el) return;
+        const text = el.textContent;
+        const done = () => window.showToast("تم نسخ متغيرات CSS الكاملة بنجاح");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      };
+
+      window.setUiTheme = function (mode) {
+        const showcase = document.getElementById("uiShowcase");
+        if (!showcase) return;
+        showcase.setAttribute("data-ui-theme", mode);
+        document.querySelectorAll("[data-set-ui]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-set-ui") === mode);
+        });
+      };
+
+      window.setPatternMode = function (mode, btn) {
+        const demo = document.getElementById("patternTiled");
+        if (!demo) return;
+        demo.classList.remove("mode-dark", "mode-emerald");
+        if (mode === "dark") demo.classList.add("mode-dark");
+        if (mode === "emerald") demo.classList.add("mode-emerald");
+        document.querySelectorAll(".pattern-btn").forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+      };
+
+      // Active nav highlight on scroll
+      const links = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = "#" + entry.target.id;
+                links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px" }
+        );
+        sections.forEach((sec) => io.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>

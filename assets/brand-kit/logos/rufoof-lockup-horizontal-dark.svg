@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" width="440" height="120" fill="none" role="img" aria-labelledby="rufoof-lockup-h-dark-title rufoof-lockup-h-dark-desc">
+  <title id="rufoof-lockup-h-dark-title">Rufoof Horizontal Bilingual Lockup — Dark Mode</title>
+  <desc id="rufoof-lockup-h-dark-desc">Horizontal lockup pairing the Flowing Raa emblem with Arabic wordmark رفوف (Amiri) and Latin wordmark RUFOOF (Cormorant Garamond) for dark surfaces (#0F1A17 or transparent).</desc>
+
+  <!-- Bilingual Wordmark (left zone, optically centered at x=166) -->
+  <g text-anchor="middle">
+    <text x="166" y="64"
+          font-family="'Amiri', 'Traditional Arabic', Georgia, serif"
+          font-size="48"
+          font-weight="700"
+          fill="#F3EFE6"
+          direction="rtl"
+          unicode-bidi="plaintext">رفوف</text>
+    <text x="169" y="92"
+          font-family="'Cormorant Garamond', Georgia, serif"
+          font-size="17"
+          font-weight="600"
+          letter-spacing="6"
+          fill="#C9A769">RUFOOF</text>
+  </g>
+
+  <!-- Subtle architectural vertical divider -->
+  <line x1="296" y1="28" x2="296" y2="92"
+        stroke="#C9A769" stroke-width="1.25" stroke-opacity="0.58" stroke-linecap="round"/>
+
+  <!-- Flowing Raa & Pages emblem (visual center 56,56.4 -> 360,60 at scale 0.86) -->
+  <g transform="translate(311.84 11.5) scale(0.86)">
+    <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+          stroke="#F3EFE6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+          stroke="#C9A769" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+          stroke="#F3EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="34" y1="101" x2="88" y2="101"
+          stroke="#C9A769" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="81" y="12" width="10" height="10" rx="1.5"
+          transform="rotate(45 86 17)" fill="#C9A769"/>
+  </g>
+</svg>

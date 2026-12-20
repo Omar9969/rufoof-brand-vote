@@ -1,0 +1,265 @@
+/**
+ * Rufoof (رفوف) — Official Design Tokens v1.0
+ * Palette: Emerald & Parchment (مكتبة الزمرد والورق)
+ * Typography: Amiri + IBM Plex Sans Arabic · Cormorant Garamond + IBM Plex Sans
+ * Emblem: Flowing Raa & Pages (الراء والصفحات)
+ *
+ * Usage:
+ *   Light mode is active by default on :root.
+ *   Set data-theme="dark" on <html> or any container for Dark Mode.
+ */
+
+:root {
+  /* =========================================================================
+   * 1. BRAND PRIMITIVES
+   * ========================================================================= */
+  --rf-emerald-950: #0D251F;
+  --rf-emerald-900: #0F1A17;
+  --rf-emerald-850: #172722;
+  --rf-emerald-800: #163A32;
+  --rf-emerald-700: #1F4E43;
+  --rf-emerald-600: #296356;
+  --rf-emerald-100: #E2ECE8;
+  --rf-emerald-050: #F0F5F3;
+
+  --rf-paper-000: #FFFDF9;
+  --rf-paper-100: #F7F3EB;
+  --rf-paper-200: #EFE9DD;
+  --rf-paper-300: #E3DBCC;
+
+  --rf-gold-600: #9C7A3D;
+  --rf-gold-500: #B89352;
+  --rf-gold-400: #C9A769;
+  --rf-gold-200: #EADBBF;
+  --rf-gold-050: #F8F2E4;
+
+  --rf-walnut-700: #4A3227;
+  --rf-walnut-600: #5C4033;
+  --rf-walnut-500: #7D5D4B;
+  --rf-walnut-100: #EFE6E1;
+
+  --rf-ink-900: #1C1917;
+  --rf-ink-600: #6B655E;
+  --rf-linen-100: #F3EFE6;
+  --rf-sage-muted: #A7B0AA;
+
+  /* =========================================================================
+   * 2. SEMANTIC THEME TOKENS — LIGHT MODE (Default)
+   * ========================================================================= */
+  --rf-bg-canvas: #F7F3EB;
+  --rf-bg-card: #FFFDF9;
+  --rf-bg-surface-alt: #EFE9DD;
+  --rf-bg-elevated: #FFFDF9;
+  --rf-bg-inverse: #163A32;
+
+  --rf-color-primary: #163A32;
+  --rf-color-primary-hover: #1F4E43;
+  --rf-color-primary-active: #0D251F;
+  --rf-color-primary-soft: rgba(22, 58, 50, 0.08);
+  --rf-color-on-primary: #FFFDF9;
+
+  --rf-color-secondary: #5C4033;
+  --rf-color-secondary-hover: #4A3227;
+  --rf-color-secondary-soft: rgba(92, 64, 51, 0.10);
+  --rf-color-on-secondary: #FFFDF9;
+
+  --rf-color-accent: #B89352;
+  --rf-color-accent-hover: #9C7A3D;
+  --rf-color-accent-soft: rgba(184, 147, 82, 0.14);
+  --rf-color-on-accent: #1C1917;
+
+  --rf-text-primary: #1C1917;
+  --rf-text-secondary: #6B655E;
+  --rf-text-tertiary: #877F76;
+  --rf-text-brand: #163A32;
+  --rf-text-accent: #8E6E35;
+  --rf-text-inverse: #F3EFE6;
+
+  --rf-border-subtle: rgba(28, 25, 23, 0.08);
+  --rf-border-default: rgba(28, 25, 23, 0.12);
+  --rf-border-strong: rgba(22, 58, 50, 0.24);
+  --rf-border-accent: rgba(184, 147, 82, 0.42);
+  --rf-focus-ring: 0 0 0 3px rgba(184, 147, 82, 0.35);
+
+  /* =========================================================================
+   * 3. SEMANTIC STATUS COLORS — LIGHT MODE
+   * ========================================================================= */
+  --rf-status-available: #1F6B52;
+  --rf-status-available-bg: rgba(31, 107, 82, 0.10);
+  --rf-status-available-border: rgba(31, 107, 82, 0.26);
+
+  --rf-status-due-soon: #B57A25;
+  --rf-status-due-soon-bg: rgba(181, 122, 37, 0.11);
+  --rf-status-due-soon-border: rgba(181, 122, 37, 0.28);
+
+  --rf-status-overdue: #A63D32;
+  --rf-status-overdue-bg: rgba(166, 61, 50, 0.10);
+  --rf-status-overdue-border: rgba(166, 61, 50, 0.26);
+
+  --rf-status-info: #2B5B6C;
+  --rf-status-info-bg: rgba(43, 91, 108, 0.10);
+  --rf-status-info-border: rgba(43, 91, 108, 0.26);
+
+  /* =========================================================================
+   * 4. TYPOGRAPHY
+   * ========================================================================= */
+  --rf-font-display-ar: 'Amiri', 'Traditional Arabic', Georgia, serif;
+  --rf-font-body-ar: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --rf-font-display-en: 'Cormorant Garamond', Georgia, serif;
+  --rf-font-body-en: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --rf-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default composite stacks */
+  --rf-font-display: var(--rf-font-display-ar);
+  --rf-font-body: var(--rf-font-body-ar);
+
+  /* Type Scale */
+  --rf-text-display: 2.5rem;    /* 40px */
+  --rf-text-h1: 2rem;           /* 32px */
+  --rf-text-h2: 1.5rem;         /* 24px */
+  --rf-text-h3: 1.25rem;        /* 20px */
+  --rf-text-body-lg: 1.0625rem; /* 17px */
+  --rf-text-body: 1rem;         /* 16px */
+  --rf-text-body-sm: 0.875rem;  /* 14px */
+  --rf-text-caption: 0.75rem;   /* 12px */
+
+  /* Weights */
+  --rf-weight-regular: 400;
+  --rf-weight-medium: 500;
+  --rf-weight-semibold: 600;
+  --rf-weight-bold: 700;
+
+  /* Line Heights (calibrated for Arabic ascenders/descenders) */
+  --rf-leading-display: 1.28;
+  --rf-leading-tight: 1.38;
+  --rf-leading-snug: 1.5;
+  --rf-leading-body: 1.75;
+  --rf-leading-caption: 1.5;
+
+  /* Letter Spacing (ALWAYS 0 for Arabic; tracking only for uppercase Latin) */
+  --rf-tracking-ar: 0;
+  --rf-tracking-en-normal: 0;
+  --rf-tracking-en-wide: 0.14em;
+  --rf-tracking-en-wordmark: 0.28em;
+
+  /* =========================================================================
+   * 5. SPACING SCALE (4px base grid)
+   * ========================================================================= */
+  --rf-space-0: 0;
+  --rf-space-1: 0.25rem;  /* 4px */
+  --rf-space-2: 0.5rem;   /* 8px */
+  --rf-space-3: 0.75rem;  /* 12px */
+  --rf-space-4: 1rem;     /* 16px */
+  --rf-space-5: 1.25rem;  /* 20px */
+  --rf-space-6: 1.5rem;   /* 24px */
+  --rf-space-8: 2rem;     /* 32px */
+  --rf-space-10: 2.5rem;  /* 40px */
+  --rf-space-12: 3rem;    /* 48px */
+  --rf-space-16: 4rem;    /* 64px */
+  --rf-space-20: 5rem;    /* 80px */
+  --rf-space-24: 6rem;    /* 96px */
+
+  /* =========================================================================
+   * 6. BORDER RADII
+   * ========================================================================= */
+  --rf-radius-xs: 4px;
+  --rf-radius-sm: 8px;
+  --rf-radius-md: 12px;
+  --rf-radius-lg: 16px;
+  --rf-radius-xl: 24px;
+  --rf-radius-squircle: 22.3%;
+  --rf-radius-pill: 9999px;
+
+  /* =========================================================================
+   * 7. ELEVATION & SHADOWS (warm ink-tinted)
+   * ========================================================================= */
+  --rf-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --rf-shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06);
+  --rf-shadow-md: 0 8px 24px rgba(22, 58, 50, 0.08);
+  --rf-shadow-lg: 0 18px 44px rgba(22, 58, 50, 0.12);
+  --rf-shadow-book: 0 12px 28px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.08);
+
+  /* =========================================================================
+   * 8. LAYOUT, MOTION & LOGO CONSTRAINTS
+   * ========================================================================= */
+  --rf-container-max: 1180px;
+  --rf-reading-max: 68ch;
+
+  --rf-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --rf-duration-fast: 150ms;
+  --rf-duration-base: 260ms;
+  --rf-duration-slow: 420ms;
+
+  --rf-logo-min-icon: 24px;
+  --rf-logo-min-lockup: 120px;
+
+  --rf-z-base: 1;
+  --rf-z-sticky: 20;
+  --rf-z-overlay: 40;
+  --rf-z-modal: 60;
+  --rf-z-toast: 80;
+}
+
+/* ===========================================================================
+ * DARK MODE — Night Library (المكتبة الليلية)
+ * =========================================================================== */
+[data-theme="dark"] {
+  --rf-bg-canvas: #0F1A17;
+  --rf-bg-card: #172722;
+  --rf-bg-surface-alt: #1D302A;
+  --rf-bg-elevated: #1E322C;
+  --rf-bg-inverse: #F3EFE6;
+
+  --rf-color-primary: #C9A769;
+  --rf-color-primary-hover: #D6B87F;
+  --rf-color-primary-active: #B89352;
+  --rf-color-primary-soft: rgba(201, 167, 105, 0.14);
+  --rf-color-on-primary: #0F1A17;
+
+  --rf-color-secondary: #7D5D4B;
+  --rf-color-secondary-hover: #926E5A;
+  --rf-color-secondary-soft: rgba(125, 93, 75, 0.22);
+  --rf-color-on-secondary: #F3EFE6;
+
+  --rf-color-accent: #C9A769;
+  --rf-color-accent-hover: #D6B87F;
+  --rf-color-accent-soft: rgba(201, 167, 105, 0.16);
+  --rf-color-on-accent: #0F1A17;
+
+  --rf-text-primary: #F3EFE6;
+  --rf-text-secondary: #A7B0AA;
+  --rf-text-tertiary: #7D8982;
+  --rf-text-brand: #C9A769;
+  --rf-text-accent: #C9A769;
+  --rf-text-inverse: #0F1A17;
+
+  --rf-border-subtle: rgba(243, 239, 230, 0.08);
+  --rf-border-default: rgba(243, 239, 230, 0.12);
+  --rf-border-strong: rgba(201, 167, 105, 0.30);
+  --rf-border-accent: rgba(201, 167, 105, 0.45);
+  --rf-focus-ring: 0 0 0 3px rgba(201, 167, 105, 0.38);
+
+  /* Semantic Status Colors — Dark Mode */
+  --rf-status-available: #4FB38B;
+  --rf-status-available-bg: rgba(79, 179, 139, 0.14);
+  --rf-status-available-border: rgba(79, 179, 139, 0.34);
+
+  --rf-status-due-soon: #E0A94F;
+  --rf-status-due-soon-bg: rgba(224, 169, 79, 0.14);
+  --rf-status-due-soon-border: rgba(224, 169, 79, 0.34);
+
+  --rf-status-overdue: #E07367;
+  --rf-status-overdue-bg: rgba(224, 115, 103, 0.14);
+  --rf-status-overdue-border: rgba(224, 115, 103, 0.34);
+
+  --rf-status-info: #69A3B8;
+  --rf-status-info-bg: rgba(105, 163, 184, 0.14);
+  --rf-status-info-border: rgba(105, 163, 184, 0.34);
+
+  /* Elevation & Shadows — Dark Mode */
+  --rf-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --rf-shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.36);
+  --rf-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --rf-shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.52);
+  --rf-shadow-book: 0 14px 32px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.32);
+}

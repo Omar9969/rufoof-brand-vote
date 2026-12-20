@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-labelledby="rufoof-mark-emerald-title rufoof-mark-emerald-desc">
+  <title id="rufoof-mark-emerald-title">Rufoof Primary Mark — Emerald &amp; Gold</title>
+  <desc id="rufoof-mark-emerald-desc">Approved Flowing Raa and Pages emblem in Deep Forest Emerald (#163A32) and Antique Gold (#B89352).</desc>
+  <!-- Outer graceful calligraphic Raa curve sweeping into lower shelf/page -->
+  <path class="rf-stroke-primary"
+        d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+        stroke="#163A32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle layered page / shelf ribbon echoing the Raa sweep -->
+  <path class="rf-stroke-accent"
+        d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+        stroke="#B89352" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner delicate page arc -->
+  <path class="rf-stroke-primary"
+        d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+        stroke="#163A32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle architectural base shelf grounding the emblem -->
+  <line class="rf-stroke-accent"
+        x1="34" y1="101" x2="88" y2="101"
+        stroke="#B89352" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Calligraphic diamond nuqta accent representing knowledge & balance -->
+  <rect class="rf-fill-accent"
+        x="81" y="12" width="10" height="10" rx="1.5"
+        transform="rotate(45 86 17)" fill="#B89352"/>
+</svg>

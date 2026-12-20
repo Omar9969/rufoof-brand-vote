@@ -1,0 +1,234 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "brand": "Rufoof (رفوف)",
+    "version": "1.0.0",
+    "paletteName": "Emerald & Parchment (مكتبة الزمرد والورق)",
+    "logoName": "The Flowing Raa & Pages (الراء والصفحات)",
+    "taglineAr": "لكل كتاب قارئ جديد، ولكل مكتبة باب مفتوح.",
+    "colorRatio": "60% Paper/Night Canvas · 30% Emerald/Card Surfaces · 10% Antique Gold Accent"
+  },
+  "color": {
+    "light": {
+      "paper": { "$value": "#F7F3EB", "$type": "color", "$description": "Primary warm cotton paper canvas background" },
+      "card": { "$value": "#FFFDF9", "$type": "color", "$description": "Elevated card and sheet surface" },
+      "surfaceAlt": { "$value": "#EFE9DD", "$type": "color", "$description": "Secondary warm parchment surface tint" },
+      "primary": { "$value": "#163A32", "$type": "color", "$description": "Deep Forest Emerald brand primary" },
+      "primaryHover": { "$value": "#1F4E43", "$type": "color", "$description": "Emerald hover state" },
+      "primaryActive": { "$value": "#0D251F", "$type": "color", "$description": "Emerald pressed state" },
+      "secondary": { "$value": "#5C4033", "$type": "color", "$description": "Warm Dark Walnut secondary brand tone" },
+      "accent": { "$value": "#B89352", "$type": "color", "$description": "Brushed Antique Gold accent" },
+      "accentText": { "$value": "#8E6E35", "$type": "color", "$description": "Darker antique gold for readable small text on paper" },
+      "ink": { "$value": "#1C1917", "$type": "color", "$description": "Primary espresso-charcoal reading ink" },
+      "muted": { "$value": "#6B655E", "$type": "color", "$description": "Secondary warm muted copy" },
+      "onPrimary": { "$value": "#FFFDF9", "$type": "color", "$description": "Text and icons placed on Emerald primary surfaces" },
+      "border": { "$value": "rgba(28, 25, 23, 0.12)", "$type": "color", "$description": "Default hairline divider border" }
+    },
+    "dark": {
+      "bg": { "$value": "#0F1A17", "$type": "color", "$description": "Primary night-library dark canvas" },
+      "card": { "$value": "#172722", "$type": "color", "$description": "Dark mode elevated card surface" },
+      "surfaceAlt": { "$value": "#1D302A", "$type": "color", "$description": "Dark mode secondary subtle container" },
+      "primary": { "$value": "#C9A769", "$type": "color", "$description": "Soft antique gold primary accent in dark mode" },
+      "secondary": { "$value": "#7D5D4B", "$type": "color", "$description": "Luminous warm walnut secondary tone in dark mode" },
+      "accent": { "$value": "#C9A769", "$type": "color", "$description": "Soft antique gold highlight" },
+      "text": { "$value": "#F3EFE6", "$type": "color", "$description": "Warm linen primary text on dark surfaces" },
+      "muted": { "$value": "#A7B0AA", "$type": "color", "$description": "Muted sage-gray secondary text on dark surfaces" },
+      "onPrimary": { "$value": "#0F1A17", "$type": "color", "$description": "Text and icons placed on soft gold CTAs" },
+      "border": { "$value": "rgba(243, 239, 230, 0.12)", "$type": "color", "$description": "Dark mode hairline divider border" }
+    },
+    "semantic": {
+      "light": {
+        "available": { "$value": "#1F6B52", "$type": "color", "$description": "Book available to borrow" },
+        "availableBg": { "$value": "rgba(31, 107, 82, 0.10)", "$type": "color" },
+        "dueSoon": { "$value": "#B57A25", "$type": "color", "$description": "Return due within 3 days" },
+        "dueSoonBg": { "$value": "rgba(181, 122, 37, 0.11)", "$type": "color" },
+        "overdue": { "$value": "#A63D32", "$type": "color", "$description": "Loan return overdue" },
+        "overdueBg": { "$value": "rgba(166, 61, 50, 0.10)", "$type": "color" },
+        "info": { "$value": "#2B5B6C", "$type": "color", "$description": "Library metadata, reserved, or informational badge" },
+        "infoBg": { "$value": "rgba(43, 91, 108, 0.10)", "$type": "color" }
+      },
+      "dark": {
+        "available": { "$value": "#4FB38B", "$type": "color", "$description": "Book available (dark mode calibrated)" },
+        "availableBg": { "$value": "rgba(79, 179, 139, 0.14)", "$type": "color" },
+        "dueSoon": { "$value": "#E0A94F", "$type": "color", "$description": "Return due soon (dark mode calibrated)" },
+        "dueSoonBg": { "$value": "rgba(224, 169, 79, 0.14)", "$type": "color" },
+        "overdue": { "$value": "#E07367", "$type": "color", "$description": "Loan return overdue (dark mode calibrated)" },
+        "overdueBg": { "$value": "rgba(224, 115, 103, 0.14)", "$type": "color" },
+        "info": { "$value": "#69A3B8", "$type": "color", "$description": "Informational badge (dark mode calibrated)" },
+        "infoBg": { "$value": "rgba(105, 163, 184, 0.14)", "$type": "color" }
+      }
+    }
+  },
+  "fontFamily": {
+    "displayAr": { "$value": ["Amiri", "Traditional Arabic", "Georgia", "serif"], "$type": "fontFamily" },
+    "bodyAr": { "$value": ["IBM Plex Sans Arabic", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily" },
+    "displayEn": { "$value": ["Cormorant Garamond", "Georgia", "serif"], "$type": "fontFamily" },
+    "bodyEn": { "$value": ["IBM Plex Sans", "system-ui", "sans-serif"], "$type": "fontFamily" },
+    "mono": { "$value": ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"], "$type": "fontFamily" }
+  },
+  "fontWeight": {
+    "regular": { "$value": 400, "$type": "fontWeight" },
+    "medium": { "$value": 500, "$type": "fontWeight" },
+    "semibold": { "$value": 600, "$type": "fontWeight" },
+    "bold": { "$value": 700, "$type": "fontWeight" }
+  },
+  "fontSize": {
+    "display": { "$value": "40px", "$type": "dimension" },
+    "h1": { "$value": "32px", "$type": "dimension" },
+    "h2": { "$value": "24px", "$type": "dimension" },
+    "h3": { "$value": "20px", "$type": "dimension" },
+    "bodyLg": { "$value": "17px", "$type": "dimension" },
+    "body": { "$value": "16px", "$type": "dimension" },
+    "bodySm": { "$value": "14px", "$type": "dimension" },
+    "caption": { "$value": "12px", "$type": "dimension" }
+  },
+  "lineHeight": {
+    "display": { "$value": 1.28, "$type": "number" },
+    "tight": { "$value": 1.38, "$type": "number" },
+    "snug": { "$value": 1.5, "$type": "number" },
+    "body": { "$value": 1.75, "$type": "number" },
+    "caption": { "$value": 1.5, "$type": "number" }
+  },
+  "letterSpacing": {
+    "arabic": { "$value": "0em", "$type": "dimension", "$description": "Always zero for connected Arabic script" },
+    "latinNormal": { "$value": "0em", "$type": "dimension" },
+    "latinWide": { "$value": "0.14em", "$type": "dimension" },
+    "latinWordmark": { "$value": "0.28em", "$type": "dimension", "$description": "Uppercase RUFOOF brand wordmark tracking" }
+  },
+  "typography": {
+    "displayAr": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.displayAr}",
+        "fontSize": "{fontSize.display}",
+        "fontWeight": "{fontWeight.bold}",
+        "lineHeight": "{lineHeight.display}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "h1Ar": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.displayAr}",
+        "fontSize": "{fontSize.h1}",
+        "fontWeight": "{fontWeight.bold}",
+        "lineHeight": "{lineHeight.tight}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "h2Ar": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.bodyAr}",
+        "fontSize": "{fontSize.h2}",
+        "fontWeight": "{fontWeight.semibold}",
+        "lineHeight": "{lineHeight.tight}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "h3Ar": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.bodyAr}",
+        "fontSize": "{fontSize.h3}",
+        "fontWeight": "{fontWeight.semibold}",
+        "lineHeight": "{lineHeight.snug}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "bodyAr": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.bodyAr}",
+        "fontSize": "{fontSize.body}",
+        "fontWeight": "{fontWeight.regular}",
+        "lineHeight": "{lineHeight.body}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "bodySmAr": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.bodyAr}",
+        "fontSize": "{fontSize.bodySm}",
+        "fontWeight": "{fontWeight.regular}",
+        "lineHeight": "{lineHeight.snug}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "captionAr": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.bodyAr}",
+        "fontSize": "{fontSize.caption}",
+        "fontWeight": "{fontWeight.medium}",
+        "lineHeight": "{lineHeight.caption}",
+        "letterSpacing": "{letterSpacing.arabic}"
+      }
+    },
+    "wordmarkEn": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamily.displayEn}",
+        "fontSize": "17px",
+        "fontWeight": "{fontWeight.semibold}",
+        "lineHeight": 1.2,
+        "letterSpacing": "{letterSpacing.latinWordmark}"
+      }
+    }
+  },
+  "spacing": {
+    "0": { "$value": "0px", "$type": "dimension" },
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "5": { "$value": "20px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" },
+    "10": { "$value": "40px", "$type": "dimension" },
+    "12": { "$value": "48px", "$type": "dimension" },
+    "16": { "$value": "64px", "$type": "dimension" },
+    "20": { "$value": "80px", "$type": "dimension" },
+    "24": { "$value": "96px", "$type": "dimension" }
+  },
+  "radius": {
+    "xs": { "$value": "4px", "$type": "dimension" },
+    "sm": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "12px", "$type": "dimension" },
+    "lg": { "$value": "16px", "$type": "dimension" },
+    "xl": { "$value": "24px", "$type": "dimension" },
+    "pill": { "$value": "9999px", "$type": "dimension" },
+    "appIconSquircle": { "$value": "114px", "$type": "dimension", "$description": "At 512x512 canvas (~22.3%)" }
+  },
+  "shadow": {
+    "light": {
+      "xs": { "$value": "0 1px 2px rgba(28, 25, 23, 0.05)", "$type": "shadow" },
+      "sm": { "$value": "0 2px 8px rgba(28, 25, 23, 0.06)", "$type": "shadow" },
+      "md": { "$value": "0 8px 24px rgba(22, 58, 50, 0.08)", "$type": "shadow" },
+      "lg": { "$value": "0 18px 44px rgba(22, 58, 50, 0.12)", "$type": "shadow" },
+      "book": { "$value": "0 12px 28px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.08)", "$type": "shadow" }
+    },
+    "dark": {
+      "xs": { "$value": "0 1px 2px rgba(0, 0, 0, 0.30)", "$type": "shadow" },
+      "sm": { "$value": "0 3px 10px rgba(0, 0, 0, 0.36)", "$type": "shadow" },
+      "md": { "$value": "0 10px 28px rgba(0, 0, 0, 0.42)", "$type": "shadow" },
+      "lg": { "$value": "0 22px 52px rgba(0, 0, 0, 0.52)", "$type": "shadow" },
+      "book": { "$value": "0 14px 32px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.32)", "$type": "shadow" }
+    }
+  },
+  "brand": {
+    "logo": {
+      "baseViewBox": { "$value": "0 0 120 120", "$type": "other" },
+      "minIconSize": { "$value": "24px", "$type": "dimension" },
+      "minLockupWidth": { "$value": "120px", "$type": "dimension" },
+      "clearSpaceUnit": { "$value": "1x (diamond nuqta diagonal)", "$type": "other" },
+      "strokeRatios": {
+        "outerRaa": { "$value": 9, "$type": "number" },
+        "pageRibbon": { "$value": 5.5, "$type": "number" },
+        "innerArc": { "$value": 3.5, "$type": "number" },
+        "baseShelf": { "$value": 2.5, "$type": "number" }
+      }
+    }
+  }
+}

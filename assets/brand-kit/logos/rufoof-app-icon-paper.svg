@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-labelledby="rufoof-app-icon-paper-title rufoof-app-icon-paper-desc">
+  <title id="rufoof-app-icon-paper-title">Rufoof App Icon — Parchment Paper Edition</title>
+  <desc id="rufoof-app-icon-paper-desc">512x512 squircle mobile app icon featuring warm cotton parchment paper (#F7F3EB) with subtle border and the Emerald and Antique Gold Flowing Raa emblem.</desc>
+  <defs>
+    <radialGradient id="rf-paper-bg" cx="38%" cy="28%" r="82%" fx="36%" fy="24%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="60%" stop-color="#F7F3EB"/>
+      <stop offset="100%" stop-color="#EFE9DD"/>
+    </radialGradient>
+    <clipPath id="rf-paper-squircle-clip">
+      <rect x="0" y="0" width="512" height="512" rx="114"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rf-paper-squircle-clip)">
+    <!-- Warm parchment squircle base -->
+    <rect x="0" y="0" width="512" height="512" rx="114" fill="url(#rf-paper-bg)"/>
+    <!-- Subtle inner antique gold hair-rule frame -->
+    <rect x="18" y="18" width="476" height="476" rx="98" stroke="#B89352" stroke-opacity="0.22" stroke-width="1.5"/>
+    <!-- Optically centered Flowing Raa & Pages emblem (mark visual center 56, 56.4 -> 256, 256 at scale 3.35) -->
+    <g transform="translate(68.4 67.06) scale(3.35)">
+      <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91"
+            stroke="#163A32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79"
+            stroke="#B89352" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69"
+            stroke="#163A32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="34" y1="101" x2="88" y2="101"
+            stroke="#B89352" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="81" y="12" width="10" height="10" rx="1.5"
+            transform="rotate(45 86 17)" fill="#B89352"/>
+    </g>
+    <!-- Crisp subtle outer border for light surfaces -->
+    <rect x="1.5" y="1.5" width="509" height="509" rx="112.5" stroke="#163A32" stroke-opacity="0.14" stroke-width="3"/>
+  </g>
+</svg>
