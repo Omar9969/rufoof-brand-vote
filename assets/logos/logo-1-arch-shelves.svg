@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-label="Rufoof Logo 1 - The Arch and Shelves">
+  <!-- Outer Arabic Pointed Arch -->
+  <path class="rf-stroke-primary"
+        d="M26 92V56C26 35 42 20 60 12C78 20 94 35 94 56V92"
+        stroke="#163A32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner subtle arch crown accent -->
+  <path class="rf-stroke-accent"
+        d="M35 83V57C35 41 47 29 60 22C73 29 85 41 85 57V83"
+        stroke="#B89352" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <!-- Main horizontal shelf bar -->
+  <line class="rf-stroke-primary"
+        x1="21" y1="92" x2="99" y2="92"
+        stroke="#163A32" stroke-width="5" stroke-linecap="round"/>
+  <!-- Lower subtle shelf underline -->
+  <line class="rf-stroke-accent"
+        x1="36" y1="101" x2="84" y2="101"
+        stroke="#B89352" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Three book spines resting on shelf (one gently leaning to symbolize lending) -->
+  <rect class="rf-fill-primary" x="42" y="52" width="9" height="34" rx="2" fill="#163A32"/>
+  <rect class="rf-fill-primary" x="55" y="45" width="9" height="41" rx="2" fill="#163A32"/>
+  <!-- Subtle gold book-band detail on middle spine -->
+  <line class="rf-stroke-paper" x1="57" y1="53" x2="62" y2="53" stroke="#F7F3EB" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Leaning book (borrowed / in motion) -->
+  <g transform="rotate(-14 73 86)">
+    <rect class="rf-fill-accent" x="68" y="53" width="9" height="33" rx="2" fill="#B89352"/>
+  </g>
+</svg>

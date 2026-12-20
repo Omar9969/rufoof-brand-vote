@@ -1,0 +1,6 @@
+votes.json
+node_modules/
+.netlify/
+.DS_Store
+__pycache__/
+*.pyc

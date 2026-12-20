@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفوف | Rufoof — مقترحات الهوية البصرية (المراحل 1–3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --primary: #163A32;
+      --secondary: #5C4033;
+      --accent: #B89352;
+      --accent-soft: rgba(184, 147, 82, 0.14);
+      --ink: #1C1917;
+      --muted: #6B655E;
+      --border: rgba(28, 25, 23, 0.10);
+      --shadow: 0 20px 50px -24px rgba(22, 58, 50, 0.18);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --font-display: 'Amiri', Georgia, serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+      --font-en-display: 'Cormorant Garamond', Georgia, serif;
+      --font-en-body: 'IBM Plex Sans', 'Inter', sans-serif;
+
+      /* Live preview variables (updated dynamically by JS) */
+      --pv-bg: #F7F3EB;
+      --pv-card: #FFFDF9;
+      --pv-primary: #163A32;
+      --pv-secondary: #5C4033;
+      --pv-accent: #B89352;
+      --pv-ink: #1C1917;
+      --pv-muted: #6B655E;
+      --pv-border: rgba(28, 25, 23, 0.10);
+      --pv-btn-text: #FFFDF9;
+      --pv-font-display: 'Amiri', Georgia, serif;
+      --pv-font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      --pv-font-en: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 108px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Subtle paper texture aura */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 85% 0%, rgba(184, 147, 82, 0.08), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 10% 100%, rgba(22, 58, 50, 0.06), transparent 60%);
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1220px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Header Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 243, 235, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+    .brand-mini svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .brand-mini-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-mini-ar { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .brand-mini-en { font-family: var(--font-en-display); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #FFFDF9;
+      border-color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      padding: 6px 14px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 40px;
+      align-items: end;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.1;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-en-sub {
+      font-family: var(--font-en-display);
+      font-size: clamp(22px, 2.8vw, 32px);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .hero p {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 650px;
+    }
+    .stage-roadmap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .stage-roadmap-title {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .stage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .stage-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .stage-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .stage-badge.done { background: rgba(22, 58, 50, 0.10); color: var(--primary); }
+    .stage-badge.next { background: var(--accent-soft); color: #8A6B33; }
+
+    /* Sections */
+    section.block {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--font-en-display);
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.18;
+      color: var(--primary);
+    }
+    .section-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Section 1: Brief */
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .brief-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 12px 32px -24px rgba(22, 58, 50, 0.14);
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .brief-card h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .brief-card p, .brief-card li {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .brief-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .brief-list li {
+      padding-right: 18px;
+      position: relative;
+    }
+    .brief-list li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: var(--accent);
+    }
+    .feel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .feel-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid rgba(22, 58, 50, 0.08);
+    }
+    .tagline-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .tagline-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .tagline-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .tagline-item span { font-size: 12px; color: var(--muted); }
+
+    /* Section 2: Moodboard */
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .mood-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .mood-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .mood-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .mood-card:hover .mood-img-wrap img { transform: scale(1.03); }
+    .mood-meta { padding: 20px 22px 22px; }
+    .mood-meta-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .mood-meta h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--primary);
+    }
+    .mood-tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .mood-meta p { font-size: 13.5px; color: var(--muted); }
+
+    .keywords-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      align-items: center;
+      justify-content: center;
+    }
+    .kw {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    /* Section 3A: Colors + Live Preview */
+    .colors-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .palettes-stack { display: grid; gap: 20px; }
+    .option-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .option-card:hover { border-color: rgba(184, 147, 82, 0.55); }
+    .option-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 20px 44px -22px rgba(22, 58, 50, 0.25);
+    }
+    .option-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .option-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .option-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--primary);
+    }
+    .rec-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #826126;
+    }
+    .option-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .select-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .option-card.selected .select-btn,
+    .select-btn:hover {
+      background: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .mode-group-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 12px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatches-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+    }
+    .swatch {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      text-align: right;
+    }
+    .swatch:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.22); }
+    .swatch-color { height: 50px; width: 100%; }
+    .swatch-info { padding: 7px 9px; background: var(--surface); }
+    .swatch-name { display: block; font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .swatch-hex { display: block; font-family: var(--font-en-body); font-size: 10.5px; color: var(--muted); direction: ltr; text-align: right; margin-top: 2px; }
+
+    /* Live Interactive Mobile Preview */
+    .preview-sticky {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .preview-controls {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .preview-controls strong { color: var(--primary); }
+    .mode-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--bg);
+    }
+    .mode-toggle button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .mode-toggle button.active {
+      background: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .phone-frame {
+      width: min(338px, 100%);
+      border-radius: 40px;
+      padding: 12px;
+      background: #1B1917;
+      box-shadow: 0 34px 70px -28px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    }
+    .phone-screen {
+      background: var(--pv-bg);
+      color: var(--pv-ink);
+      border-radius: 30px;
+      padding: 18px 16px 14px;
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: var(--pv-font-body);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-notch {
+      width: 84px;
+      height: 18px;
+      background: #1B1917;
+      border-radius: 999px;
+      margin: -6px auto 2px;
+      opacity: 0.9;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-brand svg { width: 32px; height: 32px; }
+    .app-brand-name {
+      font-family: var(--pv-font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pv-primary);
+      line-height: 1;
+    }
+    .app-brand-en {
+      display: block;
+      font-family: var(--pv-font-en);
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pv-accent);
+      margin-top: 2px;
+    }
+    .app-loc {
+      font-size: 11px;
+      color: var(--pv-muted);
+      background: var(--pv-card);
+      border: 1px solid var(--pv-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .app-search {
+      background: var(--pv-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--pv-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-greeting h4 {
+      font-family: var(--pv-font-display);
+      font-size: 20px;
+      color: var(--pv-ink);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+    .app-greeting span { font-size: 11.5px; color: var(--pv-muted); }
+    .app-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .app-chip {
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--pv-border);
+      background: var(--pv-card);
+      color: var(--pv-muted);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .app-chip.active {
+      background: var(--pv-primary);
+      color: var(--pv-btn-text);
+      border-color: var(--pv-primary);
+    }
+    .app-book-card {
+      background: var(--pv-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .book-cover-mini {
+      width: 58px;
+      height: 82px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 6px;
+      font-family: var(--pv-font-display);
+      font-size: 10px;
+      line-height: 1.2;
+      color: #F7F3EB;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      background: var(--pv-primary);
+    }
+    .book-cover-mini::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 4px;
+    }
+    .book-cover-mini.alt {
+      background: var(--pv-secondary);
+    }
+    .book-info { flex: 1; min-width: 0; }
+    .book-info h5 {
+      font-family: var(--pv-font-display);
+      font-size: 16px;
+      color: var(--pv-ink);
+      line-height: 1.25;
+      margin-bottom: 1px;
+    }
+    .book-author { font-size: 11px; color: var(--pv-muted); display: block; margin-bottom: 5px; }
+    .book-owner {
+      font-size: 10.5px;
+      color: var(--pv-accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .book-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .book-status {
+      font-size: 10px;
+      color: var(--pv-muted);
+    }
+    .app-cta {
+      border: none;
+      background: var(--pv-primary);
+      color: var(--pv-btn-text);
+      font-family: var(--pv-font-body);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: default;
+    }
+    .app-cta.outline {
+      background: transparent;
+      color: var(--pv-primary);
+      border: 1px solid var(--pv-primary);
+    }
+    .app-tabs {
+      margin-top: auto;
+      background: var(--pv-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 18px;
+      padding: 9px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      font-size: 10px;
+      color: var(--pv-muted);
+    }
+    .app-tabs .tab-active { color: var(--pv-primary); font-weight: 700; }
+    .preview-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Section 3B: Typography */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .type-specimen {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 14px 0 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .spec-h1 { font-size: 32px; line-height: 1.25; color: var(--primary); font-weight: 700; }
+    .spec-book { font-size: 18px; color: var(--ink); font-weight: 600; }
+    .spec-body { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+    .spec-en {
+      font-size: 13px;
+      color: var(--accent);
+      direction: ltr;
+      text-align: right;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      letter-spacing: 0.03em;
+    }
+    .spec-ui {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      padding-top: 6px;
+    }
+    .spec-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .font-meta { font-size: 12px; color: var(--muted); }
+    .font-meta strong { color: var(--ink); }
+
+    /* Section 3C: Logos */
+    .logos-stack { display: grid; gap: 26px; }
+    .logo-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .logo-contexts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .logo-tile {
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 158px;
+      border: 1px solid var(--border);
+    }
+    .logo-tile.light-ctx {
+      background: #F7F3EB;
+      color: var(--pv-primary);
+    }
+    .logo-tile.dark-ctx {
+      background: #0F1A17;
+      color: #F3EFE6;
+    }
+    .logo-tile.icon-ctx {
+      grid-column: span 2;
+      background: var(--surface-alt);
+      flex-direction: row;
+      justify-content: center;
+      gap: 24px;
+      min-height: 122px;
+      padding: 18px 24px;
+    }
+    .app-icon-square {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .app-icon-square svg { width: 52px; height: 52px; }
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-lockup svg { width: 56px; height: 56px; flex-shrink: 0; }
+    .lockup-text { display: flex; flex-direction: column; line-height: 1; }
+    .lockup-ar { font-family: var(--pv-font-display); font-size: 32px; font-weight: 700; }
+    .lockup-en {
+      font-family: var(--pv-font-en);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+    .ctx-label { font-size: 11px; opacity: 0.7; }
+
+    .logo-mockup-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-mockup-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 16 / 9;
+      flex: 1;
+    }
+    .logo-rationale {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .rat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .rat-box strong { display: block; color: var(--primary); font-size: 12px; margin-bottom: 3px; }
+
+    /* Sticky bottom selection bar */
+    .selection-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1040px, 100% - 28px);
+      background: rgba(22, 58, 50, 0.96);
+      color: #F7F3EB;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(184, 147, 82, 0.45);
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 60;
+      box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.45);
+      flex-wrap: wrap;
+    }
+    .sel-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .sel-chip {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .sel-chip strong { color: #E2C78E; font-weight: 600; }
+    .copy-choice-btn {
+      border: none;
+      background: #B89352;
+      color: #141917;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .copy-choice-btn:hover { background: #CFA862; transform: translateY(-1px); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--primary);
+      color: #FFFDF9;
+      border: 1px solid var(--accent);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .hero-grid, .colors-layout, .logo-layout { grid-template-columns: 1fr; }
+      .type-grid { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+      .tagline-box, .logo-rationale { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+    }
+    @media (max-width: 680px) {
+      .moodboard-grid { grid-template-columns: 1fr; }
+      .logo-contexts { grid-template-columns: 1fr; }
+      .logo-tile.icon-ctx { grid-column: span 1; }
+      .selection-bar { padding: 12px 14px; }
+    }
+
+    /* Print */
+    @media print {
+      .topbar, .selection-bar, .toast, .select-btn, .mode-toggle, .copy-choice-btn { display: none !important; }
+      body { padding-bottom: 0; background: #FFFDF9; }
+      section.block, .hero { break-inside: avoid; padding: 32px 0; }
+      .mood-card, .option-card, .brief-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mini" href="#top">
+        <span id="headerLogoSlot"></span>
+        <div class="brand-mini-text">
+          <span class="brand-mini-ar">رفوف</span>
+          <span class="brand-mini-en">Rufoof</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="أقسام العرض">
+        <a href="#brief">1. الموجز</a>
+        <a href="#moodboard">2. لوحة الإلهام</a>
+        <a href="#colors">3. الألوان</a>
+        <a href="#typography">4. الخطوط</a>
+        <a href="#logos">5. الشعارات</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="printBtn" type="button" onclick="window.print()">طباعة / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">عرض المقترحات البصرية • المراحل 1 إلى 3</span>
+          <h1>رفوف</h1>
+          <span class="hero-en-sub">Rufoof Brand Identity</span>
+          <p>
+            مقترح الهوية البصرية لتطبيق مكتبة إلكترونية تشاركية لاستعارة الكتب الورقية، يربط بين المكتبات الشخصية المنزلية، والمكتبات التجارية والمستقلة، والعامة، ونوادي القراءة — بروح عربية أصيلة وحداثة هادئة.
+          </p>
+        </div>
+        <aside class="stage-roadmap" aria-label="خريطة مراحل المشروع">
+          <div class="stage-roadmap-title">خريطة مراحل العمل</div>
+          <div class="stage-item"><span>1. موجز المشروع (Brief)</span><span class="stage-badge done">جاهز</span></div>
+          <div class="stage-item"><span>2. لوحة الإلهام (Moodboard)</span><span class="stage-badge done">جاهز</span></div>
+          <div class="stage-item"><span>3. الألوان، الخطوط، الشعارات</span><span class="stage-badge done">للاختيار</span></div>
+          <div class="stage-item"><span>4. دليل الهوية (Brand Guide)</span><span class="stage-badge next">بعد اختيارك</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Brief -->
+    <section class="block" id="brief">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 01 — Strategy Brief</span>
+            <h2>موجز الهوية والاستراتيجية</h2>
+          </div>
+          <p class="section-desc">الأساس المفاهيمي الذي بُنيت عليه لوحة الإلهام وكافة مقترحات الألوان والخطوط والشعارات.</p>
+        </div>
+
+        <div class="brief-grid">
+          <article class="brief-card span-7">
+            <span class="card-kicker">فكرة المشروع والتموضع</span>
+            <h3>مجتمع تشاركي متكامل للكتب الورقية</h3>
+            <p>
+              «رفوف» ليس مجرد متجر أو فهرس كتب، بل جسر ثقافي دافئ يمنح الكتب الورقية حياة ثانية. يتيح لأصحاب المكتبات — سواء كانوا أفراداً يشاركون مكتباتهم المنزلية أو مكتبات مستقلة وتجارية وعامة — عرض كتبهم المتاحة للإعارة، بينما يتصفح القراء الرفوف القريبة منهم ويستعيرون بسلاسة وثقة.
+            </p>
+            <div class="feel-chips" aria-label="الإحساس المطلوب">
+              <span class="feel-chip">فخم وراقٍ</span>
+              <span class="feel-chip">هادئ ومريح للعين</span>
+              <span class="feel-chip">دافئ وإنساني</span>
+              <span class="feel-chip">ثقافي وأصيل</span>
+            </div>
+          </article>
+
+          <article class="brief-card span-5">
+            <span class="card-kicker">الاتجاه البصري وتجربة الاستخدام</span>
+            <h3>عربي أصيل مع حداثة متطورة</h3>
+            <ul class="brief-list">
+              <li>هوية ثنائية اللغة يقودها الحرف العربي «رفوف» مع حضور هادئ ومتقن للاسم اللاتيني <strong>Rufoof</strong>.</li>
+              <li><strong>الوضع الفاتح الدافئ</strong> بلون الورق الطبيعي هو الأساس لراحة القراءة والتصفح اليومي.</li>
+              <li><strong>الوضع الداكن الفخم</strong> متوفر كخيار مسائي يحافظ على دفء الألوان وتباينها المريح.</li>
+              <li>جمالية تستلهم الأقواس المعمارية، الرفوف الخشبية، وملمس الكتان والنحاس العتيق بلا زخرفة مبالغ فيها.</li>
+            </ul>
+          </article>
+
+          <article class="brief-card span-6">
+            <span class="card-kicker">شريحة الجمهور — الأول</span>
+            <h3>القارئ الشغوف ومحبو الكتب الورقية</h3>
+            <p>قرّاء الأدب والفلسفة والعلم والتاريخ، الباحثون عن متعة الورق الحقيقي بدلاً من الشاشة، وأعضاء نوادي القراءة الباحثون عن إصدارات نادرة أو تجارب استعارة مجتمعية منخفضة التكلفة وعالية الثقة.</p>
+          </article>
+
+          <article class="brief-card span-6">
+            <span class="card-kicker">شريحة الجمهور — الثاني</span>
+            <h3>أصحاب المكتبات والحاضنون الثقافيون</h3>
+            <p>أفراد يمتلكون مكتبات منزلية قيّمة ويرغبون بمشاركة شغفهم بأمان، بالإضافة إلى المكتبات المستقلة والتجارية والعامة التي تسعى لإحياء حركة الإعارة وبناء مجتمع قراء وفيّ حولها.</p>
+          </article>
+
+          <article class="brief-card span-12">
+            <span class="card-kicker">نبرة الصوت ومقترحات الشعار اللفظي (Taglines)</span>
+            <h3>لغة مثقفة، دافئة، موجزة، وخالية من التكلف</h3>
+            <div class="tagline-box">
+              <div class="tagline-item">
+                <strong>«لكل كتاب قارئ جديد، ولكل مكتبة باب مفتوح.»</strong>
+                <span>مقترح 1 — يجمع بين رسالتَي الإعارة والمشاركة المجتمعية</span>
+              </div>
+              <div class="tagline-item">
+                <strong>«رفوفٌ تُقرِّب الكتب، وتجمع القلوب.»</strong>
+                <span>مقترح 2 — دافئ وعاطفي يناسب حملات الإطلاق</span>
+              </div>
+              <div class="tagline-item">
+                <strong>«أعرْ كتاباً، وافتح نافذةً للثقافة.»</strong>
+                <span>مقترح 3 — مباشر وملهم لأصحاب المكتبات الشخصية</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Moodboard -->
+    <section class="block" id="moodboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 02 — Visual Moodboard</span>
+            <h2>لوحة الإلهام البصرية</h2>
+          </div>
+          <p class="section-desc">مزيج متوازن بين العمارة العربية المعاصرة، دفء الخشب والورق الطبيعي، وإيقاع المكتبات الثقافية الهادئة.</p>
+        </div>
+
+        <div class="moodboard-grid">
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-1-library-atmosphere.png" alt="مكتبة عربية معاصرة بأقواس جصية ورفوف خشبية" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head">
+                <h3>المعمار العربي المعاصر</h3>
+                <span class="mood-tag">الفضاء والإضاءة</span>
+              </div>
+              <p>أقواس ناعمة، رفوف جوز داكنة، وضوء شمس دافئ يعبر بسكينة فوق الحجر الكريمي — يلهم اتساع الواجهة وهدوء الفراغات البيضاء.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-2-editorial-tactile.png" alt="تنسيق حسي لكتب قماشية ومواد ورقية ونحاسية" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head">
+                <h3>ملمس الورق والكتان</h3>
+                <span class="mood-tag">المواد والألوان</span>
+              </div>
+              <p>التقاء الكتان الزمردي والطيني مع النحاس المطفي، الورق القطني البارز، وخشب الجوز — يرسّخ إحساس الفخامة الهادئة غير المتصنعة.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-3-arabic-geometry-modern.png" alt="تفصيل معماري هندسي لخطوط عمودية تشبه ظهور الكتب داخل قوس" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head">
+                <h3>الإيقاع الهندسي الحديث</h3>
+                <span class="mood-tag">اللغة الشكلية</span>
+              </div>
+              <p>شرائح حجرية عمودية تستحضر اصطفاف ظهور الكتب داخل قوس معماري مطعّم بخط برونزي دقيق — مصدر الإلهام المباشر للشعارات.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-4-reading-community.png" alt="ركن قراءة دافئ ومصباح نحاسي وقت الغسق" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head">
+                <h3>دفء مجتمع القراءة</h3>
+                <span class="mood-tag">الوضع الداكن والأجواء</span>
+              </div>
+              <p>إضاءة عنبرية دافئة على صفحات كتاب مفتوح في صالون قراءة هادئ — يحدد روح الوضع الداكن (Dark Mode) وجو اللقاءات الأدبية.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="keywords-strip">
+          <span class="kw">فخامة هادئة Quiet Luxury</span>
+          <span class="kw">لون الورق الطبيعي</span>
+          <span class="kw">أقواس عربية مبسّطة</span>
+          <span class="kw">نحاس مطفي</span>
+          <span class="kw">خشب الجوز الدافئ</span>
+          <span class="kw">إيقاع الرفوف</span>
+          <span class="kw">ثقافة معاصرة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3A. Color Palettes + Live Preview -->
+    <section class="block" id="colors">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 03A — Color Palettes</span>
+            <h2>مقترحات الألوان (3 خيارات)</h2>
+          </div>
+          <p class="section-desc">كل لوحة مصممة للعمل بانسجام تام في الوضع الفاتح (الورقي) والداكن. اضغط على أي لون لنسخ كود HEX، أو بدّل اللوحة لمعاينتها فوراً على التطبيق.</p>
+        </div>
+
+        <div class="colors-layout">
+          <div class="palettes-stack" id="palettesContainer"></div>
+
+          <!-- Sticky Live App Preview -->
+          <div class="preview-sticky">
+            <div class="preview-controls">
+              <strong>معاينة حيّة للتطبيق</strong>
+              <div class="mode-toggle" role="group" aria-label="وضع الألوان">
+                <button type="button" id="btnLight" class="active" onclick="setPreviewMode('light')">فاتح</button>
+                <button type="button" id="btnDark" onclick="setPreviewMode('dark')">داكن</button>
+              </div>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-screen" id="phoneScreen">
+                <div class="phone-notch"></div>
+                <div class="app-header">
+                  <div class="app-brand">
+                    <span id="previewLogoSlot"></span>
+                    <div>
+                      <span class="app-brand-name">رفوف</span>
+                      <span class="app-brand-en">Rufoof</span>
+                    </div>
+                  </div>
+                  <span class="app-loc">حولك • 2.5 كم</span>
+                </div>
+
+                <div class="app-greeting">
+                  <h4>مساء القراءة الهادئ</h4>
+                  <span>38 كتاباً متاحاً للاستعارة في مكتبات حيّك</span>
+                </div>
+
+                <div class="app-search">
+                  <span>ابحث عن كتاب، مؤلف، أو مكتبة...</span>
+                  <span>⌕</span>
+                </div>
+
+                <div class="app-chips">
+                  <span class="app-chip active">الكل</span>
+                  <span class="app-chip">أدب ورواية</span>
+                  <span class="app-chip">مكتبات منزلية</span>
+                  <span class="app-chip">تاريخ وفكر</span>
+                </div>
+
+                <div class="app-book-card">
+                  <div class="book-cover-mini">ثلاثية غرناطة</div>
+                  <div class="book-info">
+                    <h5>ثلاثية غرناطة</h5>
+                    <span class="book-author">رضوى عاشور • رواية تاريخية</span>
+                    <span class="book-owner">مكتبة سلمى الشخصية • 1.2 كم</span>
+                    <div class="book-cta-row">
+                      <span class="book-status">● متاح الآن</span>
+                      <button class="app-cta" type="button">استعارة الآن</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-book-card">
+                  <div class="book-cover-mini alt">مقدمة ابن خلدون</div>
+                  <div class="book-info">
+                    <h5>مقدمة ابن خلدون</h5>
+                    <span class="book-author">طبعة محقّقة • تاريخ وعمران</span>
+                    <span class="book-owner">مكتبة السراج الثقافية • 2.4 كم</span>
+                    <div class="book-cta-row">
+                      <span class="book-status">● مدة 14 يوماً</span>
+                      <button class="app-cta outline" type="button">عرض التفاصيل</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-tabs">
+                  <span class="tab-active">الرئيسية</span>
+                  <span>استكشاف</span>
+                  <span>مكتبتي</span>
+                  <span>حسابي</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="preview-caption" id="previewCaption">
+              المعاينة الحالية: مكتبة الزمرد والورق • Amiri + IBM Plex • القوس والرفوف
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. Typography -->
+    <section class="block" id="typography">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 03B — Typography Pairings</span>
+            <h2>مقترحات الخطوط (3 ثنائيات)</h2>
+          </div>
+          <p class="section-desc">كل مقترح يجمع خطاً عربياً للعناوين والأعمال الأدبية مع خط واجهة عالي الوضوح، إضافةً إلى خطوط إنجليزية متناغمة للاسم والبيانات.</p>
+        </div>
+
+        <div class="type-grid" id="fontsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3C. Logos -->
+    <section class="block" id="logos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 03C — Logo Concepts</span>
+            <h2>مقترحات الشعارات (3 اتجاهات)</h2>
+          </div>
+          <p class="section-desc">كل شعار مبني كرمز شعاعي (SVG) متقن + تطبيق واقعي فخم، ومربوط مباشرة بلوحة الألوان المختارة أعلاه لتسهيل المقارنة.</p>
+        </div>
+
+        <div class="logos-stack" id="logosContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Selection Summary Bar -->
+  <div class="selection-bar" role="region" aria-label="ملخص اختياراتك الحالية">
+    <div class="sel-summary">
+      <span>اختيارك الحالي:</span>
+      <span class="sel-chip">الألوان: <strong id="selColorName">1. مكتبة الزمرد والورق</strong></span>
+      <span class="sel-chip">الخطوط: <strong id="selFontName">1. Amiri + IBM Plex</strong></span>
+      <span class="sel-chip">الشعار: <strong id="selLogoName">1. القوس والرفوف</strong></span>
+    </div>
+    <button class="copy-choice-btn" type="button" onclick="copySelectionSummary()">نسخ ملخص اختياري</button>
+  </div>
+
+  <script>
+    // SVG Mark Templates (dynamically tinted via palette colors)
+    function getLogoSVG(id, primary, accent, paper) {
+      if (id === 1) {
+        return `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار القوس والرفوف">
+          <path d="M26 92V56C26 35 42 20 60 12C78 20 94 35 94 56V92" stroke="${primary}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 83V57C35 41 47 29 60 22C73 29 85 41 85 57V83" stroke="${accent}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+          <line x1="21" y1="92" x2="99" y2="92" stroke="${primary}" stroke-width="5" stroke-linecap="round"/>
+          <line x1="36" y1="101" x2="84" y2="101" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="42" y="52" width="9" height="34" rx="2" fill="${primary}"/>
+          <rect x="55" y="45" width="9" height="41" rx="2" fill="${primary}"/>
+          <line x1="57" y1="53" x2="62" y2="53" stroke="${paper}" stroke-width="1.8" stroke-linecap="round"/>
+          <g transform="rotate(-14 73 86)">
+            <rect x="68" y="53" width="9" height="33" rx="2" fill="${accent}"/>
+          </g>
+        </svg>`;
+      }
+      if (id === 2) {
+        return `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار الراء والصفحات">
+          <path d="M84 26C84 26 91 49 77 69C65 86 43 93 24 91" stroke="${primary}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 33C69 49 62 63 50 72C41 78 32 80 23 79" stroke="${accent}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52 40C52 51 47 60 39 66C34 69 29 70 24 69" stroke="${primary}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="34" y1="101" x2="88" y2="101" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="81" y="12" width="10" height="10" rx="1.5" transform="rotate(45 86 17)" fill="${accent}"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار ختم المكتبة">
+        <polygon points="38,14 82,14 106,38 106,82 82,106 38,106 14,82 14,38" stroke="${primary}" stroke-width="4.5" stroke-linejoin="round"/>
+        <polygon points="42,22 78,22 98,42 98,78 78,98 42,98 22,78 22,42" stroke="${accent}" stroke-width="1.5" stroke-linejoin="round" opacity="0.88"/>
+        <rect x="56" y="29" width="8" height="8" rx="1" transform="rotate(45 60 33)" fill="${accent}"/>
+        <line x1="34" y1="62" x2="86" y2="62" stroke="${primary}" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="34" y1="84" x2="86" y2="84" stroke="${primary}" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="39" y="44" width="7" height="14" rx="1.5" fill="${primary}"/>
+        <rect x="49" y="41" width="7" height="17" rx="1.5" fill="${accent}"/>
+        <rect x="59" y="45" width="7" height="13" rx="1.5" fill="${primary}"/>
+        <rect x="69" y="42" width="11" height="16" rx="1.5" fill="${primary}"/>
+        <rect x="39" y="67" width="10" height="13" rx="1.5" fill="${primary}"/>
+        <rect x="52" y="65" width="7" height="15" rx="1.5" fill="${primary}"/>
+        <rect x="62" y="67" width="7" height="13" rx="1.5" fill="${primary}"/>
+        <g transform="rotate(-12 75 80)">
+          <rect x="72" y="66" width="7" height="14" rx="1.5" fill="${accent}"/>
+        </g>
+      </svg>`;
+    }
+
+    const PALETTES = [
+      {
+        id: 1,
+        recommended: true,
+        name: "مكتبة الزمرد والورق",
+        en: "Emerald & Parchment",
+        desc: "الأكثر هدوءاً وفخامةً؛ يستحضر رفوف المكتبات الكلاسيكية العريقة بلمسة عصرية ناعمة.",
+        light: {
+          bg: "#F7F3EB", card: "#FFFDF9", primary: "#163A32", secondary: "#5C4033",
+          accent: "#B89352", ink: "#1C1917", muted: "#6B655E", border: "rgba(28,25,23,0.10)", btnText: "#FFFDF9"
+        },
+        dark: {
+          bg: "#0F1A17", card: "#172722", primary: "#C9A769", secondary: "#7D5D4B",
+          accent: "#C9A769", ink: "#F3EFE6", muted: "#A7B0AA", border: "rgba(243,239,230,0.12)", btnText: "#0F1A17"
+        },
+        lightSwatches: [
+          { name: "ورق طبيعي", hex: "#F7F3EB" },
+          { name: "بطاقة كريمية", hex: "#FFFDF9" },
+          { name: "أخضر زمردي", hex: "#163A32" },
+          { name: "خشب الجوز", hex: "#5C4033" },
+          { name: "نحاس عتيق", hex: "#B89352" },
+          { name: "حبر النص", hex: "#1C1917" },
+          { name: "رمادي دافئ", hex: "#6B655E" }
+        ],
+        darkSwatches: [
+          { name: "خلفية ليلية", hex: "#0F1A17" },
+          { name: "بطاقة داكنة", hex: "#172722" },
+          { name: "ذهبي دافئ", hex: "#C9A769" },
+          { name: "نص عاجي", hex: "#F3EFE6" },
+          { name: "نص ثانوي", hex: "#A7B0AA" }
+        ]
+      },
+      {
+        id: 2,
+        recommended: false,
+        name: "طين الأندلس والخشب",
+        en: "Terracotta & Cedar",
+        desc: "دافئ ومجتمعي وأقرب للبيوت والمكتبات المنزلية؛ يبرز روح القهوة والورق والألفة العربية.",
+        light: {
+          bg: "#F6F1EA", card: "#FBF8F3", primary: "#2D1E17", secondary: "#A44A34",
+          accent: "#7C7A52", ink: "#231A15", muted: "#756860", border: "rgba(35,26,21,0.10)", btnText: "#FBF8F3"
+        },
+        dark: {
+          bg: "#18120F", card: "#241B16", primary: "#CF745B", secondary: "#8E8B5F",
+          accent: "#CF745B", ink: "#F4ECE4", muted: "#AEA197", border: "rgba(244,236,228,0.12)", btnText: "#18120F"
+        },
+        lightSwatches: [
+          { name: "رملي دافئ", hex: "#F6F1EA" },
+          { name: "بطاقة عاجية", hex: "#FBF8F3" },
+          { name: "إسبريسو عميق", hex: "#2D1E17" },
+          { name: "طين أندلسي", hex: "#A44A34" },
+          { name: "زيتوني هادئ", hex: "#7C7A52" },
+          { name: "حبر بني", hex: "#231A15" },
+          { name: "رمادي رملي", hex: "#756860" }
+        ],
+        darkSwatches: [
+          { name: "خلفية كاكاو", hex: "#18120F" },
+          { name: "بطاقة داكنة", hex: "#241B16" },
+          { name: "طين مضيء", hex: "#CF745B" },
+          { name: "نص رملي", hex: "#F4ECE4" },
+          { name: "نص ثانوي", hex: "#AEA197" }
+        ]
+      },
+      {
+        id: 3,
+        recommended: false,
+        name: "حبر الليل والعنبر",
+        en: "Midnight Ink & Amber",
+        desc: "وقار أكاديمي وثقافي رفيع؛ مثالي لتعزيز ثقة المكتبات العامة والمستقلة والمراجع العلمية.",
+        light: {
+          bg: "#F5F3EE", card: "#FCFBF8", primary: "#1A2738", secondary: "#6B2737",
+          accent: "#C48B3B", ink: "#181C22", muted: "#656C75", border: "rgba(24,28,34,0.10)", btnText: "#FCFBF8"
+        },
+        dark: {
+          bg: "#10161F", card: "#1A2331", primary: "#D9A154", secondary: "#924255",
+          accent: "#D9A154", ink: "#F1EFEA", muted: "#9EA6B2", border: "rgba(241,239,234,0.12)", btnText: "#10161F"
+        },
+        lightSwatches: [
+          { name: "مرمر دافئ", hex: "#F5F3EE" },
+          { name: "بطاقة صافية", hex: "#FCFBF8" },
+          { name: "حبر ليلي", hex: "#1A2738" },
+          { name: "عنابي مجلّد", hex: "#6B2737" },
+          { name: "عنبر ذهبي", hex: "#C48B3B" },
+          { name: "حبر النص", hex: "#181C22" },
+          { name: "رمادي صخري", hex: "#656C75" }
+        ],
+        darkSwatches: [
+          { name: "خلفية سماء ليلية", hex: "#10161F" },
+          { name: "بطاقة كحلية", hex: "#1A2331" },
+          { name: "عنبر دافئ", hex: "#D9A154" },
+          { name: "نص أبيض دافئ", hex: "#F1EFEA" },
+          { name: "نص ثانوي", hex: "#9EA6B2" }
+        ]
+      }
+    ];
+
+    const FONTS = [
+      {
+        id: 1,
+        recommended: true,
+        shortName: "Amiri + IBM Plex",
+        name: "الأدبي المعاصر",
+        display: "'Amiri', Georgia, serif",
+        body: "'IBM Plex Sans Arabic', system-ui, sans-serif",
+        enDisplay: "'Cormorant Garamond', Georgia, serif",
+        arSpec: "Amiri (عناوين أدبية) + IBM Plex Sans Arabic (واجهة)",
+        enSpec: "Cormorant Garamond + IBM Plex Sans",
+        desc: "التوازن المثالي بين شاعرية خط النسخ الأدبي (أميري) ودقة ووضوح الخط الرقمي الحديث في الأزرار والقوائم."
+      },
+      {
+        id: 2,
+        recommended: false,
+        shortName: "Readex Pro + Tajawal",
+        name: "الهندسي العصري",
+        display: "'Readex Pro', system-ui, sans-serif",
+        body: "'Tajawal', system-ui, sans-serif",
+        enDisplay: "'Plus Jakarta Sans', system-ui, sans-serif",
+        arSpec: "Readex Pro (عناوين) + Tajawal (نصوص وواجهة)",
+        enSpec: "Plus Jakarta Sans",
+        desc: "طابع تقني شبابي وأنيق للغاية، مريح في التصفح السريع على شاشات الجوال مع حضور واضح في العناوين."
+      },
+      {
+        id: 3,
+        recommended: false,
+        shortName: "Noto Naskh + Noto Sans",
+        name: "الكلاسيكي المتزن",
+        display: "'Noto Naskh Arabic', Georgia, serif",
+        body: "'Noto Sans Arabic', system-ui, sans-serif",
+        enDisplay: "'Playfair Display', Georgia, serif",
+        arSpec: "Noto Naskh Arabic (عناوين) + Noto Sans Arabic (نصوص)",
+        enSpec: "Playfair Display + Inter",
+        desc: "أقرب لروح دور النشر والمطبوعات الكلاسيكية الرصينة مع توافق ممتاز عبر مختلف الأنظمة والأجهزة."
+      }
+    ];
+
+    const LOGOS = [
+      {
+        id: 1,
+        recommended: true,
+        name: "القوس والرفوف",
+        en: "The Arch & Shelves",
+        mockup: "assets/logos/logo-mockup-1-arch-shelves.png",
+        desc: "قوس عربي مدبب مبسّط يحتضن رفاً واحداً وثلاثة كتب يميل أحدها برفق بزاوية 14° في إشارة شاعرية لحركة الاستعارة وتنقل الكتب بين القراء.",
+        points: [
+          { title: "الرمزية", text: "يجمع بين هوية المكتبة العربية وفكرة التبادل والحركة الحية." },
+          { title: "الأيقونة", text: "واضح ومتماثل للغاية كأيقونة تطبيق حتى عند مقاس 32px." },
+          { title: "الشخصية", text: "فخم، هادئ، معماري، وقابل للطباعة بالبصمة الذهبية." }
+        ]
+      },
+      {
+        id: 2,
+        recommended: false,
+        name: "الراء والصفحات",
+        en: "The Flowing Raa & Pages",
+        mockup: "assets/logos/logo-mockup-2-raa-pages.png",
+        desc: "انسيابية حرف الراء العربي تتداخل مع خطوط متدرجة تمثّل الصفحات المفتوحة وطبقات الرفوف المتتالية بأسلوب حروفي معاصر.",
+        points: [
+          { title: "الرمزية", text: "يرتبط مباشرة بأول حرف في اسم «رفوف» مع دلالة التقليب والاطلاع." },
+          { title: "الأيقونة", text: "عضوي ودافئ وحركي يبرز وسط أيقونات التطبيقات الهندسية." },
+          { title: "الشخصية", text: "أدبي، فني، حداثي، ويلائم الفواصل والعلامات الورقية." }
+        ]
+      },
+      {
+        id: 3,
+        recommended: false,
+        name: "ختم المكتبة",
+        en: "The Library Seal (Ex Libris)",
+        mockup: "assets/logos/logo-mockup-3-library-seal.png",
+        desc: "إطار مثمّن هندسي مستوحى من أختام «من مكتبة فلان» التراثية، يضم رفين متوازنين وإيقاعاً من الكتب تتوجه نقطة ماسية عربية.",
+        points: [
+          { title: "الرمزية", text: "يعزّز شعور الثقة والملكية التشاركية بين أصحاب المكتبات." },
+          { title: "الأيقونة", text: "ممتاز كختم توثيق رقمي للمكتبات المعتمدة وعلى الأكياس والتغليف." },
+          { title: "الشخصية", text: "تراثي أصيل، رصين، أكاديمي، ويليق بالمكتبات المستقلة والعامة." }
+        ]
+      }
+    ];
+
+    const state = {
+      paletteId: 1,
+      fontId: 1,
+      logoId: 1,
+      previewMode: "light"
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyHex(hex, name) {
+      navigator.clipboard?.writeText(hex).catch(() => {});
+      showToast(`تم نسخ ${hex} (${name})`);
+    }
+
+    function renderPalettes() {
+      const host = document.getElementById("palettesContainer");
+      host.innerHTML = PALETTES.map(p => `
+        <article class="option-card ${state.paletteId === p.id ? 'selected' : ''}" id="palette-card-${p.id}">
+          <div class="option-head">
+            <div>
+              <div class="option-title-row">
+                <span class="option-title">${p.id}. ${p.name}</span>
+                ${p.recommended ? '<span class="rec-badge">مُوصى به</span>' : ''}
+              </div>
+              <p class="option-sub">${p.en} — ${p.desc}</p>
+            </div>
+            <button type="button" class="select-btn" onclick="selectPalette(${p.id})">
+              ${state.paletteId === p.id ? '✓ مختار للمعاينة' : 'معاينة واختيار'}
+            </button>
+          </div>
+          <div class="mode-group-label">☀ الوضع الفاتح (الورقي الأساسي)</div>
+          <div class="swatches-row">
+            ${p.lightSwatches.map(s => `
+              <button type="button" class="swatch" onclick="copyHex('${s.hex}','${s.name}')" title="اضغط لنسخ الكود">
+                <div class="swatch-color" style="background:${s.hex}"></div>
+                <div class="swatch-info">
+                  <span class="swatch-name">${s.name}</span>
+                  <span class="swatch-hex">${s.hex}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+          <div class="mode-group-label">☾ الوضع الداكن (المسائي الفخم)</div>
+          <div class="swatches-row">
+            ${p.darkSwatches.map(s => `
+              <button type="button" class="swatch" onclick="copyHex('${s.hex}','${s.name}')" title="اضغط لنسخ الكود">
+                <div class="swatch-color" style="background:${s.hex}"></div>
+                <div class="swatch-info">
+                  <span class="swatch-name">${s.name}</span>
+                  <span class="swatch-hex">${s.hex}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFonts() {
+      const host = document.getElementById("fontsContainer");
+      host.innerHTML = FONTS.map(f => `
+        <article class="option-card ${state.fontId === f.id ? 'selected' : ''}">
+          <div class="option-head">
+            <div>
+              <div class="option-title-row">
+                <span class="option-title">${f.id}. ${f.name}</span>
+                ${f.recommended ? '<span class="rec-badge">مُوصى به</span>' : ''}
+              </div>
+              <p class="option-sub">${f.desc}</p>
+            </div>
+          </div>
+          <div class="type-specimen">
+            <div class="spec-h1" style="font-family:${f.display}">رفوف تجمعنا حول الكتاب</div>
+            <div class="spec-book" style="font-family:${f.display}">ثلاثية غرناطة — رضوى عاشور</div>
+            <div class="spec-body" style="font-family:${f.body}">تصفّح المكتبات المنزلية والمستقلة القريبة منك واستعر كتابك القادم بكل هدوء وثقة.</div>
+            <div class="spec-ui" style="font-family:${f.body}">
+              <span class="spec-pill">متاح للاستعارة</span>
+              <span>1.2 كم • 2026</span>
+            </div>
+            <div class="spec-en" style="font-family:${f.enDisplay}">Rufoof — Shared Paper Libraries · 1403</div>
+          </div>
+          <p class="font-meta"><strong>عربي:</strong> ${f.arSpec}<br /><strong>إنجليزي:</strong> ${f.enSpec}</p>
+          <div style="margin-top:16px">
+            <button type="button" class="select-btn" onclick="selectFont(${f.id})">
+              ${state.fontId === f.id ? '✓ مختار للمعاينة' : 'معاينة على التطبيق'}
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderLogos() {
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const host = document.getElementById("logosContainer");
+      host.innerHTML = LOGOS.map(l => {
+        const lightMark = getLogoSVG(l.id, p.light.primary, p.light.accent, p.light.bg);
+        const darkMark = getLogoSVG(l.id, p.dark.ink, p.dark.accent, p.dark.bg);
+        const iconMark = getLogoSVG(l.id, p.dark.ink, p.dark.accent, p.light.primary);
+        const iconLightMark = getLogoSVG(l.id, p.light.primary, p.light.accent, p.light.bg);
+        return `
+          <article class="option-card ${state.logoId === l.id ? 'selected' : ''}">
+            <div class="option-head">
+              <div>
+                <div class="option-title-row">
+                  <span class="option-title">${l.id}. ${l.name}</span>
+                  ${l.recommended ? '<span class="rec-badge">مُوصى به</span>' : ''}
+                </div>
+                <p class="option-sub">${l.en} — ${l.desc}</p>
+              </div>
+              <button type="button" class="select-btn" onclick="selectLogo(${l.id})">
+                ${state.logoId === l.id ? '✓ الشعار المختار' : 'اختر هذا الشعار'}
+              </button>
+            </div>
+
+            <div class="logo-layout">
+              <div class="logo-contexts">
+                <div class="logo-tile light-ctx" style="background:${p.light.bg}; color:${p.light.primary}">
+                  <div class="logo-lockup">
+                    ${lightMark}
+                    <div class="lockup-text">
+                      <span class="lockup-ar" style="color:${p.light.primary}">رفوف</span>
+                      <span class="lockup-en" style="color:${p.light.accent}">Rufoof</span>
+                    </div>
+                  </div>
+                  <span class="ctx-label">على خلفية ورقية فاتحة</span>
+                </div>
+
+                <div class="logo-tile dark-ctx" style="background:${p.dark.bg}; color:${p.dark.ink}">
+                  <div class="logo-lockup">
+                    ${darkMark}
+                    <div class="lockup-text">
+                      <span class="lockup-ar" style="color:${p.dark.ink}">رفوف</span>
+                      <span class="lockup-en" style="color:${p.dark.accent}">Rufoof</span>
+                    </div>
+                  </div>
+                  <span class="ctx-label">على الوضع الداكن الفخم</span>
+                </div>
+
+                <div class="logo-tile icon-ctx">
+                  <div class="app-icon-square" style="background:${p.light.primary}">
+                    ${iconMark}
+                  </div>
+                  <div class="app-icon-square" style="background:${p.light.bg}; border:1px solid rgba(0,0,0,0.08)">
+                    ${iconLightMark}
+                  </div>
+                  <div class="ctx-label" style="opacity:0.9; text-align:right">
+                    <strong style="display:block; color:var(--ink); font-size:13px">أيقونة التطبيق (App Icon)</strong>
+                    متوازن وواضح في نسختين داكنة وفاتحة وفق لوحة الألوان المختارة
+                  </div>
+                </div>
+              </div>
+
+              <div class="logo-mockup-wrap">
+                <img src="${l.mockup}" alt="نموذج واقعي لشعار ${l.name}" />
+              </div>
+            </div>
+
+            <div class="logo-rationale">
+              ${l.points.map(pt => `<div class="rat-box"><strong>${pt.title}</strong>${pt.text}</div>`).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyLivePreview() {
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const f = FONTS.find(x => x.id === state.fontId);
+      const l = LOGOS.find(x => x.id === state.logoId);
+      const mode = state.previewMode === "dark" ? p.dark : p.light;
+      const root = document.documentElement.style;
+
+      root.setProperty("--pv-bg", mode.bg);
+      root.setProperty("--pv-card", mode.card);
+      root.setProperty("--pv-primary", mode.primary);
+      root.setProperty("--pv-secondary", mode.secondary);
+      root.setProperty("--pv-accent", mode.accent);
+      root.setProperty("--pv-ink", mode.ink);
+      root.setProperty("--pv-muted", mode.muted);
+      root.setProperty("--pv-border", mode.border);
+      root.setProperty("--pv-btn-text", mode.btnText);
+      root.setProperty("--pv-font-display", f.display);
+      root.setProperty("--pv-font-body", f.body);
+      root.setProperty("--pv-font-en", f.enDisplay);
+
+      const previewMark = state.previewMode === "dark"
+        ? getLogoSVG(l.id, mode.ink, mode.accent, mode.bg)
+        : getLogoSVG(l.id, mode.primary, mode.accent, mode.bg);
+      document.getElementById("previewLogoSlot").innerHTML = previewMark;
+      document.getElementById("headerLogoSlot").innerHTML = getLogoSVG(l.id, "#163A32", "#B89352", "#F7F3EB");
+
+      document.getElementById("selColorName").textContent = `${p.id}. ${p.name}`;
+      document.getElementById("selFontName").textContent = `${f.id}. ${f.shortName}`;
+      document.getElementById("selLogoName").textContent = `${l.id}. ${l.name}`;
+
+      document.getElementById("previewCaption").textContent =
+        `المعاينة الحالية: ${p.name} (${state.previewMode === 'dark' ? 'داكن' : 'فاتح'}) • ${f.shortName} • ${l.name}`;
+
+      document.getElementById("btnLight").classList.toggle("active", state.previewMode === "light");
+      document.getElementById("btnDark").classList.toggle("active", state.previewMode === "dark");
+    }
+
+    function selectPalette(id) {
+      state.paletteId = id;
+      renderPalettes();
+      renderLogos();
+      applyLivePreview();
+      showToast(`تم تطبيق لوحة الألوان رقم ${id} على المعاينة والشعارات`);
+    }
+    function selectFont(id) {
+      state.fontId = id;
+      renderFonts();
+      applyLivePreview();
+      showToast(`تم تطبيق ثنائي الخطوط رقم ${id} على المعاينة`);
+    }
+    function selectLogo(id) {
+      state.logoId = id;
+      renderLogos();
+      applyLivePreview();
+      showToast(`تم اختيار شعار رقم ${id}`);
+    }
+    function setPreviewMode(mode) {
+      state.previewMode = mode;
+      applyLivePreview();
+    }
+    function copySelectionSummary() {
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const f = FONTS.find(x => x.id === state.fontId);
+      const l = LOGOS.find(x => x.id === state.logoId);
+      const text = `اختياري لهوية رفوف Rufoof:\n- الألوان: ${p.id}. ${p.name} (${p.en})\n- الخطوط: ${f.id}. ${f.shortName} (${f.name})\n- الشعار: ${l.id}. ${l.name} (${l.en})`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast("تم نسخ ملخص اختياراتك — الصقه في المحادثة لننتقل للمرحلة 4!");
+    }
+
+    renderPalettes();
+    renderFonts();
+    renderLogos();
+    applyLivePreview();
+  </script>
+</body>
+</html>

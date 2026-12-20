@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفوف | Rufoof — استشارة الفريق والتصويت على الهوية البصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --primary: #163A32;
+      --secondary: #5C4033;
+      --accent: #B89352;
+      --accent-soft: rgba(184, 147, 82, 0.14);
+      --ink: #1C1917;
+      --muted: #6B655E;
+      --border: rgba(28, 25, 23, 0.10);
+      --shadow: 0 20px 50px -24px rgba(22, 58, 50, 0.18);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --font-display: 'Amiri', Georgia, serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+      --font-en-display: 'Cormorant Garamond', Georgia, serif;
+      --font-en-body: 'IBM Plex Sans', 'Inter', sans-serif;
+
+      /* Live preview variables */
+      --pv-bg: #F7F3EB;
+      --pv-card: #FFFDF9;
+      --pv-primary: #163A32;
+      --pv-secondary: #5C4033;
+      --pv-accent: #B89352;
+      --pv-ink: #1C1917;
+      --pv-muted: #6B655E;
+      --pv-border: rgba(28, 25, 23, 0.10);
+      --pv-btn-text: #FFFDF9;
+      --pv-font-display: 'Amiri', Georgia, serif;
+      --pv-font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      --pv-font-en: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 112px;
+    }
+    body.modal-open { overflow: hidden; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 85% 0%, rgba(184, 147, 82, 0.08), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 10% 100%, rgba(22, 58, 50, 0.06), transparent 60%);
+      z-index: -1;
+    }
+
+    .container { width: min(1220px, 100% - 40px); margin-inline: auto; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 243, 235, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary); }
+    .brand-mini svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .brand-mini-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-mini-ar { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .brand-mini-en { font-family: var(--font-en-display); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--primary); background: var(--surface-alt); }
+    .nav-links a.nav-cta {
+      background: var(--primary);
+      color: #FFFDF9;
+      font-weight: 600;
+    }
+    .nav-links a.nav-cta:hover { background: #1E4C42; color: #FFFDF9; }
+
+    .voter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .voter-badge strong { color: var(--primary); }
+    .voter-badge button {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Name Gate Modal */
+    .gate-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 26, 23, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .gate-backdrop.open { opacity: 1; pointer-events: auto; }
+    .gate-card {
+      width: min(460px, 100%);
+      background: var(--surface);
+      border: 1px solid rgba(184, 147, 82, 0.35);
+      border-radius: 26px;
+      padding: 34px 30px 28px;
+      box-shadow: 0 36px 80px -24px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .gate-logo { width: 58px; height: 58px; margin: 0 auto 12px; }
+    .gate-card h2 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .gate-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+    .field-group { text-align: right; margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .field-group input:focus, .field-group select:focus, .field-group textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .field-error {
+      color: #A43A2A;
+      font-size: 12px;
+      margin-top: 6px;
+      display: none;
+      text-align: right;
+    }
+    .field-error.show { display: block; }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #FFFDF9;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .primary-btn:hover:not(:disabled) { background: #1F4E44; transform: translateY(-1px); }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .primary-btn.gold { background: var(--accent); color: #161412; }
+    .primary-btn.gold:hover:not(:disabled) { background: #CBA561; }
+
+    /* Hero */
+    .hero { padding: 60px 0 46px; border-bottom: 1px solid var(--border); }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      margin-bottom: 16px; padding: 6px 14px;
+      background: var(--accent-soft); border-radius: 999px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 36px; align-items: end; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(42px, 6vw, 70px); line-height: 1.1; color: var(--primary); margin-bottom: 10px; }
+    .hero-en-sub { font-family: var(--font-en-display); font-size: clamp(20px, 2.6vw, 30px); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 650px; }
+    .stage-roadmap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
+    }
+    .stage-roadmap-title { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+    .stage-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+    .stage-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .stage-badge { font-size: 11px; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+    .stage-badge.done { background: rgba(22, 58, 50, 0.10); color: var(--primary); }
+    .stage-badge.next { background: var(--accent-soft); color: #8A6B33; }
+
+    /* Sections */
+    section.block { padding: 62px 0; border-bottom: 1px solid var(--border); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+    .section-num { font-family: var(--font-en-display); font-size: 13.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; display: block; margin-bottom: 6px; }
+    .section-head h2 { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 42px); line-height: 1.18; color: var(--primary); }
+    .section-desc { max-width: 520px; color: var(--muted); font-size: 14.5px; }
+
+    /* Brief */
+    .brief-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; box-shadow: 0 12px 32px -24px rgba(22, 58, 50, 0.14); }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    .card-kicker { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 8px; display: block; }
+    .brief-card h3 { font-family: var(--font-display); font-size: 24px; color: var(--primary); margin-bottom: 8px; }
+    .brief-card p, .brief-card li { font-size: 14px; color: var(--muted); }
+    .brief-list { list-style: none; display: grid; gap: 9px; margin-top: 8px; }
+    .brief-list li { padding-right: 18px; position: relative; }
+    .brief-list li::before { content: ""; position: absolute; right: 0; top: 10px; width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); }
+    .feel-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .feel-chip { padding: 7px 15px; border-radius: 999px; background: var(--surface-alt); color: var(--primary); font-size: 13px; font-weight: 600; }
+
+    .tagline-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .tagline-item {
+      background: var(--bg); border: 2px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px 18px; cursor: pointer;
+      text-align: right; font-family: inherit; transition: all 0.2s ease;
+    }
+    .tagline-item:hover { border-color: rgba(184, 147, 82, 0.55); }
+    .tagline-item.selected { border-color: var(--primary); background: var(--surface); box-shadow: 0 12px 26px -18px rgba(22, 58, 50, 0.35); }
+    .tagline-item strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--primary); margin-bottom: 4px; }
+    .tagline-item span { font-size: 12px; color: var(--muted); display: block; }
+    .tagline-item .tg-state { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 8px; }
+
+    /* Moodboard */
+    .moodboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .mood-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+    .mood-img-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-alt); }
+    .mood-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .mood-card:hover .mood-img-wrap img { transform: scale(1.03); }
+    .mood-meta { padding: 18px 22px 20px; }
+    .mood-meta-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .mood-meta h3 { font-family: var(--font-display); font-size: 22px; color: var(--primary); }
+    .mood-tag { font-size: 11px; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .mood-meta p { font-size: 13.5px; color: var(--muted); }
+
+    /* Colors & Preview */
+    .colors-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; }
+    .palettes-stack { display: grid; gap: 20px; }
+    .option-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; transition: all 0.25s ease;
+    }
+    .option-card:hover { border-color: rgba(184, 147, 82, 0.55); }
+    .option-card.selected { border-color: var(--primary); box-shadow: 0 20px 44px -22px rgba(22, 58, 50, 0.25); }
+    .option-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+    .option-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .option-title { font-family: var(--font-display); font-size: 24px; color: var(--primary); }
+    .rec-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: #826126; }
+    .option-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .select-btn {
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--primary);
+      background: transparent; color: var(--primary); cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .option-card.selected .select-btn, .select-btn:hover { background: var(--primary); color: #FFFDF9; }
+
+    .mode-group-label { font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 12px 0 8px; }
+    .swatches-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 9px; }
+    .swatch { border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--surface); text-align: right; transition: transform 0.18s ease; }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch-color { height: 46px; width: 100%; }
+    .swatch-info { padding: 6px 8px; }
+    .swatch-name { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink); }
+    .swatch-hex { display: block; font-family: var(--font-en-body); font-size: 10px; color: var(--muted); direction: ltr; text-align: right; }
+
+    /* Live Preview Phone */
+    .preview-sticky { position: sticky; top: 82px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .preview-controls {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+    }
+    .preview-controls strong { color: var(--primary); }
+    .mode-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: var(--bg); }
+    .mode-toggle button { border: none; background: transparent; font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+    .mode-toggle button.active { background: var(--primary); color: #FFFDF9; }
+
+    .phone-frame { width: min(334px, 100%); border-radius: 38px; padding: 12px; background: #1B1917; box-shadow: 0 34px 70px -28px rgba(0,0,0,0.42); }
+    .phone-screen {
+      background: var(--pv-bg); color: var(--pv-ink); border-radius: 28px;
+      padding: 16px 15px 14px; min-height: 560px; display: flex; flex-direction: column; gap: 13px;
+      font-family: var(--pv-font-body); transition: all 0.3s ease;
+    }
+    .phone-notch { width: 82px; height: 17px; background: #1B1917; border-radius: 999px; margin: -5px auto 2px; opacity: 0.9; }
+    .app-header { display: flex; align-items: center; justify-content: space-between; }
+    .app-brand { display: flex; align-items: center; gap: 8px; }
+    .app-brand svg { width: 32px; height: 32px; }
+    .app-brand-name { font-family: var(--pv-font-display); font-size: 20px; font-weight: 700; color: var(--pv-primary); line-height: 1; }
+    .app-brand-en { display: block; font-family: var(--pv-font-en); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pv-accent); margin-top: 2px; }
+    .app-loc { font-size: 10.5px; color: var(--pv-muted); background: var(--pv-card); border: 1px solid var(--pv-border); padding: 4px 10px; border-radius: 999px; }
+    .app-greeting h4 { font-family: var(--pv-font-display); font-size: 20px; color: var(--pv-ink); line-height: 1.2; margin-bottom: 2px; }
+    .app-greeting span { font-size: 11px; color: var(--pv-muted); }
+    .app-search { background: var(--pv-card); border: 1px solid var(--pv-border); border-radius: 13px; padding: 9px 12px; font-size: 11.5px; color: var(--pv-muted); display: flex; justify-content: space-between; }
+    .app-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .app-chip { font-size: 10.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--pv-border); background: var(--pv-card); color: var(--pv-muted); white-space: nowrap; }
+    .app-chip.active { background: var(--pv-primary); color: var(--pv-btn-text); border-color: var(--pv-primary); }
+    .app-book-card { background: var(--pv-card); border: 1px solid var(--pv-border); border-radius: 15px; padding: 11px; display: flex; gap: 11px; align-items: center; }
+    .book-cover-mini { width: 54px; height: 78px; border-radius: 7px; flex-shrink: 0; display: flex; align-items: flex-end; padding: 7px 5px; font-family: var(--pv-font-display); font-size: 10px; line-height: 1.2; color: #F7F3EB; font-weight: 700; position: relative; background: var(--pv-primary); }
+    .book-cover-mini::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(255,255,255,0.28); border-radius: 3px; }
+    .book-cover-mini.alt { background: var(--pv-secondary); }
+    .book-info { flex: 1; min-width: 0; }
+    .book-info h5 { font-family: var(--pv-font-display); font-size: 15.5px; color: var(--pv-ink); line-height: 1.25; }
+    .book-author { font-size: 10.5px; color: var(--pv-muted); display: block; margin-bottom: 4px; }
+    .book-owner { font-size: 10px; color: var(--pv-accent); font-weight: 600; display: block; margin-bottom: 7px; }
+    .book-cta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .book-status { font-size: 9.5px; color: var(--pv-muted); }
+    .app-cta { border: none; background: var(--pv-primary); color: var(--pv-btn-text); font-family: var(--pv-font-body); font-size: 10.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+    .app-cta.outline { background: transparent; color: var(--pv-primary); border: 1px solid var(--pv-primary); }
+    .app-tabs { margin-top: auto; background: var(--pv-card); border: 1px solid var(--pv-border); border-radius: 16px; padding: 8px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 10px; color: var(--pv-muted); }
+    .app-tabs .tab-active { color: var(--pv-primary); font-weight: 700; }
+    .preview-caption { font-size: 11.5px; color: var(--muted); text-align: center; }
+
+    /* Typography */
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .type-specimen { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin: 12px 0 14px; display: grid; gap: 9px; }
+    .spec-h1 { font-size: 30px; line-height: 1.25; color: var(--primary); font-weight: 700; }
+    .spec-book { font-size: 17px; color: var(--ink); font-weight: 600; }
+    .spec-body { font-size: 13px; color: var(--muted); line-height: 1.75; }
+    .spec-en { font-size: 12.5px; color: var(--accent); direction: ltr; text-align: right; border-top: 1px dashed var(--border); padding-top: 9px; }
+    .spec-ui { display: flex; justify-content: space-between; font-size: 11.5px; padding-top: 4px; }
+    .spec-pill { padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--primary); font-weight: 600; }
+    .font-meta { font-size: 12px; color: var(--muted); }
+
+    /* Logos */
+    .logos-stack { display: grid; gap: 24px; }
+    .logo-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; }
+    .logo-contexts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .logo-tile { border-radius: var(--radius-md); padding: 22px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 148px; border: 1px solid var(--border); }
+    .logo-tile.icon-ctx { grid-column: span 2; background: var(--surface-alt); flex-direction: row; gap: 22px; min-height: 114px; }
+    .app-icon-square { width: 74px; height: 74px; border-radius: 19px; display: grid; place-items: center; box-shadow: 0 14px 28px -12px rgba(0,0,0,0.35); flex-shrink: 0; }
+    .app-icon-square svg { width: 50px; height: 50px; }
+    .logo-lockup { display: flex; align-items: center; gap: 11px; }
+    .logo-lockup svg { width: 54px; height: 54px; flex-shrink: 0; }
+    .lockup-text { display: flex; flex-direction: column; line-height: 1; }
+    .lockup-ar { font-family: var(--pv-font-display); font-size: 30px; font-weight: 700; }
+    .lockup-en { font-family: var(--pv-font-en); font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 4px; font-weight: 600; }
+    .ctx-label { font-size: 11px; opacity: 0.72; }
+    .logo-mockup-wrap { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--surface-alt); }
+    .logo-mockup-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 16 / 9; }
+    .logo-rationale { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .rat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+    .rat-box strong { display: block; color: var(--primary); font-size: 12px; margin-bottom: 2px; }
+
+    /* Section 6: Submit Vote */
+    .submit-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 26px; align-items: start; }
+    .submit-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow);
+    }
+    .review-list { display: grid; gap: 12px; margin-top: 14px; }
+    .review-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .review-row .rv-label { color: var(--muted); font-size: 12px; }
+    .review-row strong { color: var(--primary); }
+    .mini-identity-strip {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--pv-bg);
+      color: var(--pv-ink);
+      border: 1px solid var(--pv-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .mini-identity-strip svg { width: 46px; height: 46px; }
+    .confirm-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(22, 58, 50, 0.08);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    .confirm-banner.show { display: block; }
+    .confirm-banner h4 { font-family: var(--font-display); font-size: 24px; margin-bottom: 4px; }
+    .confirm-banner p { font-size: 13.5px; color: var(--ink); }
+    .confirm-meta { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(164, 58, 42, 0.08);
+      border: 1px solid #A43A2A;
+      color: #8E2C1D;
+      font-size: 13px;
+    }
+    .error-banner.show { display: block; }
+
+    /* Sticky Bottom Bar */
+    .selection-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: min(1080px, 100% - 28px);
+      background: rgba(22, 58, 50, 0.96); color: #F7F3EB;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(184, 147, 82, 0.45);
+      border-radius: 18px; padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      z-index: 60; box-shadow: 0 22px 50px -16px rgba(0,0,0,0.45); flex-wrap: wrap;
+    }
+    .sel-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .sel-chip { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+    .sel-chip strong { color: #E2C78E; }
+    .bar-cta {
+      border: none; background: #B89352; color: #141917;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px; cursor: pointer;
+      text-decoration: none; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .bar-cta:hover { background: #CFA862; transform: translateY(-1px); }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 82px; left: 50%; transform: translateX(-50%) translateY(-12px);
+      background: var(--primary); color: #FFFDF9; border: 1px solid var(--accent);
+      padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 250;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .colors-layout, .logo-layout, .submit-grid { grid-template-columns: 1fr; }
+      .type-grid { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+      .tagline-box, .logo-rationale { grid-template-columns: 1fr; }
+      .preview-sticky { position: static; }
+    }
+    @media (max-width: 680px) {
+      .moodboard-grid, .logo-contexts { grid-template-columns: 1fr; }
+      .logo-tile.icon-ctx { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">تم النسخ</div>
+
+  <!-- Hidden static form for Netlify Forms (used automatically on static Netlify Drop deploys) -->
+  <form name="rufoof-vote" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="rufoof-vote" />
+    <input name="bot-field" />
+    <input name="voterName" />
+    <input name="paletteId" />
+    <input name="paletteName" />
+    <input name="fontId" />
+    <input name="fontName" />
+    <input name="logoId" />
+    <input name="logoName" />
+    <input name="taglineId" />
+    <input name="taglineText" />
+    <input name="notes" />
+    <input name="submittedAt" />
+  </form>
+
+  <!-- Required Name Entry Gate Modal -->
+  <div class="gate-backdrop" id="nameGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-logo" id="gateLogoSlot"></div>
+      <h2 id="gateTitle">أهلاً بك في استشارة هوية رفوف</h2>
+      <p>أدخل اسمك أولاً لكي نحفظ رأيك ونربطه باختياراتك. بعد الدخول ستتمكن من معاينة الألوان والخطوط والشعارات مباشرةً ثم إرسال تصويتك.</p>
+      <form id="nameGateForm" novalidate>
+        <div class="field-group">
+          <label for="gateNameInput">اسمك الكريم <span style="color:#A43A2A">*</span></label>
+          <input id="gateNameInput" type="text" autocomplete="name" required />
+          <div class="field-error" id="gateNameError">يرجى إدخال اسمك (حرفين على الأقل) للمتابعة.</div>
+        </div>
+        <button type="submit" class="primary-btn" style="margin-top:6px">ابدأ المعاينة والتصويت</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation (NO link to results.html for teammates) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mini" href="#top">
+        <span id="headerLogoSlot"></span>
+        <div class="brand-mini-text">
+          <span class="brand-mini-ar">رفوف</span>
+          <span class="brand-mini-en">Rufoof</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="أقسام الاستشارة">
+        <a href="#brief">1. الموجز</a>
+        <a href="#moodboard">2. لوحة الإلهام</a>
+        <a href="#colors">3. الألوان</a>
+        <a href="#typography">4. الخطوط</a>
+        <a href="#logos">5. الشعارات</a>
+        <a href="#submit-vote" class="nav-cta">6. إرسال التصويت</a>
+      </nav>
+      <div class="voter-badge" id="voterBadge">
+        <span>مرحباً، <strong id="badgeVoterName">—</strong></span>
+        <button type="button" onclick="openNameGate()">تغيير</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">استشارة الفريق • اختر وجرّب ثم أرسل رأيك</span>
+          <h1>رفوف</h1>
+          <span class="hero-en-sub">Rufoof Brand Identity</span>
+          <p>
+            نختار معاً الهوية البصرية لتطبيق مكتبة إلكترونية تشاركية لاستعارة الكتب الورقية. جرّب التبديل بين مقترحات الألوان والخطوط والشعارات وشاهد النتيجة حيّة على التطبيق، ثم اعتمد اختياراتك وأرسلها في القسم الأخير.
+          </p>
+        </div>
+        <aside class="stage-roadmap" aria-label="خطوات التصويت">
+          <div class="stage-roadmap-title">كيف تشارك برأيك؟ (دقيقتان)</div>
+          <div class="stage-item"><span>1. استعرض الموجز واختر شعاراً لفظياً</span><span class="stage-badge done">خطوة 1</span></div>
+          <div class="stage-item"><span>2. شاهد لوحة الإلهام البصرية</span><span class="stage-badge done">خطوة 2</span></div>
+          <div class="stage-item"><span>3. اختر الألوان والخطوط والشعار</span><span class="stage-badge done">خطوة 3</span></div>
+          <div class="stage-item"><span>4. أضف ملاحظاتك وأرسل التصويت</span><span class="stage-badge next">اعتماد</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Brief & Taglines -->
+    <section class="block" id="brief">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 01 — Strategy Brief</span>
+            <h2>موجز الهوية والشعار اللفظي</h2>
+          </div>
+          <p class="section-desc">الأساس المفاهيمي لتطبيق رفوف — اختر في الأسفل الجملة الأقرب لروح المشروع من رأيك.</p>
+        </div>
+
+        <div class="brief-grid">
+          <article class="brief-card span-7">
+            <span class="card-kicker">فكرة المشروع والتموضع</span>
+            <h3>مجتمع تشاركي متكامل للكتب الورقية</h3>
+            <p>
+              «رفوف» يربط بين المكتبات الشخصية المنزلية، والمكتبات التجارية والمستقلة، والعامة، ونوادي القراءة، ليمنح الكتب الورقية حياة ثانية ويتيح للقراء تصفح الرفوف القريبة منهم والاستعارة بسلاسة وثقة.
+            </p>
+            <div class="feel-chips">
+              <span class="feel-chip">فخم وراقٍ</span>
+              <span class="feel-chip">هادئ ومريح للعين</span>
+              <span class="feel-chip">دافئ وإنساني</span>
+              <span class="feel-chip">ثقافي وأصيل</span>
+            </div>
+          </article>
+
+          <article class="brief-card span-5">
+            <span class="card-kicker">الاتجاه البصري وتجربة الاستخدام</span>
+            <h3>عربي أصيل مع حداثة متطورة</h3>
+            <ul class="brief-list">
+              <li>هوية ثنائية اللغة يقودها الاسم العربي «رفوف» مع حضور هادئ لـ <strong>Rufoof</strong>.</li>
+              <li><strong>الوضع الفاتح الدافئ</strong> بلون الورق الطبيعي هو الأساس لراحة القراءة.</li>
+              <li><strong>الوضع الداكن الفخم</strong> متوفر كخيار مسائي دافئ ومريح للعين.</li>
+              <li>استلهام الأقواس المعمارية، الرفوف الخشبية، الكتان، والنحاس العتيق.</li>
+            </ul>
+          </article>
+
+          <article class="brief-card span-12">
+            <span class="card-kicker">اختر الشعار اللفظي المفضل لديك (Tagline)</span>
+            <h3>أي جملة تعبّر أكثر عن روح «رفوف»؟</h3>
+            <div class="tagline-box" id="taglinesContainer"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Moodboard -->
+    <section class="block" id="moodboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 02 — Visual Moodboard</span>
+            <h2>لوحة الإلهام البصرية</h2>
+          </div>
+          <p class="section-desc">مزيج متوازن بين العمارة العربية المعاصرة، دفء الخشب والورق الطبيعي، وإيقاع المكتبات الثقافية الهادئة.</p>
+        </div>
+
+        <div class="moodboard-grid">
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-1-library-atmosphere.png" alt="مكتبة عربية معاصرة بأقواس جصية ورفوف خشبية" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head"><h3>المعمار العربي المعاصر</h3><span class="mood-tag">الفضاء والإضاءة</span></div>
+              <p>أقواس ناعمة، رفوف جوز داكنة، وضوء شمس دافئ فوق الحجر الكريمي — يلهم اتساع الواجهة وهدوء الفراغات.</p>
+            </figcaption>
+          </figure>
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-2-editorial-tactile.png" alt="تنسيق حسي لكتب قماشية ومواد ورقية ونحاسية" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head"><h3>ملمس الورق والكتان</h3><span class="mood-tag">المواد والألوان</span></div>
+              <p>التقاء الكتان الزمردي والطيني مع النحاس المطفي والورق القطني وخشب الجوز — يرسّخ إحساس الفخامة الهادئة.</p>
+            </figcaption>
+          </figure>
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-3-arabic-geometry-modern.png" alt="تفصيل معماري هندسي لخطوط عمودية تشبه ظهور الكتب داخل قوس" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head"><h3>الإيقاع الهندسي الحديث</h3><span class="mood-tag">اللغة الشكلية</span></div>
+              <p>شرائح حجرية عمودية تستحضر ظهور الكتب داخل قوس مطعّم بالبرونز — مصدر الإلهام المباشر للشعارات.</p>
+            </figcaption>
+          </figure>
+          <figure class="mood-card">
+            <div class="mood-img-wrap">
+              <img src="assets/moodboard/moodboard-4-reading-community.png" alt="ركن قراءة دافئ ومصباح نحاسي وقت الغسق" />
+            </div>
+            <figcaption class="mood-meta">
+              <div class="mood-meta-head"><h3>دفء مجتمع القراءة</h3><span class="mood-tag">الوضع الداكن</span></div>
+              <p>إضاءة عنبرية دافئة على صفحات كتاب مفتوح في صالون قراءة هادئ — روح الوضع الداكن (Dark Mode).</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Color Palettes + Live Preview -->
+    <section class="block" id="colors">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 03A — Color Palettes</span>
+            <h2>مقترحات الألوان (اختر لوحة واحدة)</h2>
+          </div>
+          <p class="section-desc">اضغط على «معاينة واختيار» لمشاهدة الألوان فوراً على التطبيق والشعارات، أو اضغط على أي لون لنسخ كود HEX.</p>
+        </div>
+
+        <div class="colors-layout">
+          <div class="palettes-stack" id="palettesContainer"></div>
+
+          <div class="preview-sticky">
+            <div class="preview-controls">
+              <strong>معاينة حيّة للتطبيق</strong>
+              <div class="mode-toggle" role="group" aria-label="وضع الألوان">
+                <button type="button" id="btnLight" class="active" onclick="setPreviewMode('light')">فاتح</button>
+                <button type="button" id="btnDark" onclick="setPreviewMode('dark')">داكن</button>
+              </div>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-screen" id="phoneScreen">
+                <div class="phone-notch"></div>
+                <div class="app-header">
+                  <div class="app-brand">
+                    <span id="previewLogoSlot"></span>
+                    <div>
+                      <span class="app-brand-name">رفوف</span>
+                      <span class="app-brand-en">Rufoof</span>
+                    </div>
+                  </div>
+                  <span class="app-loc">حولك • 2.5 كم</span>
+                </div>
+                <div class="app-greeting">
+                  <h4>مساء القراءة الهادئ</h4>
+                  <span>38 كتاباً متاحاً للاستعارة في مكتبات حيّك</span>
+                </div>
+                <div class="app-search">
+                  <span>ابحث عن كتاب، مؤلف، أو مكتبة...</span>
+                  <span>⌕</span>
+                </div>
+                <div class="app-chips">
+                  <span class="app-chip active">الكل</span>
+                  <span class="app-chip">أدب ورواية</span>
+                  <span class="app-chip">مكتبات منزلية</span>
+                </div>
+                <div class="app-book-card">
+                  <div class="book-cover-mini">ثلاثية غرناطة</div>
+                  <div class="book-info">
+                    <h5>ثلاثية غرناطة</h5>
+                    <span class="book-author">رضوى عاشور • رواية تاريخية</span>
+                    <span class="book-owner">مكتبة سلمى الشخصية • 1.2 كم</span>
+                    <div class="book-cta-row">
+                      <span class="book-status">● متاح الآن</span>
+                      <button class="app-cta" type="button">استعارة الآن</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="app-book-card">
+                  <div class="book-cover-mini alt">مقدمة ابن خلدون</div>
+                  <div class="book-info">
+                    <h5>مقدمة ابن خلدون</h5>
+                    <span class="book-author">طبعة محقّقة • تاريخ وعمران</span>
+                    <span class="book-owner">مكتبة السراج الثقافية • 2.4 كم</span>
+                    <div class="book-cta-row">
+                      <span class="book-status">● مدة 14 يوماً</span>
+                      <button class="app-cta outline" type="button">التفاصيل</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="app-tabs">
+                  <span class="tab-active">الرئيسية</span>
+                  <span>استكشاف</span>
+                  <span>مكتبتي</span>
+                  <span>حسابي</span>
+                </div>
+              </div>
+            </div>
+            <p class="preview-caption" id="previewCaption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Typography -->
+    <section class="block" id="typography">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 03B — Typography Pairings</span>
+            <h2>مقترحات الخطوط (اختر ثنائياً واحداً)</h2>
+          </div>
+          <p class="section-desc">قارن شكل الخطوط العربية والإنجليزية على النصوص الأدبية وعناصر الواجهة، وطبّقها مباشرةً على معاينة التطبيق أعلاه.</p>
+        </div>
+        <div class="type-grid" id="fontsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. Logos -->
+    <section class="block" id="logos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 03C — Logo Concepts</span>
+            <h2>مقترحات الشعارات (اختر شعاراً واحداً)</h2>
+          </div>
+          <p class="section-desc">كل شعار معروض بصيغته الشعاعية (SVG) متناغماً مع لوحة الألوان المختارة، إضافةً إلى النموذج الواقعي.</p>
+        </div>
+        <div class="logos-stack" id="logosContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. Submit Vote -->
+    <section class="block" id="submit-vote" style="border-bottom:none">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Stage 04 — Submit Your Vote</span>
+            <h2>اعتماد وإرسال تصويتي</h2>
+          </div>
+          <p class="section-desc">راجع اختياراتك النهائية وأضف أي ملاحظة أو اقتراح للفريق، ثم اضغط «إرسال تصويتي» لحفظ رأيك باسمك.</p>
+        </div>
+
+        <div class="submit-grid">
+          <div class="submit-card">
+            <span class="card-kicker">ملخص اختياراتك الحالية</span>
+            <h3 style="font-family:var(--font-display); font-size:26px; color:var(--primary)">بطاقة الاعتماد</h3>
+            <div class="review-list" id="reviewList"></div>
+
+            <div class="mini-identity-strip" id="miniIdentityStrip">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span id="reviewLogoSlot"></span>
+                <div style="line-height:1.1">
+                  <div style="font-family:var(--pv-font-display); font-size:24px; font-weight:700; color:var(--pv-primary)">رفوف</div>
+                  <div style="font-family:var(--pv-font-en); font-size:10px; letter-spacing:0.26em; text-transform:uppercase; color:var(--pv-accent); margin-top:4px">Rufoof</div>
+                </div>
+              </div>
+              <span style="font-size:11.5px; color:var(--pv-muted)">معاينة الهوية المعتمدة</span>
+            </div>
+          </div>
+
+          <div class="submit-card">
+            <span class="card-kicker">إرسال الرأي للفريق</span>
+            <h3 style="font-family:var(--font-display); font-size:26px; color:var(--primary); margin-bottom:14px">أضف ملاحظاتك وأرسل التصويت</h3>
+
+            <form id="voteSubmitForm" novalidate>
+              <div class="field-group">
+                <label for="notesInput">ملاحظاتك أو اقتراحك للفريق (اختياري)</label>
+                <textarea id="notesInput" rows="5" placeholder="مثال: أحببت لوحة الزمرد مع شعار القوس، وأقترح تجربة درجة أغمق قليلاً من النحاس..."></textarea>
+              </div>
+              <button type="submit" class="primary-btn" id="submitVoteBtn">إرسال تصويتي</button>
+              <div class="error-banner" id="submitError"></div>
+            </form>
+
+            <div class="confirm-banner" id="confirmBanner">
+              <h4 id="confirmTitle">تم اعتماد وتسجيل تصويتك بنجاح!</h4>
+              <p id="confirmDesc">شكراً لمشاركتك. يمكنك في أي وقت تعديل اختياراتك وإعادة الإرسال بنفس الاسم لتحديث صوتك.</p>
+              <div class="confirm-meta" id="confirmMeta"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Selection Bar -->
+  <div class="selection-bar" role="region" aria-label="ملخص اختياراتك الحالية">
+    <div class="sel-summary">
+      <span class="sel-chip">المصوّت: <strong id="barVoterName">—</strong></span>
+      <span class="sel-chip">الألوان: <strong id="selColorName">1. مكتبة الزمرد والورق</strong></span>
+      <span class="sel-chip">الخطوط: <strong id="selFontName">1. Amiri + IBM Plex</strong></span>
+      <span class="sel-chip">الشعار: <strong id="selLogoName">1. القوس والرفوف</strong></span>
+    </div>
+    <a class="bar-cta" href="#submit-vote">اعتماد وإرسال تصويتي</a>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const { PALETTES, FONTS, LOGOS, TAGLINES, getLogoSVG } = window.RUFOOF_DATA;
+    const PROFILE_KEY = "rufoof_voter_profile";
+    const DRAFT_KEY = "rufoof_vote_draft";
+    const LAST_VOTE_KEY = "rufoof_last_vote";
+
+    const state = {
+      voterName: "",
+      paletteId: 1,
+      fontId: 1,
+      logoId: 1,
+      taglineId: 1,
+      previewMode: "light"
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function copyHex(hex, name) {
+      navigator.clipboard?.writeText(hex).catch(() => {});
+      showToast(`تم نسخ ${hex} (${name})`);
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          paletteId: state.paletteId,
+          fontId: state.fontId,
+          logoId: state.logoId,
+          taglineId: state.taglineId
+        }));
+      } catch {}
+    }
+
+    function loadSavedState() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        if (draft) {
+          if ([1,2,3].includes(Number(draft.paletteId))) state.paletteId = Number(draft.paletteId);
+          if ([1,2,3].includes(Number(draft.fontId))) state.fontId = Number(draft.fontId);
+          if ([1,2,3].includes(Number(draft.logoId))) state.logoId = Number(draft.logoId);
+          if ([1,2,3].includes(Number(draft.taglineId))) state.taglineId = Number(draft.taglineId);
+        }
+        const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+        if (profile && typeof profile.name === "string" && profile.name.trim().length >= 2) {
+          state.voterName = profile.name.trim();
+        }
+      } catch {}
+    }
+
+    function openNameGate() {
+      document.getElementById("gateNameInput").value = state.voterName || "";
+      document.getElementById("gateNameError").classList.remove("show");
+      document.getElementById("nameGate").classList.add("open");
+      document.body.classList.add("modal-open");
+      setTimeout(() => document.getElementById("gateNameInput").focus(), 100);
+    }
+
+    function closeNameGate() {
+      document.getElementById("nameGate").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.getElementById("nameGateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("gateNameInput").value.trim();
+      if (nameVal.length < 2) {
+        document.getElementById("gateNameError").classList.add("show");
+        document.getElementById("gateNameInput").focus();
+        return;
+      }
+      state.voterName = nameVal.slice(0, 80);
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: state.voterName }));
+      } catch {}
+      closeNameGate();
+      applyLivePreview();
+      renderReview();
+      showToast(`أهلاً بك يا ${state.voterName}`);
+    });
+
+    function renderTaglines() {
+      const host = document.getElementById("taglinesContainer");
+      host.innerHTML = TAGLINES.map(t => `
+        <button type="button" class="tagline-item ${state.taglineId === t.id ? 'selected' : ''}" onclick="selectTagline(${t.id})">
+          <strong>«${escapeHtml(t.text)}»</strong>
+          <span>${escapeHtml(t.hint)}</span>
+          <span class="tg-state">${state.taglineId === t.id ? '✓ مختار' : 'اضغط للاختيار'}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderPalettes() {
+      const host = document.getElementById("palettesContainer");
+      host.innerHTML = PALETTES.map(p => `
+        <article class="option-card ${state.paletteId === p.id ? 'selected' : ''}" id="palette-card-${p.id}">
+          <div class="option-head">
+            <div>
+              <div class="option-title-row">
+                <span class="option-title">${p.id}. ${escapeHtml(p.name)}</span>
+                ${p.recommended ? '<span class="rec-badge">مُوصى به</span>' : ''}
+              </div>
+              <p class="option-sub">${escapeHtml(p.en)} — ${escapeHtml(p.desc)}</p>
+            </div>
+            <button type="button" class="select-btn" onclick="selectPalette(${p.id})">
+              ${state.paletteId === p.id ? '✓ مختار' : 'معاينة واختيار'}
+            </button>
+          </div>
+          <div class="mode-group-label">☀ الوضع الفاتح (الورقي الأساسي)</div>
+          <div class="swatches-row">
+            ${p.lightSwatches.map(s => `
+              <button type="button" class="swatch" onclick="copyHex('${s.hex}','${escapeHtml(s.name)}')" title="اضغط لنسخ الكود">
+                <div class="swatch-color" style="background:${s.hex}"></div>
+                <div class="swatch-info">
+                  <span class="swatch-name">${escapeHtml(s.name)}</span>
+                  <span class="swatch-hex">${s.hex}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+          <div class="mode-group-label">☾ الوضع الداكن (المسائي الفخم)</div>
+          <div class="swatches-row">
+            ${p.darkSwatches.map(s => `
+              <button type="button" class="swatch" onclick="copyHex('${s.hex}','${escapeHtml(s.name)}')" title="اضغط لنسخ الكود">
+                <div class="swatch-color" style="background:${s.hex}"></div>
+                <div class="swatch-info">
+                  <span class="swatch-name">${escapeHtml(s.name)}</span>
+                  <span class="swatch-hex">${s.hex}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFonts() {
+      const host = document.getElementById("fontsContainer");
+      host.innerHTML = FONTS.map(f => `
+        <article class="option-card ${state.fontId === f.id ? 'selected' : ''}">
+          <div class="option-head">
+            <div>
+              <div class="option-title-row">
+                <span class="option-title">${f.id}. ${escapeHtml(f.name)}</span>
+                ${f.recommended ? '<span class="rec-badge">مُوصى به</span>' : ''}
+              </div>
+              <p class="option-sub">${escapeHtml(f.desc)}</p>
+            </div>
+          </div>
+          <div class="type-specimen">
+            <div class="spec-h1" style="font-family:${f.display}">رفوف تجمعنا حول الكتاب</div>
+            <div class="spec-book" style="font-family:${f.display}">ثلاثية غرناطة — رضوى عاشور</div>
+            <div class="spec-body" style="font-family:${f.body}">تصفّح المكتبات المنزلية والمستقلة القريبة منك واستعر كتابك القادم بكل هدوء وثقة.</div>
+            <div class="spec-ui" style="font-family:${f.body}">
+              <span class="spec-pill">متاح للاستعارة</span>
+              <span>1.2 كم • 2026</span>
+            </div>
+            <div class="spec-en" style="font-family:${f.enDisplay}">Rufoof — Shared Paper Libraries · 1403</div>
+          </div>
+          <p class="font-meta"><strong>عربي:</strong> ${escapeHtml(f.arSpec)}<br /><strong>إنجليزي:</strong> ${escapeHtml(f.enSpec)}</p>
+          <div style="margin-top:14px">
+            <button type="button" class="select-btn" onclick="selectFont(${f.id})">
+              ${state.fontId === f.id ? '✓ مختار' : 'معاينة واختيار'}
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderLogos() {
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const host = document.getElementById("logosContainer");
+      host.innerHTML = LOGOS.map(l => {
+        const lightMark = getLogoSVG(l.id, p.light.primary, p.light.accent, p.light.bg);
+        const darkMark = getLogoSVG(l.id, p.dark.ink, p.dark.accent, p.dark.bg);
+        const iconMark = getLogoSVG(l.id, p.dark.ink, p.dark.accent, p.light.primary);
+        const iconLightMark = getLogoSVG(l.id, p.light.primary, p.light.accent, p.light.bg);
+        return `
+          <article class="option-card ${state.logoId === l.id ? 'selected' : ''}">
+            <div class="option-head">
+              <div>
+                <div class="option-title-row">
+                  <span class="option-title">${l.id}. ${escapeHtml(l.name)}</span>
+                  ${l.recommended ? '<span class="rec-badge">مُوصى به</span>' : ''}
+                </div>
+                <p class="option-sub">${escapeHtml(l.en)} — ${escapeHtml(l.desc)}</p>
+              </div>
+              <button type="button" class="select-btn" onclick="selectLogo(${l.id})">
+                ${state.logoId === l.id ? '✓ الشعار المختار' : 'اختر هذا الشعار'}
+              </button>
+            </div>
+            <div class="logo-layout">
+              <div class="logo-contexts">
+                <div class="logo-tile" style="background:${p.light.bg}; color:${p.light.primary}">
+                  <div class="logo-lockup">
+                    ${lightMark}
+                    <div class="lockup-text">
+                      <span class="lockup-ar" style="color:${p.light.primary}">رفوف</span>
+                      <span class="lockup-en" style="color:${p.light.accent}">Rufoof</span>
+                    </div>
+                  </div>
+                  <span class="ctx-label">على خلفية ورقية فاتحة</span>
+                </div>
+                <div class="logo-tile" style="background:${p.dark.bg}; color:${p.dark.ink}">
+                  <div class="logo-lockup">
+                    ${darkMark}
+                    <div class="lockup-text">
+                      <span class="lockup-ar" style="color:${p.dark.ink}">رفوف</span>
+                      <span class="lockup-en" style="color:${p.dark.accent}">Rufoof</span>
+                    </div>
+                  </div>
+                  <span class="ctx-label">على الوضع الداكن الفخم</span>
+                </div>
+                <div class="logo-tile icon-ctx">
+                  <div class="app-icon-square" style="background:${p.light.primary}">${iconMark}</div>
+                  <div class="app-icon-square" style="background:${p.light.bg}; border:1px solid rgba(0,0,0,0.08)">${iconLightMark}</div>
+                  <div class="ctx-label" style="opacity:0.9; text-align:right">
+                    <strong style="display:block; color:var(--ink); font-size:13px">أيقونة التطبيق (App Icon)</strong>
+                    متوازن وواضح وفق لوحة الألوان المختارة
+                  </div>
+                </div>
+              </div>
+              <div class="logo-mockup-wrap">
+                <img src="${l.mockup}" alt="نموذج واقعي لشعار ${escapeHtml(l.name)}" />
+              </div>
+            </div>
+            <div class="logo-rationale">
+              ${l.points.map(pt => `<div class="rat-box"><strong>${escapeHtml(pt.title)}</strong>${escapeHtml(pt.text)}</div>`).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderReview() {
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const f = FONTS.find(x => x.id === state.fontId);
+      const l = LOGOS.find(x => x.id === state.logoId);
+      const t = TAGLINES.find(x => x.id === state.taglineId);
+
+      const nameDisplay = state.voterName ? escapeHtml(state.voterName) : "لم يُدخَل بعد";
+
+      document.getElementById("reviewList").innerHTML = `
+        <div class="review-row"><span class="rv-label">الاسم</span><strong>${nameDisplay}</strong></div>
+        <div class="review-row"><span class="rv-label">لوحة الألوان</span><strong>${p.id}. ${escapeHtml(p.name)}</strong></div>
+        <div class="review-row"><span class="rv-label">ثنائي الخطوط</span><strong>${f.id}. ${escapeHtml(f.shortName)} (${escapeHtml(f.name)})</strong></div>
+        <div class="review-row"><span class="rv-label">الشعار (Logo)</span><strong>${l.id}. ${escapeHtml(l.name)}</strong></div>
+        <div class="review-row"><span class="rv-label">الشعار اللفظي</span><strong>«${escapeHtml(t.text)}»</strong></div>
+      `;
+
+      const mode = state.previewMode === "dark" ? p.dark : p.light;
+      document.getElementById("reviewLogoSlot").innerHTML =
+        getLogoSVG(l.id, state.previewMode === "dark" ? mode.ink : mode.primary, mode.accent, mode.bg);
+    }
+
+    function applyLivePreview() {
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const f = FONTS.find(x => x.id === state.fontId);
+      const l = LOGOS.find(x => x.id === state.logoId);
+      const mode = state.previewMode === "dark" ? p.dark : p.light;
+      const root = document.documentElement.style;
+
+      root.setProperty("--pv-bg", mode.bg);
+      root.setProperty("--pv-card", mode.card);
+      root.setProperty("--pv-primary", mode.primary);
+      root.setProperty("--pv-secondary", mode.secondary);
+      root.setProperty("--pv-accent", mode.accent);
+      root.setProperty("--pv-ink", mode.ink);
+      root.setProperty("--pv-muted", mode.muted);
+      root.setProperty("--pv-border", mode.border);
+      root.setProperty("--pv-btn-text", mode.btnText);
+      root.setProperty("--pv-font-display", f.display);
+      root.setProperty("--pv-font-body", f.body);
+      root.setProperty("--pv-font-en", f.enDisplay);
+
+      const previewMark = getLogoSVG(l.id, state.previewMode === "dark" ? mode.ink : mode.primary, mode.accent, mode.bg);
+      document.getElementById("previewLogoSlot").innerHTML = previewMark;
+      document.getElementById("headerLogoSlot").innerHTML = getLogoSVG(l.id, "#163A32", "#B89352", "#F7F3EB");
+      document.getElementById("gateLogoSlot").innerHTML = getLogoSVG(1, "#163A32", "#B89352", "#FFFDF9");
+
+      document.getElementById("badgeVoterName").textContent = state.voterName || "ضيف";
+      document.getElementById("barVoterName").textContent = state.voterName || "أدخل اسمك";
+      document.getElementById("selColorName").textContent = `${p.id}. ${p.name}`;
+      document.getElementById("selFontName").textContent = `${f.id}. ${f.shortName}`;
+      document.getElementById("selLogoName").textContent = `${l.id}. ${l.name}`;
+
+      document.getElementById("previewCaption").textContent =
+        `المعاينة الحالية: ${p.name} (${state.previewMode === "dark" ? "داكن" : "فاتح"}) • ${f.shortName} • ${l.name}`;
+
+      document.getElementById("btnLight").classList.toggle("active", state.previewMode === "light");
+      document.getElementById("btnDark").classList.toggle("active", state.previewMode === "dark");
+    }
+
+    function selectPalette(id) { state.paletteId = id; saveDraft(); renderPalettes(); renderLogos(); applyLivePreview(); renderReview(); showToast(`تم اختيار لوحة الألوان رقم ${id}`); }
+    function selectFont(id) { state.fontId = id; saveDraft(); renderFonts(); applyLivePreview(); renderReview(); showToast(`تم اختيار ثنائي الخطوط رقم ${id}`); }
+    function selectLogo(id) { state.logoId = id; saveDraft(); renderLogos(); applyLivePreview(); renderReview(); showToast(`تم اختيار شعار رقم ${id}`); }
+    function selectTagline(id) { state.taglineId = id; saveDraft(); renderTaglines(); renderReview(); showToast(`تم اختيار الشعار اللفظي رقم ${id}`); }
+    function setPreviewMode(mode) { state.previewMode = mode; applyLivePreview(); renderReview(); }
+
+    function showConfirmBanner(voterName, channelLabel, updated) {
+      document.getElementById("confirmTitle").textContent = updated
+        ? `تم تحديث تصويتك يا ${voterName}!`
+        : `شكراً يا ${voterName}! تم اعتماد وتسجيل تصويتك بنجاح.`;
+      document.getElementById("confirmDesc").textContent =
+        "وصلت اختياراتك بنجاح. إذا أحببت تغيير أي خيار لاحقاً، عدّل الاختيار وأعد الإرسال بنفس الاسم وسيُحدَّث صوتك تلقائياً.";
+      document.getElementById("confirmMeta").textContent =
+        `قناة الحفظ: ${channelLabel} • ${new Date().toLocaleString("ar-SA")}`;
+      document.getElementById("confirmBanner").classList.add("show");
+    }
+
+    const CLOUD_STORE_URL = "https://api.restful-api.dev/objects/ff808181a2289a8e01a294f4f6935537";
+    const CLOUD_STORE_NAME = "rufoof-votes";
+    const isGitHubPages = /\.github\.io$/i.test(window.location.hostname);
+
+    function normalizeVoterName(name) {
+      return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    async function readCloudVotes() {
+      const res = await fetch(`${CLOUD_STORE_URL}?_=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Cloud GET returned ${res.status}`);
+      const json = await res.json();
+      return json && json.data && Array.isArray(json.data.votes) ? json.data.votes : [];
+    }
+
+    async function submitToCloudStore(payload) {
+      const existing = await readCloudVotes();
+      const normName = normalizeVoterName(payload.voterName);
+      const existingIdx = existing.findIndex(v => normalizeVoterName(v && v.voterName) === normName);
+      const voteId = existingIdx >= 0 && existing[existingIdx].id
+        ? existing[existingIdx].id
+        : `v_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`;
+      const updated = existingIdx >= 0;
+      const now = new Date().toISOString();
+
+      const vote = {
+        id: voteId,
+        voterName: payload.voterName.slice(0, 80),
+        paletteId: Number(payload.paletteId),
+        fontId: Number(payload.fontId),
+        logoId: Number(payload.logoId),
+        taglineId: Number(payload.taglineId),
+        notes: String(payload.notes || "").slice(0, 1200),
+        submittedAt: now,
+        updated
+      };
+
+      const nextVotes = [vote, ...existing.filter((_, i) => i !== existingIdx)];
+      const putRes = await fetch(CLOUD_STORE_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: CLOUD_STORE_NAME, data: { votes: nextVotes } })
+      });
+      if (!putRes.ok) throw new Error(`Cloud PUT returned ${putRes.status}`);
+      return { vote, totalVotes: nextVotes.length, updated };
+    }
+
+    async function submitToNetlifyForms(payload) {
+      const formBody = new URLSearchParams({
+        "form-name": "rufoof-vote",
+        "bot-field": "",
+        voterName: payload.voterName,
+        paletteId: String(payload.paletteId),
+        paletteName: payload.paletteName,
+        fontId: String(payload.fontId),
+        fontName: payload.fontName,
+        logoId: String(payload.logoId),
+        logoName: payload.logoName,
+        taglineId: String(payload.taglineId),
+        taglineText: payload.taglineText,
+        notes: payload.notes,
+        submittedAt: new Date().toISOString()
+      });
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formBody.toString()
+      });
+      if (!res.ok) throw new Error(`Netlify Forms returned ${res.status}`);
+      return true;
+    }
+
+    document.getElementById("voteSubmitForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("submitError");
+      errEl.classList.remove("show");
+
+      if (!state.voterName || state.voterName.trim().length < 2) {
+        openNameGate();
+        showToast("يرجى إدخال اسمك أولاً قبل إرسال التصويت");
+        return;
+      }
+
+      const p = PALETTES.find(x => x.id === state.paletteId);
+      const f = FONTS.find(x => x.id === state.fontId);
+      const l = LOGOS.find(x => x.id === state.logoId);
+      const t = TAGLINES.find(x => x.id === state.taglineId);
+      const notes = document.getElementById("notesInput").value.trim();
+
+      const payload = {
+        voterName: state.voterName.trim(),
+        paletteId: p.id,
+        paletteName: p.name,
+        fontId: f.id,
+        fontName: f.shortName,
+        logoId: l.id,
+        logoName: l.name,
+        taglineId: t.id,
+        taglineText: t.text,
+        notes
+      };
+
+      const btn = document.getElementById("submitVoteBtn");
+      btn.disabled = true;
+      btn.textContent = "جارٍ إرسال تصويتك...";
+
+      let savedChannel = "";
+      let wasUpdated = false;
+      let lastErr = null;
+      let allowFallback = true;
+
+      // Priority 1: /api/votes (local server.py or Netlify Functions)
+      if (!isGitHubPages) {
+        try {
+          const res = await fetch("/api/votes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            savedChannel = data.storage === "netlify-blobs" ? "قاعدة Netlify السحابية" : "الخادم المباشر (/api/votes)";
+            wasUpdated = Boolean(data.vote && data.vote.updated);
+          } else if (res.status !== 404 && res.status !== 405) {
+            const errData = await res.json().catch(() => ({}));
+            lastErr = new Error(errData.error || `تعذر الحفظ (${res.status})`);
+            allowFallback = false;
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      // Priority 2: Direct cloud JSON store (works on GitHub Pages & static hosts)
+      if (savedChannel === "" && allowFallback) {
+        try {
+          const cloudRes = await submitToCloudStore(payload);
+          savedChannel = "سحابة مباشرة";
+          wasUpdated = cloudRes.updated;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      // Priority 3: Netlify Forms fallback (only if both Priority 1 and 2 fail)
+      if (savedChannel === "" && allowFallback) {
+        try {
+          await submitToNetlifyForms(payload);
+          savedChannel = "Netlify Forms";
+        } catch (err) {
+          lastErr = err || lastErr;
+        }
+      }
+
+      if (savedChannel === "") {
+        errEl.textContent = (lastErr && lastErr.message) || "حدث خطأ أثناء إرسال التصويت. تأكد من اتصالك بالإنترنت أو تشغيل الخادم.";
+        errEl.classList.add("show");
+        btn.disabled = false;
+        btn.textContent = "إرسال تصويتي";
+        return;
+      }
+
+      try {
+        localStorage.setItem(LAST_VOTE_KEY, JSON.stringify({ ...payload, submittedAt: new Date().toISOString() }));
+      } catch {}
+
+      btn.disabled = false;
+      btn.textContent = "تحديث وإعادة إرسال تصويتي";
+      showConfirmBanner(payload.voterName, savedChannel, wasUpdated);
+      showToast(`شكراً يا ${payload.voterName} — تم حفظ تصويتك!`);
+    });
+
+    // Boot
+    loadSavedState();
+    renderTaglines();
+    renderPalettes();
+    renderFonts();
+    renderLogos();
+    applyLivePreview();
+    renderReview();
+
+    if (!state.voterName) {
+      openNameGate();
+    }
+  </script>
+</body>
+</html>
